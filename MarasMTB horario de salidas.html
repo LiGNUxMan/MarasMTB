@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarasMTB XCM — Horarios de Salida y Luz Solar (Neuquén Capital)</title>
+  <style>
+    /* =========================================================================
+       VARIABLES DE TEMA (MODO OSCURO AZUL PROFUNDO POR DEFECTO + MODO CLARO)
+       ========================================================================= */
+    :root {
+      --bg-page: #0f1722;
+      --bg-card: #162231;
+      --bg-card-alt: #121c29;
+      --bg-input: #0d141e;
+      --border-color: #26384e;
+      --border-strong: #334a66;
+      --text-main: #e6edf5;
+      --text-muted: #93a7be;
+      --text-dim: #6f859e;
+      --brand-primary: #1c5870;
+      --brand-accent: #3898be;
+      --brand-glow: rgba(56, 152, 190, 0.18);
+      --amber-accent: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --indigo-accent: #a78bfa;
+      --indigo-soft: rgba(167, 139, 250, 0.16);
+      --shadow-card: 0 10px 28px -6px rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
+    }
+
+    html.light {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-alt: #f8fafc;
+      --bg-input: #f8fafc;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --brand-primary: #1c5870;
+      --brand-accent: #1c5870;
+      --brand-glow: rgba(28, 88, 112, 0.12);
+      --amber-accent: #d97706;
+      --amber-soft: #fef3c7;
+      --indigo-accent: #6366f1;
+      --indigo-soft: #e0e7ff;
+      --shadow-card: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 16px;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =========================================================================
+       CABECERA PRINCIPAL
+       ========================================================================= */
+    .header-card {
+      background: linear-gradient(135deg, #102b3a 0%, #1c5870 62%, #246f8d 100%);
+      color: #ffffff;
+      border: 1px solid rgba(56, 152, 190, 0.35);
+      border-radius: 18px;
+      padding: 20px 24px;
+      box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 34, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .header-title {
+      font-size: clamp(20px, 2.5vw, 27px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .header-subtitle {
+      font-size: 13.5px;
+      color: #bae6fd;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-theme {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(15, 23, 34, 0.45);
+      color: #e6edf5;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 11px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-theme:hover {
+      background: rgba(15, 23, 34, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: #f59e0b;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 11px 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-download:hover {
+      background-color: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    .btn-download:active, .btn-theme:active {
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       PANEL DE 4 TARJETAS SUPERIORES
+       ========================================================================= */
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .readout-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .readout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 15px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .stat-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--brand-glow);
+      color: var(--brand-accent);
+      border: 1px solid rgba(56, 152, 190, 0.25);
+      white-space: nowrap;
+    }
+
+    .stat-pill.amber {
+      background: var(--amber-soft);
+      color: var(--amber-accent);
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+
+    .stat-pill.indigo {
+      background: var(--indigo-soft);
+      color: var(--indigo-accent);
+      border-color: rgba(167, 139, 250, 0.25);
+    }
+
+    /* Selector de fecha nativo integrado en la primera tarjeta */
+    .date-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .date-input {
+      width: 100%;
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .date-input:hover, .date-input:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px var(--brand-glow);
+    }
+
+    .date-readable {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stat-value {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .stat-value.dual {
+      font-size: 19px;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       TARJETA DEL GRÁFICO INTERACTIVO
+       ========================================================================= */
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch-step {
+      width: 22px;
+      height: 4px;
+      background: var(--brand-accent);
+      border-radius: 2px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .swatch-step::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      border: 2px solid var(--bg-card);
+      position: absolute;
+      top: -2px;
+      left: 7px;
+      box-shadow: 0 0 0 1px var(--brand-accent);
+    }
+
+    .swatch-sunset {
+      width: 22px;
+      height: 12px;
+      background: rgba(245, 158, 11, 0.25);
+      border-top: 3px solid #f59e0b;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .swatch-dusk {
+      width: 22px;
+      height: 12px;
+      background: rgba(167, 139, 250, 0.16);
+      border-top: 2.5px dashed var(--indigo-accent);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card-alt);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .toggle-btn.active {
+      background: var(--brand-glow);
+      border-color: var(--brand-accent);
+      color: var(--brand-accent);
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-card-alt);
+      touch-action: pan-y;
+    }
+
+    @media (max-width: 640px) {
+      .canvas-wrapper {
+        height: 390px;
+      }
+    }
+
+    canvas#scheduleCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .chart-footer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       GRILLA RESUMEN DE LOS 12 TRAMOS MENSUALES
+       ========================================================================= */
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .table-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .periods-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .periods-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .periods-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .period-box {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--bg-card-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .period-box:hover {
+      border-color: var(--brand-accent);
+      transform: translateY(-1px);
+    }
+
+    .period-box.solstice {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: linear-gradient(135deg, var(--bg-card-alt) 0%, rgba(245, 158, 11, 0.08) 100%);
+    }
+
+    .period-dates {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .period-solar {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .period-time {
+      background: var(--brand-primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      border: 1px solid rgba(56, 152, 190, 0.35);
+    }
+
+    /* Toast de notificación (sin alert()) */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1c5870;
+      color: #ffffff;
+      border: 1px solid #3898be;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Cabecera -->
+    <header class="header-card">
+      <div>
+        <div class="badge">🚴‍♂️ MarasMTB XCM · Neuquén Capital</div>
+        <h1 class="header-title">Horarios de Salida y Luz Solar</h1>
+        <p class="header-subtitle">Calendario Anual: Salidas (7 escalones cada día 6), Atardecer y Anochecer (Crepúsculo Civil)</p>
+      </div>
+      <div class="header-actions">
+        <button id="btnToggleTheme" class="btn-theme" type="button" title="Alternar entre Modo Oscuro y Modo Claro">
+          <span id="themeIcon">☀️</span>
+          <span id="themeText">Modo Claro</span>
+        </button>
+        <button id="btnDownloadPng" class="btn-download" type="button">
+          <span>⬇ Descargar PNG para WhatsApp</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Panel de 4 tarjetas superiores -->
+    <section class="readout-grid" aria-live="polite">
+      <!-- Tarjeta 1: Fecha seleccionada con input type="date" sincronizado -->
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Fecha seleccionada</span>
+          <span id="roDayBadge" class="stat-pill">Día 340 / 365</span>
+        </div>
+        <div class="date-picker-row">
+          <input
+            id="dateInput"
+            class="date-input"
+            type="date"
+            min="2026-01-01"
+            max="2026-12-31"
+            value="2026-12-06"
+            aria-label="Seleccionar fecha del año"
+          />
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <span id="roDateText" class="date-readable">6 de diciembre</span>
+          <span id="roPeriod" class="stat-sub">Tramo: 6 Dic – 5 Ene</span>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2: Salida MarasMTB -->
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Salida MarasMTB</span>
+          <span class="stat-pill">Escalón 15 min</span>
+        </div>
+        <div id="roStart" class="stat-value" style="color: var(--brand-accent);">18:30 hs</div>
+        <div class="stat-sub">Cambio cada día 6 · ±15 min</div>
+      </div>
+
+      <!-- Tarjeta 3: Atardecer y Anochecer -->
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Atardecer y Anochecer</span>
+          <span class="stat-pill amber">Neuquén Cap.</span>
+        </div>
+        <div id="roSunDusk" class="stat-value dual">
+          <span style="color: var(--amber-accent);">20:47 hs</span>
+          <span style="color: var(--text-dim); font-weight: 500;"> · </span>
+          <span style="color: var(--indigo-accent); font-size: 16px;">Anochecer 21:19 hs</span>
+        </div>
+        <div class="stat-sub">Puesta de sol y crepúsculo civil</div>
+      </div>
+
+      <!-- Tarjeta 4: Margen de luz disponible -->
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Margen de luz disponible</span>
+          <span id="roMarginBadge" class="stat-pill indigo">Luz útil</span>
+        </div>
+        <div id="roSunMarginBig" class="stat-value" style="color: var(--amber-accent);">2h 17m sol</div>
+        <div id="roDuskMarginSub" class="stat-sub" style="color: var(--indigo-accent); font-weight: 600;">2h 49m hasta anochecer</div>
+      </div>
+    </section>
+
+    <!-- Gráfico Interactivo en HTML5 Canvas -->
+    <section class="chart-card">
+      <div class="legend-bar">
+        <div class="legend-items">
+          <div class="legend-item">
+            <span class="swatch-step"></span>
+            <span style="color: var(--brand-accent); font-weight: 800;">Horario de Salida MarasMTB</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch-sunset"></span>
+            <span style="color: var(--amber-accent);">Atardecer / Puesta del Sol</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch-dusk"></span>
+            <span style="color: var(--indigo-accent);">Anochecer / Crepúsculo Civil</span>
+          </div>
+        </div>
+
+        <div class="toggle-group">
+          <button id="toggleDusk" class="toggle-btn active" type="button">🌙 Anochecer</button>
+          <button id="toggleMarkers" class="toggle-btn active" type="button">● Puntos Día 6</button>
+          <button id="toggleSolstices" class="toggle-btn active" type="button">☀ Solsticios</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper" id="canvasWrapper">
+        <canvas id="scheduleCanvas"></canvas>
+      </div>
+
+      <div class="chart-footer">
+        <span><strong>Interactivo:</strong> Elegí una fecha arriba o deslizá el cursor/dedo sobre el gráfico para inspeccionar el globo flotante.</span>
+        <span><strong>Eje Y:</strong> 17:00 hs a 21:30 hs (marcas cada 15 min) · <strong>Referencia:</strong> Neuquén Capital</span>
+      </div>
+    </section>
+
+    <!-- Grilla resumen de los 12 tramos mensuales -->
+    <section class="table-card">
+      <h2 class="table-title">Cronograma de los 12 Tramos Mensuales (Clic en un tramo para saltar al día 6)</h2>
+      <div id="periodsGrid" class="periods-grid"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">✓ Imagen descargada: MarasMTB_Horarios_Luz_2026.png</div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // =========================================================================
+      // 1. UTILIDADES DE FECHAS Y TIEMPO (365 DÍAS)
+      // =========================================================================
+      const MONTHS = [
+        { name: "enero", cap: "Enero", short: "Ene", days: 31 },
+        { name: "febrero", cap: "Febrero", short: "Feb", days: 28 },
+        { name: "marzo", cap: "Marzo", short: "Mar", days: 31 },
+        { name: "abril", cap: "Abril", short: "Abr", days: 30 },
+        { name: "mayo", cap: "Mayo", short: "May", days: 31 },
+        { name: "junio", cap: "Junio", short: "Jun", days: 30 },
+        { name: "julio", cap: "Julio", short: "Jul", days: 31 },
+        { name: "agosto", cap: "Agosto", short: "Ago", days: 31 },
+        { name: "septiembre", cap: "Septiembre", short: "Sep", days: 30 },
+        { name: "octubre", cap: "Octubre", short: "Oct", days: 31 },
+        { name: "noviembre", cap: "Noviembre", short: "Nov", days: 30 },
+        { name: "diciembre", cap: "Diciembre", short: "Dic", days: 31 }
+      ];
+
+      const MONTH_START_DOY = [];
+      let accDays = 0;
+      for (let i = 0; i < MONTHS.length; i++) {
+        MONTH_START_DOY.push(accDays);
+        accDays += MONTHS[i].days;
+      }
+
+      // Convierte (mes 0..11, día 1..31) a índice 0..364
+      function toDoy(monthIdx, day) {
+        return MONTH_START_DOY[monthIdx] + (day - 1);
+      }
+
+      // Convierte índice 0..364 a objeto fecha completo e ISO YYYY-MM-DD (año 2026 no bisiesto)
+      function fromDoy(doy) {
+        const clamped = Math.max(0, Math.min(364, Math.round(doy)));
+        for (let m = 11; m >= 0; m--) {
+          if (clamped >= MONTH_START_DOY[m]) {
+            const day = clamped - MONTH_START_DOY[m] + 1;
+            const iso = "2026-" + String(m + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+            return {
+              doy: clamped,
+              monthIdx: m,
+              monthName: MONTHS[m].name,
+              monthCap: MONTHS[m].cap,
+              monthShort: MONTHS[m].short,
+              day: day,
+              iso: iso,
+              label: day + " de " + MONTHS[m].name,
+              labelCap: day + " de " + MONTHS[m].cap
+            };
+          }
+        }
+        return {
+          doy: 0,
+          monthIdx: 0,
+          monthName: "enero",
+          monthCap: "Enero",
+          monthShort: "Ene",
+          day: 1,
+          iso: "2026-01-01",
+          label: "1 de enero",
+          labelCap: "1 de Enero"
+        };
+      }
+
+      // Convierte string "YYYY-MM-DD" a DOY (0..364)
+      function isoToDoy(isoStr) {
+        if (!isoStr || typeof isoStr !== "string") return null;
+        const parts = isoStr.split("-");
+        if (parts.length !== 3) return null;
+        const m = parseInt(parts[1], 10) - 1;
+        const d = parseInt(parts[2], 10);
+        if (isNaN(m) || isNaN(d) || m < 0 || m > 11) return null;
+        const clampedDay = Math.max(1, Math.min(MONTHS[m].days, d));
+        return toDoy(m, clampedDay);
+      }
+
+      function hhmmToMins(str) {
+        const parts = str.split(":");
+        return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+      }
+
+      function minsToHhmm(mins) {
+        const rounded = Math.round(mins);
+        const h = Math.floor(rounded / 60);
+        const m = rounded % 60;
+        return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+      }
+
+      function formatDurationCompact(diffMins) {
+        const r = Math.max(0, Math.round(diffMins));
+        const h = Math.floor(r / 60);
+        const m = r % 60;
+        return h + "h " + String(m).padStart(2, "0") + "m";
+      }
+
+      function formatDurationFull(diffMins) {
+        const r = Math.max(0, Math.round(diffMins));
+        const h = Math.floor(r / 60);
+        const m = r % 60;
+        return h + " h " + String(m).padStart(2, "0") + " min";
+      }
+
+      // =========================================================================
+      // 2. DATOS ASTRONÓMICOS Y ESCALONES MARASMTB (365 DÍAS)
+      // =========================================================================
+      function getStepInfo(doy) {
+        const info = fromDoy(doy);
+        const m = info.monthIdx;
+        const d = info.day;
+        let tramoIdx;
+        if (m === 11 && d >= 6) {
+          tramoIdx = 0;
+        } else if (m === 0 && d <= 5) {
+          tramoIdx = 0;
+        } else {
+          tramoIdx = d >= 6 ? m + 1 : m;
+        }
+
+        const TRAMOS = [
+          { mins: 1110, period: "6 Dic – 5 Ene" }, // 18:30
+          { mins: 1095, period: "6 Ene – 5 Feb" }, // 18:15
+          { mins: 1080, period: "6 Feb – 5 Mar" }, // 18:00
+          { mins: 1065, period: "6 Mar – 5 Abr" }, // 17:45
+          { mins: 1050, period: "6 Abr – 5 May" }, // 17:30
+          { mins: 1035, period: "6 May – 5 Jun" }, // 17:15
+          { mins: 1020, period: "6 Jun – 5 Jul" }, // 17:00
+          { mins: 1035, period: "6 Jul – 5 Ago" }, // 17:15
+          { mins: 1050, period: "6 Ago – 5 Sep" }, // 17:30
+          { mins: 1065, period: "6 Sep – 5 Oct" }, // 17:45
+          { mins: 1080, period: "6 Oct – 5 Nov" }, // 18:00
+          { mins: 1095, period: "6 Nov – 5 Dic" }  // 18:15
+        ];
+
+        return TRAMOS[tramoIdx];
+      }
+
+      // Puntos exactos de Atardecer (Puesta de sol) en Neuquén Capital
+      const SUNSET_ANCHORS = [
+        { doy: toDoy(0, 1),  mins: hhmmToMins("21:00") },
+        { doy: toDoy(0, 6),  mins: hhmmToMins("21:01") },
+        { doy: toDoy(1, 6),  mins: hhmmToMins("20:43") },
+        { doy: toDoy(2, 6),  mins: hhmmToMins("20:05") },
+        { doy: toDoy(3, 6),  mins: hhmmToMins("19:17") },
+        { doy: toDoy(4, 6),  mins: hhmmToMins("18:37") },
+        { doy: toDoy(5, 6),  mins: hhmmToMins("18:17") },
+        { doy: toDoy(5, 21), mins: hhmmToMins("18:17") }, // Solsticio invierno
+        { doy: toDoy(6, 6),  mins: hhmmToMins("18:23") },
+        { doy: toDoy(7, 6),  mins: hhmmToMins("18:47") },
+        { doy: toDoy(8, 6),  mins: hhmmToMins("19:15") },
+        { doy: toDoy(9, 6),  mins: hhmmToMins("19:42") },
+        { doy: toDoy(10, 6), mins: hhmmToMins("20:15") },
+        { doy: toDoy(11, 6), mins: hhmmToMins("20:47") },
+        { doy: toDoy(11, 21),mins: hhmmToMins("20:58") }, // Solsticio verano
+        { doy: toDoy(11, 31),mins: hhmmToMins("21:00") }
+      ];
+
+      // Puntos exactos de Anochecer (crepúsculo civil) en Neuquén Capital
+      const DUSK_ANCHORS = [
+        { doy: toDoy(0, 1),  mins: hhmmToMins("21:31") },
+        { doy: toDoy(0, 6),  mins: hhmmToMins("21:32") },
+        { doy: toDoy(1, 6),  mins: hhmmToMins("21:12") },
+        { doy: toDoy(2, 6),  mins: hhmmToMins("20:32") },
+        { doy: toDoy(3, 6),  mins: hhmmToMins("19:43") },
+        { doy: toDoy(4, 6),  mins: hhmmToMins("19:05") },
+        { doy: toDoy(5, 6),  mins: hhmmToMins("18:47") },
+        { doy: toDoy(5, 21), mins: hhmmToMins("18:47") }, // Solsticio invierno (18:47)
+        { doy: toDoy(6, 6),  mins: hhmmToMins("18:53") },
+        { doy: toDoy(7, 6),  mins: hhmmToMins("19:15") },
+        { doy: toDoy(8, 6),  mins: hhmmToMins("19:41") },
+        { doy: toDoy(9, 6),  mins: hhmmToMins("20:09") },
+        { doy: toDoy(10, 6), mins: hhmmToMins("20:44") },
+        { doy: toDoy(11, 6), mins: hhmmToMins("21:19") }, // 20:47 + 32 min = 21:19
+        { doy: toDoy(11, 21),mins: hhmmToMins("21:30") }, // Solsticio verano (21:30)
+        { doy: toDoy(11, 31),mins: hhmmToMins("21:31") }
+      ];
+
+      // Interpolación cúbica Catmull-Rom para curva suave pasando por todos los anclajes
+      function buildSmoothSeries(anchors) {
+        const series = new Array(365);
+        for (let i = 0; i < anchors.length - 1; i++) {
+          const p0 = anchors[Math.max(0, i - 1)];
+          const p1 = anchors[i];
+          const p2 = anchors[i + 1];
+          const p3 = anchors[Math.min(anchors.length - 1, i + 2)];
+
+          const span = p2.doy - p1.doy;
+          for (let d = p1.doy; d <= p2.doy; d++) {
+            const t = span === 0 ? 0 : (d - p1.doy) / span;
+            const t2 = t * t;
+            const t3 = t2 * t;
+
+            const val =
+              0.5 *
+              (2 * p1.mins +
+                (-p0.mins + p2.mins) * t +
+                (2 * p0.mins - 5 * p1.mins + 4 * p2.mins - p3.mins) * t2 +
+                (-p0.mins + 3 * p1.mins - 3 * p2.mins + p3.mins) * t3);
+
+            series[d] = val;
+          }
+        }
+        return series;
+      }
+
+      const sunsetSeries = buildSmoothSeries(SUNSET_ANCHORS);
+      const duskSeries = buildSmoothSeries(DUSK_ANCHORS);
+
+      const DAYS_DATA = [];
+      for (let doy = 0; doy < 365; doy++) {
+        const info = fromDoy(doy);
+        const step = getStepInfo(doy);
+        const sunsetMins = sunsetSeries[doy];
+        const duskMins = duskSeries[doy];
+        DAYS_DATA.push({
+          ...info,
+          stepMins: step.mins,
+          periodLabel: step.period,
+          sunsetMins: sunsetMins,
+          duskMins: duskMins,
+          sunMargin: sunsetMins - step.mins,
+          duskMargin: duskMins - step.mins,
+          isDay6: info.day === 6,
+          isWinterSolstice: info.monthIdx === 5 && info.day === 21,
+          isSummerSolstice: info.monthIdx === 11 && info.day === 21
+        });
+      }
+
+      // =========================================================================
+      // 3. POBLAR GRILLA INFERIOR DE LOS 12 TRAMOS (CLICKEABLES)
+      // =========================================================================
+      const TRAMOS_SUMMARY = [
+        { label: "6 Ene – 5 Feb", time: "18:15 hs", sun: "21:01", dusk: "21:32", targetDoy: toDoy(0, 6) },
+        { label: "6 Feb – 5 Mar", time: "18:00 hs", sun: "20:43", dusk: "21:12", targetDoy: toDoy(1, 6) },
+        { label: "6 Mar – 5 Abr", time: "17:45 hs", sun: "20:05", dusk: "20:32", targetDoy: toDoy(2, 6) },
+        { label: "6 Abr – 5 May", time: "17:30 hs", sun: "19:17", dusk: "19:43", targetDoy: toDoy(3, 6) },
+        { label: "6 May – 5 Jun", time: "17:15 hs", sun: "18:37", dusk: "19:05", targetDoy: toDoy(4, 6) },
+        { label: "6 Jun – 5 Jul", time: "17:00 hs", sun: "18:17", dusk: "18:47", targetDoy: toDoy(5, 6), solstice: true },
+        { label: "6 Jul – 5 Ago", time: "17:15 hs", sun: "18:23", dusk: "18:53", targetDoy: toDoy(6, 6) },
+        { label: "6 Ago – 5 Sep", time: "17:30 hs", sun: "18:47", dusk: "19:15", targetDoy: toDoy(7, 6) },
+        { label: "6 Sep – 5 Oct", time: "17:45 hs", sun: "19:15", dusk: "19:41", targetDoy: toDoy(8, 6) },
+        { label: "6 Oct – 5 Nov", time: "18:00 hs", sun: "19:42", dusk: "20:09", targetDoy: toDoy(9, 6) },
+        { label: "6 Nov – 5 Dic", time: "18:15 hs", sun: "20:15", dusk: "20:44", targetDoy: toDoy(10, 6) },
+        { label: "6 Dic – 5 Ene", time: "18:30 hs", sun: "20:47", dusk: "21:19", targetDoy: toDoy(11, 6), solstice: true }
+      ];
+
+      const periodsGrid = document.getElementById("periodsGrid");
+      TRAMOS_SUMMARY.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = item.solstice ? "period-box solstice" : "period-box";
+        div.title = "Clic para seleccionar " + item.label.split("–")[0].trim();
+        div.innerHTML =
+          "<div>" +
+          '<div class="period-dates">' + item.label + "</div>" +
+          '<div class="period-solar">Sol ' + item.sun + " · Noche " + item.dusk + "</div>" +
+          "</div>" +
+          '<div class="period-time">' + item.time + "</div>";
+
+        div.addEventListener("click", function () {
+          selectDay(item.targetDoy, true);
+        });
+        periodsGrid.appendChild(div);
+      });
+
+      // =========================================================================
+      // 4. ESTADO DE LA APLICACIÓN Y PALETA DE COLORES PARA CANVAS
+      // =========================================================================
+      const canvas = document.getElementById("scheduleCanvas");
+      const wrapper = document.getElementById("canvasWrapper");
+      const ctx = canvas.getContext("2d");
+      const dateInput = document.getElementById("dateInput");
+
+      const state = {
+        selectedDoy: toDoy(11, 6), // Inicia en 6 de diciembre (2026-12-06)
+        darkMode: true,            // Modo oscuro activado por defecto
+        showTooltip: true,
+        showDusk: true,
+        showMarkers: true,
+        showSolstices: true
+      };
+
+      const Y_MIN = 1020; // 17:00 hs
+      const Y_MAX = 1296; // 21:36 hs
+
+      function getCanvasPalette() {
+        if (state.darkMode) {
+          return {
+            bg: "#121c29",
+            bgExport: "#0f1722",
+            gridHour: "#26384e",
+            gridSub: "#192638",
+            gridMonth: "#223348",
+            plotBorder: "#334a66",
+            axisText: "#93a7be",
+            axisTextHighlight: "#3898be",
+            axisTextDusk: "#a78bfa",
+            monthText: "#cbd5e1",
+            stepColor: "#2d8cb5",
+            stepDotStroke: "#121c29",
+            sunColor: "#f59e0b",
+            sunAreaTop: "rgba(245, 158, 11, 0.24)",
+            sunAreaMid: "rgba(245, 158, 11, 0.09)",
+            sunAreaBot: "rgba(245, 158, 11, 0.01)",
+            duskColor: "#a78bfa",
+            duskArea: "rgba(167, 139, 250, 0.14)",
+            solsticeLine: "rgba(245, 158, 11, 0.45)",
+            solsticeTitle: "#fbbf24",
+            solsticeSub: "#d97706",
+            crosshair: "rgba(230, 237, 245, 0.55)",
+            tooltipBg: "rgba(11, 18, 28, 0.96)",
+            tooltipBorder: "rgba(56, 152, 190, 0.55)",
+            tooltipHeader: "#ffffff",
+            tooltipStep: "#7dd3fc",
+            tooltipSun: "#fcd34d",
+            tooltipDusk: "#c4b5fd",
+            footerBg: "#162231",
+            footerBorder: "#26384e",
+            footerText: "#93a7be",
+            footerAccent: "#3898be"
+          };
+        }
+        return {
+          bg: "#ffffff",
+          bgExport: "#ffffff",
+          gridHour: "#cbd5e1",
+          gridSub: "#f1f5f9",
+          gridMonth: "#e2e8f0",
+          plotBorder: "#cbd5e1",
+          axisText: "#64748b",
+          axisTextHighlight: "#1c5870",
+          axisTextDusk: "#6366f1",
+          monthText: "#334155",
+          stepColor: "#1c5870",
+          stepDotStroke: "#ffffff",
+          sunColor: "#f59e0b",
+          sunAreaTop: "rgba(245, 158, 11, 0.26)",
+          sunAreaMid: "rgba(251, 191, 36, 0.11)",
+          sunAreaBot: "rgba(254, 243, 199, 0.02)",
+          duskColor: "#6366f1",
+          duskArea: "rgba(99, 102, 241, 0.12)",
+          solsticeLine: "rgba(180, 83, 9, 0.42)",
+          solsticeTitle: "#92400e",
+          solsticeSub: "#b45309",
+          crosshair: "rgba(15, 23, 42, 0.45)",
+          tooltipBg: "rgba(15, 23, 42, 0.95)",
+          tooltipBorder: "rgba(255, 255, 255, 0.18)",
+          tooltipHeader: "#ffffff",
+          tooltipStep: "#7dd3fc",
+          tooltipSun: "#fcd34d",
+          tooltipDusk: "#c7d2fe",
+          footerBg: "#f8fafc",
+          footerBorder: "#e2e8f0",
+          footerText: "#475569",
+          footerAccent: "#1c5870"
+        };
+      }
+
+      function getPlotPadding(isExport, width) {
+        if (isExport) {
+          return { top: 120, right: 48, bottom: 95, left: 95 };
+        }
+        if (width < 520) {
+          return { top: 24, right: 14, bottom: 38, left: 52 };
+        }
+        return { top: 28, right: 24, bottom: 44, left: 64 };
+      }
+
+      function roundRectPath(tCtx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        tCtx.beginPath();
+        tCtx.moveTo(x + radius, y);
+        tCtx.arcTo(x + w, y, x + w, y + h, radius);
+        tCtx.arcTo(x + w, y + h, x, y + h, radius);
+        tCtx.arcTo(x, y + h, x, y, radius);
+        tCtx.arcTo(x, y, x + w, y, radius);
+        tCtx.closePath();
+      }
+
+      // =========================================================================
+      // 5. GLOBO FLOTANTE (TOOLTIP) DIBUJADO DIRECTO EN CANVAS
+      // =========================================================================
+      function drawFloatingTooltip(targetCtx, width, height, pad, plotW, plotH, sel, hx, hyStep, pal) {
+        const lines = [
+          {
+            text: sel.labelCap + (sel.isDay6 ? "  ·  ★ Día 6 (Cambio)" : ""),
+            color: pal.tooltipHeader,
+            font: "800 13px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+            isHeader: true
+          },
+          {
+            text: "Salida MarasMTB: " + minsToHhmm(sel.stepMins) + " hs",
+            color: pal.tooltipStep,
+            font: "700 12px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          },
+          {
+            text: "Atardecer: " + minsToHhmm(sel.sunsetMins) + " hs  (Luz solar: " + formatDurationCompact(sel.sunMargin) + ")",
+            color: pal.tooltipSun,
+            font: "700 12px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          },
+          {
+            text: "Anochecer: " + minsToHhmm(sel.duskMins) + " hs  (Luz total: " + formatDurationCompact(sel.duskMargin) + ")",
+            color: pal.tooltipDusk,
+            font: "700 12px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          }
+        ];
+
+        targetCtx.save();
+        let maxTextW = 0;
+        for (let i = 0; i < lines.length; i++) {
+          targetCtx.font = lines[i].font;
+          const w = targetCtx.measureText(lines[i].text).width;
+          if (w > maxTextW) maxTextW = w;
+        }
+
+        const boxW = Math.ceil(maxTextW + 26);
+        const lineHeight = 18;
+        const headerGap = 6;
+        const boxH = 12 + lineHeight * lines.length + headerGap + 10;
+
+        // Reposicionamiento inteligente: a la derecha si entra, o a la izquierda si está cerca del borde
+        const offsetX = 14;
+        let boxX = hx + offsetX;
+        const maxRight = pad.left + plotW - 6;
+        const minLeft = pad.left + 6;
+
+        if (boxX + boxW > maxRight) {
+          boxX = hx - offsetX - boxW;
+        }
+        if (boxX < minLeft) {
+          boxX = Math.max(4, Math.min(width - boxW - 4, hx - boxW / 2));
+        }
+
+        let boxY = hyStep - boxH / 2;
+        const minTop = pad.top + 6;
+        const maxBottom = pad.top + plotH - 6;
+        if (boxY < minTop) boxY = minTop;
+        if (boxY + boxH > maxBottom) boxY = Math.max(minTop, maxBottom - boxH);
+
+        targetCtx.shadowColor = "rgba(0, 0, 0, 0.42)";
+        targetCtx.shadowBlur = 16;
+        targetCtx.shadowOffsetX = 0;
+        targetCtx.shadowOffsetY = 6;
+
+        roundRectPath(targetCtx, boxX, boxY, boxW, boxH, 10);
+        targetCtx.fillStyle = pal.tooltipBg;
+        targetCtx.fill();
+
+        targetCtx.shadowColor = "transparent";
+        targetCtx.shadowBlur = 0;
+        targetCtx.shadowOffsetX = 0;
+        targetCtx.shadowOffsetY = 0;
+
+        roundRectPath(targetCtx, boxX, boxY, boxW, boxH, 10);
+        targetCtx.strokeStyle = pal.tooltipBorder;
+        targetCtx.lineWidth = 1.2;
+        targetCtx.stroke();
+
+        targetCtx.textAlign = "left";
+        targetCtx.textBaseline = "top";
+        let curY = boxY + 11;
+
+        for (let i = 0; i < lines.length; i++) {
+          const item = lines[i];
+          targetCtx.font = item.font;
+          targetCtx.fillStyle = item.color;
+          targetCtx.fillText(item.text, boxX + 13, curY);
+
+          if (item.isHeader) {
+            curY += lineHeight;
+            targetCtx.beginPath();
+            targetCtx.moveTo(boxX + 12, curY);
+            targetCtx.lineTo(boxX + boxW - 12, curY);
+            targetCtx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+            targetCtx.lineWidth = 1;
+            targetCtx.stroke();
+            curY += headerGap;
+          } else {
+            curY += lineHeight;
+          }
+        }
+
+        targetCtx.restore();
+      }
+
+      // =========================================================================
+      // 6. DIBUJO PRINCIPAL DEL GRÁFICO EN CANVAS
+      // =========================================================================
+      function drawChart(targetCtx, width, height, options) {
+        const opts = Object.assign(
+          {
+            isExport: false,
+            selectedDoy: state.selectedDoy,
+            showTooltip: state.showTooltip,
+            showDusk: state.showDusk,
+            showMarkers: state.showMarkers,
+            showSolstices: state.showSolstices
+          },
+          options || {}
+        );
+
+        const pal = getCanvasPalette();
+        const pad = getPlotPadding(opts.isExport, width);
+        const plotW = Math.max(60, width - pad.left - pad.right);
+        const plotH = Math.max(60, height - pad.top - pad.bottom);
+
+        function xOf(doy) {
+          return pad.left + (doy / 364) * plotW;
+        }
+
+        function yOf(mins) {
+          const ratio = (mins - Y_MIN) / (Y_MAX - Y_MIN);
+          return pad.top + plotH - ratio * plotH;
+        }
+
+        targetCtx.fillStyle = opts.isExport ? pal.bgExport : pal.bg;
+        targetCtx.fillRect(0, 0, width, height);
+
+        // Encabezado especial para la imagen exportada PNG
+        if (opts.isExport) {
+          const headerGrad = targetCtx.createLinearGradient(0, 0, width, 0);
+          headerGrad.addColorStop(0, "#102b3a");
+          headerGrad.addColorStop(1, "#1c5870");
+          targetCtx.fillStyle = headerGrad;
+          targetCtx.fillRect(0, 0, width, 92);
+
+          targetCtx.fillStyle = "#ffffff";
+          targetCtx.font = "800 28px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          targetCtx.textAlign = "left";
+          targetCtx.fillText("MarasMTB XCM — Neuquén Capital", 48, 42);
+
+          targetCtx.fillStyle = "#bae6fd";
+          targetCtx.font = "600 16.5px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          targetCtx.fillText("Calendario Anual: Horarios de Salida (7 escalones cada día 6), Atardecer y Anochecer", 48, 70);
+
+          targetCtx.textAlign = "right";
+          targetCtx.font = "700 15px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          targetCtx.fillStyle = "#ffffff";
+          targetCtx.fillText("▬ Salida MarasMTB   ▬ Atardecer   ┅ Anochecer (Crepúsculo)", width - 48, 55);
+        }
+
+        // --- EJE Y CADA 15 MINUTOS (17:00 HS A 21:30 HS) ---
+        targetCtx.textAlign = "right";
+        targetCtx.textBaseline = "middle";
+
+        for (let m = 1020; m <= 1290; m += 15) {
+          const y = Math.round(yOf(m)) + 0.5;
+          const isHour = m % 60 === 0;
+          const isStepZone = m >= 1020 && m <= 1110;
+          const isTopTick = m === 1290;
+
+          targetCtx.beginPath();
+          targetCtx.moveTo(pad.left, y);
+          targetCtx.lineTo(pad.left + plotW, y);
+          if (isTopTick) {
+            targetCtx.strokeStyle = pal.axisTextDusk;
+            targetCtx.lineWidth = 1.1;
+            targetCtx.setLineDash([4, 4]);
+          } else if (isHour) {
+            targetCtx.strokeStyle = pal.gridHour;
+            targetCtx.lineWidth = 1.1;
+            targetCtx.setLineDash([]);
+          } else {
+            targetCtx.strokeStyle = pal.gridSub;
+            targetCtx.lineWidth = 1;
+            targetCtx.setLineDash([]);
+          }
+          targetCtx.stroke();
+          targetCtx.setLineDash([]);
+
+          const fontSize = opts.isExport ? 15 : (width < 520 ? 10 : 11.5);
+          targetCtx.font = (isHour || isStepZone || isTopTick ? "700 " : "500 ") + fontSize + "px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          targetCtx.fillStyle = isTopTick ? pal.axisTextDusk : isStepZone ? pal.axisTextHighlight : pal.axisText;
+          targetCtx.fillText(minsToHhmm(m), pad.left - 8, y);
+        }
+
+        // --- EJE X: 12 MESES DEL AÑO ---
+        targetCtx.textAlign = "center";
+        targetCtx.textBaseline = "top";
+
+        for (let i = 0; i < MONTHS.length; i++) {
+          const startDoy = MONTH_START_DOY[i];
+          const midDoy = startDoy + MONTHS[i].days / 2;
+          const xStart = Math.round(xOf(startDoy)) + 0.5;
+          const xMid = xOf(midDoy);
+
+          if (i > 0) {
+            targetCtx.beginPath();
+            targetCtx.moveTo(xStart, pad.top);
+            targetCtx.lineTo(xStart, pad.top + plotH);
+            targetCtx.strokeStyle = pal.gridMonth;
+            targetCtx.lineWidth = 1;
+            targetCtx.stroke();
+          }
+
+          const mFontSize = opts.isExport ? 16 : (width < 520 ? 10 : 12);
+          targetCtx.font = "700 " + mFontSize + "px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          targetCtx.fillStyle = pal.monthText;
+          targetCtx.fillText(MONTHS[i].short, xMid, pad.top + plotH + 10);
+        }
+
+        // --- FRANJA CREPÚSCULO CIVIL (ENTRE ATARDECER Y ANOCHECER) + CURVA ANOCHECER ---
+        if (opts.showDusk) {
+          targetCtx.beginPath();
+          for (let d = 0; d < 365; d++) {
+            const x = xOf(d);
+            const y = yOf(DAYS_DATA[d].duskMins);
+            if (d === 0) targetCtx.moveTo(x, y);
+            else targetCtx.lineTo(x, y);
+          }
+          for (let d = 364; d >= 0; d--) {
+            targetCtx.lineTo(xOf(d), yOf(DAYS_DATA[d].sunsetMins));
+          }
+          targetCtx.closePath();
+          targetCtx.fillStyle = pal.duskArea;
+          targetCtx.fill();
+
+          targetCtx.beginPath();
+          for (let d = 0; d < 365; d++) {
+            const x = xOf(d);
+            const y = yOf(DAYS_DATA[d].duskMins);
+            if (d === 0) targetCtx.moveTo(x, y);
+            else targetCtx.lineTo(x, y);
+          }
+          targetCtx.strokeStyle = pal.duskColor;
+          targetCtx.lineWidth = opts.isExport ? 3 : 2.3;
+          targetCtx.setLineDash([7, 5]);
+          targetCtx.stroke();
+          targetCtx.setLineDash([]);
+        }
+
+        // --- ÁREA DE LUZ SOLAR DIRECTA (ENTRE ESCALÓN DE SALIDA Y ATARDECER) ---
+        const sunFillGrad = targetCtx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+        sunFillGrad.addColorStop(0, pal.sunAreaTop);
+        sunFillGrad.addColorStop(0.65, pal.sunAreaMid);
+        sunFillGrad.addColorStop(1, pal.sunAreaBot);
+
+        targetCtx.beginPath();
+        for (let d = 0; d < 365; d++) {
+          const x = xOf(d);
+          const y = yOf(DAYS_DATA[d].sunsetMins);
+          if (d === 0) targetCtx.moveTo(x, y);
+          else targetCtx.lineTo(x, y);
+        }
+        for (let d = 364; d >= 0; d--) {
+          const x = xOf(d);
+          const y = yOf(DAYS_DATA[d].stepMins);
+          if (d < 364) {
+            const nextY = yOf(DAYS_DATA[d + 1].stepMins);
+            if (nextY !== y) {
+              targetCtx.lineTo(xOf(d + 1), y);
+            }
+          }
+          targetCtx.lineTo(x, y);
+        }
+        targetCtx.closePath();
+        targetCtx.fillStyle = sunFillGrad;
+        targetCtx.fill();
+
+        // --- CURVA DE ATARDECER / PUESTA DE SOL (ÁMBAR) ---
+        targetCtx.beginPath();
+        for (let d = 0; d < 365; d++) {
+          const x = xOf(d);
+          const y = yOf(DAYS_DATA[d].sunsetMins);
+          if (d === 0) targetCtx.moveTo(x, y);
+          else targetCtx.lineTo(x, y);
+        }
+        targetCtx.strokeStyle = pal.sunColor;
+        targetCtx.lineWidth = opts.isExport ? 3.5 : 2.8;
+        targetCtx.stroke();
+
+        // --- MARCADORES DE SOLSTICIOS (21 JUN Y 21 DIC) ---
+        if (opts.showSolstices) {
+          const solstices = [
+            {
+              doy: toDoy(5, 21),
+              title: "Solsticio Invierno (21/06)",
+              sub: "Sol 18:17 · Noche 18:47",
+              align: "left",
+              dx: 8
+            },
+            {
+              doy: toDoy(11, 21),
+              title: "Solsticio Verano (21/12)",
+              sub: "Sol 20:58 · Noche 21:30",
+              align: "right",
+              dx: -8
+            }
+          ];
+
+          solstices.forEach((s) => {
+            const sx = xOf(s.doy);
+            targetCtx.beginPath();
+            targetCtx.moveTo(sx, pad.top);
+            targetCtx.lineTo(sx, pad.top + plotH);
+            targetCtx.strokeStyle = pal.solsticeLine;
+            targetCtx.lineWidth = 1.3;
+            targetCtx.setLineDash([4, 4]);
+            targetCtx.stroke();
+            targetCtx.setLineDash([]);
+
+            targetCtx.textAlign = s.align;
+            targetCtx.textBaseline = "top";
+            const tFont = opts.isExport ? 14 : (width < 520 ? 9.5 : 11);
+            const sFont = opts.isExport ? 12.5 : (width < 520 ? 8.5 : 10);
+            targetCtx.font = "800 " + tFont + "px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+            targetCtx.fillStyle = pal.solsticeTitle;
+            targetCtx.fillText(s.title, sx + s.dx, pad.top + 8);
+
+            targetCtx.font = "600 " + sFont + "px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+            targetCtx.fillStyle = pal.solsticeSub;
+            targetCtx.fillText(s.sub, sx + s.dx, pad.top + (opts.isExport ? 26 : 21));
+          });
+        }
+
+        // --- CURVA EN PRIMER PLANO: ESCALONES MARASMTB ---
+        targetCtx.beginPath();
+        for (let d = 0; d < 365; d++) {
+          const x = xOf(d);
+          const y = yOf(DAYS_DATA[d].stepMins);
+          if (d === 0) {
+            targetCtx.moveTo(x, y);
+          } else {
+            const prevY = yOf(DAYS_DATA[d - 1].stepMins);
+            if (prevY !== y) {
+              targetCtx.lineTo(x, prevY);
+              targetCtx.lineTo(x, y);
+            } else {
+              targetCtx.lineTo(x, y);
+            }
+          }
+        }
+        targetCtx.strokeStyle = pal.stepColor;
+        targetCtx.lineWidth = opts.isExport ? 4.2 : 3.2;
+        targetCtx.lineJoin = "round";
+        targetCtx.stroke();
+
+        // --- PUNTOS EN LOS DÍAS 6 DE CADA MES ---
+        if (opts.showMarkers) {
+          for (let d = 0; d < 365; d++) {
+            const item = DAYS_DATA[d];
+            if (!item.isDay6) continue;
+
+            const cx = xOf(d);
+            const cyStep = yOf(item.stepMins);
+            const cySun = yOf(item.sunsetMins);
+            const cyDusk = yOf(item.duskMins);
+
+            targetCtx.beginPath();
+            targetCtx.moveTo(cx, cyStep);
+            targetCtx.lineTo(cx, opts.showDusk ? cyDusk : cySun);
+            targetCtx.strokeStyle = state.darkMode ? "rgba(56, 152, 190, 0.22)" : "rgba(28, 88, 112, 0.18)";
+            targetCtx.lineWidth = 1;
+            targetCtx.setLineDash([2, 2]);
+            targetCtx.stroke();
+            targetCtx.setLineDash([]);
+
+            if (opts.showDusk) {
+              targetCtx.beginPath();
+              targetCtx.arc(cx, cyDusk, opts.isExport ? 4.2 : 3.2, 0, Math.PI * 2);
+              targetCtx.fillStyle = pal.duskColor;
+              targetCtx.fill();
+              targetCtx.strokeStyle = pal.stepDotStroke;
+              targetCtx.lineWidth = 1.4;
+              targetCtx.stroke();
+            }
+
+            targetCtx.beginPath();
+            targetCtx.arc(cx, cySun, opts.isExport ? 4.5 : 3.5, 0, Math.PI * 2);
+            targetCtx.fillStyle = pal.sunColor;
+            targetCtx.fill();
+            targetCtx.strokeStyle = pal.stepDotStroke;
+            targetCtx.lineWidth = 1.5;
+            targetCtx.stroke();
+
+            targetCtx.beginPath();
+            targetCtx.arc(cx, cyStep, opts.isExport ? 6 : 4.8, 0, Math.PI * 2);
+            targetCtx.fillStyle = pal.stepColor;
+            targetCtx.fill();
+            targetCtx.strokeStyle = pal.stepDotStroke;
+            targetCtx.lineWidth = 2;
+            targetCtx.stroke();
+
+            if (opts.isExport) {
+              targetCtx.font = "800 13px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+              targetCtx.fillStyle = pal.axisTextHighlight;
+              targetCtx.textAlign = "center";
+              targetCtx.textBaseline = "top";
+              targetCtx.fillText(minsToHhmm(item.stepMins), cx + 14, cyStep + 8);
+            }
+          }
+        }
+
+        // Borde del área de trazado
+        targetCtx.strokeStyle = pal.plotBorder;
+        targetCtx.lineWidth = 1.2;
+        targetCtx.strokeRect(pad.left, pad.top, plotW, plotH);
+
+        // --- LÍNEA GUÍA VERTICAL Y GLOBO FLOTANTE EN PANTALLA ---
+        if (!opts.isExport) {
+          const sel = DAYS_DATA[opts.selectedDoy];
+          const hx = xOf(sel.doy);
+          const hyStep = yOf(sel.stepMins);
+          const hySun = yOf(sel.sunsetMins);
+          const hyDusk = yOf(sel.duskMins);
+
+          targetCtx.beginPath();
+          targetCtx.moveTo(hx, pad.top);
+          targetCtx.lineTo(hx, pad.top + plotH);
+          targetCtx.strokeStyle = pal.crosshair;
+          targetCtx.lineWidth = 1.4;
+          targetCtx.setLineDash([3, 3]);
+          targetCtx.stroke();
+          targetCtx.setLineDash([]);
+
+          if (opts.showDusk) {
+            targetCtx.beginPath();
+            targetCtx.arc(hx, hyDusk, 6, 0, Math.PI * 2);
+            targetCtx.fillStyle = pal.duskColor;
+            targetCtx.fill();
+            targetCtx.strokeStyle = pal.stepDotStroke;
+            targetCtx.lineWidth = 2.2;
+            targetCtx.stroke();
+          }
+
+          targetCtx.beginPath();
+          targetCtx.arc(hx, hySun, 6.5, 0, Math.PI * 2);
+          targetCtx.fillStyle = pal.sunColor;
+          targetCtx.fill();
+          targetCtx.strokeStyle = pal.stepDotStroke;
+          targetCtx.lineWidth = 2.2;
+          targetCtx.stroke();
+
+          targetCtx.beginPath();
+          targetCtx.arc(hx, hyStep, 7, 0, Math.PI * 2);
+          targetCtx.fillStyle = pal.stepColor;
+          targetCtx.fill();
+          targetCtx.strokeStyle = pal.stepDotStroke;
+          targetCtx.lineWidth = 2.4;
+          targetCtx.stroke();
+
+          if (opts.showTooltip) {
+            drawFloatingTooltip(targetCtx, width, height, pad, plotW, plotH, sel, hx, hyStep, pal);
+          }
+        }
+
+        // Pie de página en el PNG exportado
+        if (opts.isExport) {
+          targetCtx.fillStyle = pal.footerBg;
+          targetCtx.fillRect(0, height - 48, width, 48);
+          targetCtx.strokeStyle = pal.footerBorder;
+          targetCtx.beginPath();
+          targetCtx.moveTo(0, height - 48);
+          targetCtx.lineTo(width, height - 48);
+          targetCtx.stroke();
+
+          targetCtx.fillStyle = pal.footerText;
+          targetCtx.font = "600 14px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          targetCtx.textAlign = "left";
+          targetCtx.textBaseline = "middle";
+          targetCtx.fillText(
+            "Regla MarasMTB: Todos los días 6 de cada mes se ajusta el horario 15 min (entre 17:00 hs y 18:30 hs).",
+            48,
+            height - 24
+          );
+
+          targetCtx.textAlign = "right";
+          targetCtx.fillStyle = pal.footerAccent;
+          targetCtx.font = "800 14px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          targetCtx.fillText("Neuquén Capital · Margen mín: 1h 17m sol (1h 47m hasta noche)", width - 48, height - 24);
+        }
+      }
+
+      // =========================================================================
+      // 7. SINCRONIZACIÓN BIDIRECCIONAL ENTRE SELECTOR DE FECHA, TARJETAS Y CANVAS
+      // =========================================================================
+      function updateReadout(doy, syncDateInput) {
+        const d = DAYS_DATA[doy];
+
+        if (syncDateInput && dateInput.value !== d.iso) {
+          dateInput.value = d.iso;
+        }
+
+        document.getElementById("roDateText").textContent = d.label;
+        document.getElementById("roPeriod").textContent = "Tramo: " + d.periodLabel;
+
+        const badge = document.getElementById("roDayBadge");
+        if (d.isWinterSolstice) {
+          badge.textContent = "Solsticio Invierno";
+        } else if (d.isSummerSolstice) {
+          badge.textContent = "Solsticio Verano";
+        } else if (d.isDay6) {
+          badge.textContent = "Día 6 · Día " + (d.doy + 1) + " / 365";
+        } else {
+          badge.textContent = "Día " + (d.doy + 1) + " / 365";
+        }
+
+        document.getElementById("roStart").textContent = minsToHhmm(d.stepMins) + " hs";
+
+        document.getElementById("roSunDusk").innerHTML =
+          '<span style="color: var(--amber-accent);">' + minsToHhmm(d.sunsetMins) + " hs</span>" +
+          '<span style="color: var(--text-dim); font-weight: 500;"> · </span>' +
+          '<span style="color: var(--indigo-accent); font-size: 16px;">Anochecer ' + minsToHhmm(d.duskMins) + " hs</span>";
+
+        document.getElementById("roSunMarginBig").textContent = formatDurationCompact(d.sunMargin) + " sol";
+        document.getElementById("roDuskMarginSub").textContent = formatDurationCompact(d.duskMargin) + " hasta anochecer";
+      }
+
+      function selectDay(doy, syncDateInput) {
+        const clamped = Math.max(0, Math.min(364, Math.round(doy)));
+        state.selectedDoy = clamped;
+        state.showTooltip = true;
+        updateReadout(clamped, syncDateInput);
+        resizeAndRender();
+      }
+
+      function resizeAndRender() {
+        const rect = wrapper.getBoundingClientRect();
+        const cssWidth = Math.max(300, rect.width);
+        const cssHeight = Math.max(250, rect.height);
+        const dpr = window.devicePixelRatio || 1;
+
+        canvas.width = Math.floor(cssWidth * dpr);
+        canvas.height = Math.floor(cssHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawChart(ctx, cssWidth, cssHeight, { isExport: false });
+      }
+
+      // Evento del selector nativo <input type="date">
+      dateInput.addEventListener("input", function () {
+        const parsedDoy = isoToDoy(this.value);
+        if (parsedDoy !== null) {
+          selectDay(parsedDoy, false);
+        }
+      });
+
+      dateInput.addEventListener("change", function () {
+        const parsedDoy = isoToDoy(this.value);
+        if (parsedDoy !== null) {
+          selectDay(parsedDoy, true);
+        }
+      });
+
+      // Interacción Mouse / Touch sobre el Canvas
+      function handlePointer(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        const pad = getPlotPadding(false, rect.width);
+        const plotW = Math.max(60, rect.width - pad.left - pad.right);
+        const relX = clientX - rect.left - pad.left;
+        const ratio = Math.max(0, Math.min(1, relX / plotW));
+        const doy = Math.round(ratio * 364);
+
+        state.selectedDoy = doy;
+        state.showTooltip = true;
+        updateReadout(doy, true);
+        ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+        drawChart(ctx, rect.width, rect.height, { isExport: false });
+      }
+
+      canvas.addEventListener("mousemove", function (e) {
+        handlePointer(e.clientX);
+      });
+
+      canvas.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches.length > 0) {
+          handlePointer(e.touches[0].clientX);
+        }
+      }, { passive: true });
+
+      canvas.addEventListener("touchmove", function (e) {
+        if (e.touches && e.touches.length > 0) {
+          handlePointer(e.touches[0].clientX);
+        }
+      }, { passive: true });
+
+      // Botón interruptor Modo Oscuro / Modo Claro
+      const btnToggleTheme = document.getElementById("btnToggleTheme");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeText = document.getElementById("themeText");
+
+      btnToggleTheme.addEventListener("click", function () {
+        state.darkMode = !state.darkMode;
+        const htmlEl = document.documentElement;
+        if (state.darkMode) {
+          htmlEl.classList.remove("light");
+          htmlEl.classList.add("dark");
+          themeIcon.textContent = "☀️";
+          themeText.textContent = "Modo Claro";
+        } else {
+          htmlEl.classList.remove("dark");
+          htmlEl.classList.add("light");
+          themeIcon.textContent = "🌙";
+          themeText.textContent = "Modo Oscuro";
+        }
+        resizeAndRender();
+      });
+
+      // Botones de capas visuales
+      const btnDusk = document.getElementById("toggleDusk");
+      const btnMarkers = document.getElementById("toggleMarkers");
+      const btnSolstices = document.getElementById("toggleSolstices");
+
+      btnDusk.addEventListener("click", function () {
+        state.showDusk = !state.showDusk;
+        btnDusk.classList.toggle("active", state.showDusk);
+        resizeAndRender();
+      });
+
+      btnMarkers.addEventListener("click", function () {
+        state.showMarkers = !state.showMarkers;
+        btnMarkers.classList.toggle("active", state.showMarkers);
+        resizeAndRender();
+      });
+
+      btnSolstices.addEventListener("click", function () {
+        state.showSolstices = !state.showSolstices;
+        btnSolstices.classList.toggle("active", state.showSolstices);
+        resizeAndRender();
+      });
+
+      // =========================================================================
+      // 8. EXPORTACIÓN PNG DE ALTA RESOLUCIÓN PARA WHATSAPP (1600x950)
+      // =========================================================================
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(function () {
+          toast.classList.remove("show");
+        }, 3200);
+      }
+
+      document.getElementById("btnDownloadPng").addEventListener("click", function () {
+        try {
+          const exportCanvas = document.createElement("canvas");
+          const expW = 1600;
+          const expH = 950;
+          exportCanvas.width = expW;
+          exportCanvas.height = expH;
+          const expCtx = exportCanvas.getContext("2d");
+
+          drawChart(expCtx, expW, expH, {
+            isExport: true,
+            showTooltip: false,
+            showDusk: state.showDusk,
+            showMarkers: true,
+            showSolstices: true
+          });
+
+          const suffix = state.darkMode ? "Oscuro" : "Claro";
+          const fileName = "MarasMTB_Horarios_Luz_" + suffix + "_2026.png";
+          const dataUrl = exportCanvas.toDataURL("image/png");
+          const link = document.createElement("a");
+          link.download = fileName;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          showToast("✓ Imagen descargada: " + fileName);
+        } catch (err) {
+          showToast("No se pudo generar la descarga automática en este navegador.");
+        }
+      });
+
+      window.addEventListener("resize", resizeAndRender);
+      window.addEventListener("load", function () {
+        updateReadout(state.selectedDoy, true);
+        resizeAndRender();
+      });
+
+      updateReadout(state.selectedDoy, true);
+      resizeAndRender();
+    })();
+  </script>
+</body>
+</html>
