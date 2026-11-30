@@ -273,8 +273,8 @@
     }
 
     .date-readable {
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-main);
     }
 
@@ -435,6 +435,74 @@
       color: var(--text-muted);
     }
 
+
+    .follow-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card-alt);
+      transition: all 0.15s ease;
+    }
+    .follow-toggle input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .follow-slider {
+      position: relative;
+      width: 32px;
+      height: 18px;
+      background: var(--border-strong);
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+    .follow-slider::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+    .follow-toggle input:checked + .follow-slider {
+      background: var(--brand-primary);
+    }
+    .follow-toggle input:checked + .follow-slider::after {
+      transform: translateX(14px);
+    }
+    .follow-toggle input:checked ~ .follow-label-text {
+      color: var(--brand-accent);
+    }
+    .btn-next-ride {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border: 1px solid rgba(56, 152, 190, 0.45);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn-next-ride:hover {
+      background: #246f8d;
+      transform: translateY(-1px);
+    }
+
     /* =========================================================================
        GRILLA RESUMEN DE LOS 12 TRAMOS MENSUALES
        ========================================================================= */
@@ -548,9 +616,9 @@
     <!-- Cabecera -->
     <header class="header-card">
       <div>
-        <div class="badge">🚴‍♂️ MarasMTB XCM · Neuquén Capital</div>
+        <div class="badge">MarasMTB XCM 🚴‍♀️🚴‍♂️ · Neuquén Capital</div>
         <h1 class="header-title">Horarios de Salida y Luz Solar</h1>
-        <p class="header-subtitle">Calendario Anual: Salidas (7 escalones cada día 6), Atardecer y Anochecer (Crepúsculo Civil)</p>
+        <p class="header-subtitle">Calendario Anual: Salidas, Atardecer (puesta de sol) y Anochecer (crepúsculo civil)</p>
       </div>
       <div class="header-actions">
         <button id="btnToggleTheme" class="btn-theme" type="button" title="Alternar entre Modo Oscuro y Modo Claro">
@@ -581,6 +649,7 @@
             value="2026-12-06"
             aria-label="Seleccionar fecha del año"
           />
+          <button id="btnNextRide" class="btn-next-ride" type="button" title="Ir a la próxima salida (Mar, Jue o Sáb)">🚴 Próx. salida</button>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
           <span id="roDateText" class="date-readable">6 de diciembre</span>
@@ -592,9 +661,9 @@
       <div class="stat-card">
         <div class="stat-header">
           <span class="stat-label">Salida MarasMTB</span>
-          <span class="stat-pill">Escalón 15 min</span>
+          <span class="stat-pill">7 escalones</span>
         </div>
-        <div id="roStart" class="stat-value" style="color: var(--brand-accent);">18:30 hs</div>
+        <div id="roStart" class="stat-value dual" style="color: var(--brand-accent);">18:30 hs</div>
         <div class="stat-sub">Cambio cada día 6 · ±15 min</div>
       </div>
 
@@ -607,7 +676,7 @@
         <div id="roSunDusk" class="stat-value dual">
           <span style="color: var(--amber-accent);">20:47 hs</span>
           <span style="color: var(--text-dim); font-weight: 500;"> · </span>
-          <span style="color: var(--indigo-accent); font-size: 16px;">Anochecer 21:19 hs</span>
+          <span style="color: var(--indigo-accent); font-size: 18px;">21:19 hs</span>
         </div>
         <div class="stat-sub">Puesta de sol y crepúsculo civil</div>
       </div>
@@ -615,11 +684,15 @@
       <!-- Tarjeta 4: Margen de luz disponible -->
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-label">Margen de luz disponible</span>
+          <span class="stat-label">Tiempo de luz disponible</span>
           <span id="roMarginBadge" class="stat-pill indigo">Luz útil</span>
         </div>
-        <div id="roSunMarginBig" class="stat-value" style="color: var(--amber-accent);">2h 17m sol</div>
-        <div id="roDuskMarginSub" class="stat-sub" style="color: var(--indigo-accent); font-weight: 600;">2h 49m hasta anochecer</div>
+        <div id="roSunMarginBig" class="stat-value dual">
+          <span style="color: var(--amber-accent);">2h 17m</span>
+          <span style="color: var(--text-dim); font-weight: 500;"> · </span>
+          <span style="color: var(--indigo-accent); font-size: 18px;">2h 49m</span>
+        </div>
+        <div id="roDuskMarginSub" class="stat-sub">Luz solar y luz total</div>
       </div>
     </section>
 
@@ -633,15 +706,20 @@
           </div>
           <div class="legend-item">
             <span class="swatch-sunset"></span>
-            <span style="color: var(--amber-accent);">Atardecer / Puesta del Sol</span>
+            <span style="color: var(--amber-accent);">Atardecer (puesta del sol)</span>
           </div>
           <div class="legend-item">
             <span class="swatch-dusk"></span>
-            <span style="color: var(--indigo-accent);">Anochecer / Crepúsculo Civil</span>
+            <span style="color: var(--indigo-accent);">Anochecer (crepúsculo civil)</span>
           </div>
         </div>
 
         <div class="toggle-group">
+          <label class="follow-toggle" title="Cuando está apagado, mover el mouse no cambia la fecha seleccionada">
+            <input id="toggleFollowCursor" type="checkbox" />
+            <span class="follow-slider"></span>
+            <span class="follow-label-text">Seguir cursor</span>
+          </label>
           <button id="toggleDusk" class="toggle-btn active" type="button">🌙 Anochecer</button>
           <button id="toggleMarkers" class="toggle-btn active" type="button">● Puntos Día 6</button>
           <button id="toggleSolstices" class="toggle-btn active" type="button">☀ Solsticios</button>
@@ -770,6 +848,22 @@
         const h = Math.floor(r / 60);
         const m = r % 60;
         return h + " h " + String(m).padStart(2, "0") + " min";
+      }
+
+      const WEEKDAYS_CAP = [
+        "Domingo",
+        "Lunes",
+        "Martes",
+        "Miércoles",
+        "Jueves",
+        "Viernes",
+        "Sábado"
+      ];
+
+      function formatLongDateEs(d) {
+        const dt = new Date(2026, d.monthIdx, d.day);
+        const weekday = WEEKDAYS_CAP[dt.getDay()];
+        return weekday + ", " + d.day + " de " + d.monthName + " de 2026";
       }
 
       // =========================================================================
@@ -941,9 +1035,36 @@
       const ctx = canvas.getContext("2d");
       const dateInput = document.getElementById("dateInput");
 
+      // Calcula el DOY (0..364) de la próxima salida de MarasMTB (Martes=2, Jueves=4, Sábado=6)
+      function computeNextRideDoy() {
+        const now = new Date();
+        const rideDays = [2, 4, 6]; // Martes, Jueves, Sábado
+        for (let offset = 0; offset <= 14; offset++) {
+          const candidate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+          const dow = candidate.getDay();
+          if (rideDays.indexOf(dow) === -1) continue;
+
+          const monthIdx = candidate.getMonth();
+          const day = candidate.getDate();
+          const clampedDay = Math.min(day, MONTHS[monthIdx].days);
+          const candidateDoy = toDoy(monthIdx, clampedDay);
+          const stepMins = DAYS_DATA[candidateDoy].stepMins;
+
+          if (offset === 0) {
+            const nowMins = now.getHours() * 60 + now.getMinutes();
+            if (nowMins > stepMins) {
+              continue; // Ya pasó el horario de salida de hoy
+            }
+          }
+          return candidateDoy;
+        }
+        return toDoy(11, 6);
+      }
+
       const state = {
-        selectedDoy: toDoy(11, 6), // Inicia en 6 de diciembre (2026-12-06)
+        selectedDoy: computeNextRideDoy(),
         darkMode: true,            // Modo oscuro activado por defecto
+        followCursor: false,       // Apagado por defecto: mover el mouse no cambia la fecha
         showTooltip: true,
         showDusk: true,
         showMarkers: true,
@@ -1053,7 +1174,7 @@
       function drawFloatingTooltip(targetCtx, width, height, pad, plotW, plotH, sel, hx, hyStep, pal) {
         const lines = [
           {
-            text: sel.labelCap + (sel.isDay6 ? "  ·  ★ Día 6 (Cambio)" : ""),
+            text: formatLongDateEs(sel) + (sel.isDay6 ? "  ·  ★ Día 6 (Cambio)" : ""),
             color: pal.tooltipHeader,
             font: "800 13px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
             isHeader: true
@@ -1551,7 +1672,7 @@
           dateInput.value = d.iso;
         }
 
-        document.getElementById("roDateText").textContent = d.label;
+        document.getElementById("roDateText").textContent = WEEKDAYS_CAP[new Date(2026, d.monthIdx, d.day).getDay()];
         document.getElementById("roPeriod").textContent = "Tramo: " + d.periodLabel;
 
         const badge = document.getElementById("roDayBadge");
@@ -1570,10 +1691,13 @@
         document.getElementById("roSunDusk").innerHTML =
           '<span style="color: var(--amber-accent);">' + minsToHhmm(d.sunsetMins) + " hs</span>" +
           '<span style="color: var(--text-dim); font-weight: 500;"> · </span>' +
-          '<span style="color: var(--indigo-accent); font-size: 16px;">Anochecer ' + minsToHhmm(d.duskMins) + " hs</span>";
+          '<span style="color: var(--indigo-accent); font-size: 18px;">' + minsToHhmm(d.duskMins) + " hs</span>";
 
-        document.getElementById("roSunMarginBig").textContent = formatDurationCompact(d.sunMargin) + " sol";
-        document.getElementById("roDuskMarginSub").textContent = formatDurationCompact(d.duskMargin) + " hasta anochecer";
+        document.getElementById("roSunMarginBig").innerHTML =
+          '<span style="color: var(--amber-accent);">' + formatDurationCompact(d.sunMargin) + "</span>" +
+          '<span style="color: var(--text-dim); font-weight: 500;"> · </span>' +
+          '<span style="color: var(--indigo-accent); font-size: 18px;">' + formatDurationCompact(d.duskMargin) + "</span>";
+        document.getElementById("roDuskMarginSub").textContent = "Luz solar y luz total";
       }
 
       function selectDay(doy, syncDateInput) {
@@ -1611,37 +1735,56 @@
         }
       });
 
-      // Interacción Mouse / Touch sobre el Canvas
-      function handlePointer(clientX) {
+      // Convierte posición X del puntero a DOY (0..364)
+      function clientXToDoy(clientX) {
         const rect = canvas.getBoundingClientRect();
         const pad = getPlotPadding(false, rect.width);
         const plotW = Math.max(60, rect.width - pad.left - pad.right);
         const relX = clientX - rect.left - pad.left;
         const ratio = Math.max(0, Math.min(1, relX / plotW));
-        const doy = Math.round(ratio * 364);
+        return Math.round(ratio * 364);
+      }
 
+      // Interacción Mouse / Touch sobre el Canvas
+      canvas.addEventListener("mousemove", function (e) {
+        if (!state.followCursor) return;
+        const doy = clientXToDoy(e.clientX);
         state.selectedDoy = doy;
         state.showTooltip = true;
         updateReadout(doy, true);
-        ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
-        drawChart(ctx, rect.width, rect.height, { isExport: false });
-      }
+        resizeAndRender();
+      });
 
-      canvas.addEventListener("mousemove", function (e) {
-        handlePointer(e.clientX);
+      canvas.addEventListener("click", function (e) {
+        const doy = clientXToDoy(e.clientX);
+        selectDay(doy, true);
       });
 
       canvas.addEventListener("touchstart", function (e) {
         if (e.touches && e.touches.length > 0) {
-          handlePointer(e.touches[0].clientX);
+          const doy = clientXToDoy(e.touches[0].clientX);
+          selectDay(doy, true);
         }
       }, { passive: true });
 
       canvas.addEventListener("touchmove", function (e) {
-        if (e.touches && e.touches.length > 0) {
-          handlePointer(e.touches[0].clientX);
+        if (state.followCursor && e.touches && e.touches.length > 0) {
+          const doy = clientXToDoy(e.touches[0].clientX);
+          selectDay(doy, true);
         }
       }, { passive: true });
+
+      const toggleFollowCursor = document.getElementById("toggleFollowCursor");
+      toggleFollowCursor.checked = state.followCursor;
+      toggleFollowCursor.addEventListener("change", function () {
+        state.followCursor = this.checked;
+      });
+
+      document.getElementById("btnNextRide").addEventListener("click", function () {
+        const nextDoy = computeNextRideDoy();
+        selectDay(nextDoy, true);
+        showToast("✓ Próxima salida: " + DAYS_DATA[nextDoy].labelCap);
+      });
 
       // Botón interruptor Modo Oscuro / Modo Claro
       const btnToggleTheme = document.getElementById("btnToggleTheme");
