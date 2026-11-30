@@ -332,44 +332,54 @@
       gap: 8px;
     }
 
-    .swatch-step {
+    .swatch-step,
+    .swatch-sunset,
+    .swatch-dusk {
       width: 22px;
       height: 4px;
-      background: var(--brand-accent);
       border-radius: 2px;
       position: relative;
       display: inline-block;
     }
 
-    .swatch-step::after {
+    .swatch-step::after,
+    .swatch-sunset::after,
+    .swatch-dusk::after {
       content: "";
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--brand-accent);
       border: 2px solid var(--bg-card);
       position: absolute;
       top: -2px;
       left: 7px;
+    }
+
+    .swatch-step {
+      background: var(--brand-accent);
+    }
+
+    .swatch-step::after {
+      background: var(--brand-accent);
       box-shadow: 0 0 0 1px var(--brand-accent);
     }
 
     .swatch-sunset {
-      width: 22px;
-      height: 12px;
-      background: rgba(245, 158, 11, 0.25);
-      border-top: 3px solid #f59e0b;
-      border-radius: 2px;
-      display: inline-block;
+      background: var(--amber-accent);
+    }
+
+    .swatch-sunset::after {
+      background: var(--amber-accent);
+      box-shadow: 0 0 0 1px var(--amber-accent);
     }
 
     .swatch-dusk {
-      width: 22px;
-      height: 12px;
-      background: rgba(167, 139, 250, 0.16);
-      border-top: 2.5px dashed var(--indigo-accent);
-      border-radius: 2px;
-      display: inline-block;
+      background: var(--indigo-accent);
+    }
+
+    .swatch-dusk::after {
+      background: var(--indigo-accent);
+      box-shadow: 0 0 0 1px var(--indigo-accent);
     }
 
     .toggle-group {
@@ -663,8 +673,8 @@
           <span class="stat-label">Salida MarasMTB</span>
           <span class="stat-pill">7 escalones</span>
         </div>
-        <div id="roStart" class="stat-value dual" style="color: var(--brand-accent);">18:30 hs</div>
-        <div class="stat-sub">Cambio cada día 6 · ±15 min</div>
+        <div id="roStart" class="stat-value dual" style="color: var(--brand-accent);">18:30hs</div>
+        <div class="stat-sub">🕔 Cambio cada día 6 · ±15 min</div>
       </div>
 
       <!-- Tarjeta 3: Atardecer y Anochecer -->
@@ -674,11 +684,11 @@
           <span class="stat-pill amber">Neuquén Cap.</span>
         </div>
         <div id="roSunDusk" class="stat-value dual">
-          <span style="color: var(--amber-accent);">20:47 hs</span>
+          <span style="color: var(--amber-accent);">20:47hs</span>
           <span style="color: var(--text-dim); font-weight: 500;"> · </span>
-          <span style="color: var(--indigo-accent); font-size: 18px;">21:19 hs</span>
+          <span style="color: var(--indigo-accent); font-size: 18px;">21:19hs</span>
         </div>
-        <div class="stat-sub">Puesta de sol y crepúsculo civil</div>
+        <div class="stat-sub">🌇 Puesta de sol y 🌆 crepúsculo civil</div>
       </div>
 
       <!-- Tarjeta 4: Margen de luz disponible -->
@@ -702,15 +712,15 @@
         <div class="legend-items">
           <div class="legend-item">
             <span class="swatch-step"></span>
-            <span style="color: var(--brand-accent); font-weight: 800;">Horario de Salida MarasMTB</span>
+            <span style="color: var(--brand-accent); font-weight: 800;">🚴 Horario de Salida MarasMTB</span>
           </div>
           <div class="legend-item">
             <span class="swatch-sunset"></span>
-            <span style="color: var(--amber-accent);">Atardecer (puesta del sol)</span>
+            <span style="color: var(--amber-accent);">🌇 Atardecer (puesta del sol)</span>
           </div>
           <div class="legend-item">
             <span class="swatch-dusk"></span>
-            <span style="color: var(--indigo-accent);">Anochecer (crepúsculo civil)</span>
+            <span style="color: var(--indigo-accent);">🌆 Anochecer (crepúsculo civil)</span>
           </div>
         </div>
 
@@ -732,7 +742,7 @@
 
       <div class="chart-footer">
         <span><strong>Interactivo:</strong> Elegí una fecha arriba o deslizá el cursor/dedo sobre el gráfico para inspeccionar el globo flotante.</span>
-        <span><strong>Eje Y:</strong> 17:00 hs a 21:30 hs (marcas cada 15 min) · <strong>Referencia:</strong> Neuquén Capital</span>
+        <span><strong>Eje Y:</strong> 17:00hs a 21:30hs (marcas cada 15 min) · <strong>Referencia:</strong> Neuquén Capital</span>
       </div>
     </section>
 
@@ -995,18 +1005,18 @@
       // 3. POBLAR GRILLA INFERIOR DE LOS 12 TRAMOS (CLICKEABLES)
       // =========================================================================
       const TRAMOS_SUMMARY = [
-        { label: "6 Ene – 5 Feb", time: "18:15 hs", sun: "21:01", dusk: "21:32", targetDoy: toDoy(0, 6) },
-        { label: "6 Feb – 5 Mar", time: "18:00 hs", sun: "20:43", dusk: "21:12", targetDoy: toDoy(1, 6) },
-        { label: "6 Mar – 5 Abr", time: "17:45 hs", sun: "20:05", dusk: "20:32", targetDoy: toDoy(2, 6) },
-        { label: "6 Abr – 5 May", time: "17:30 hs", sun: "19:17", dusk: "19:43", targetDoy: toDoy(3, 6) },
-        { label: "6 May – 5 Jun", time: "17:15 hs", sun: "18:37", dusk: "19:05", targetDoy: toDoy(4, 6) },
-        { label: "6 Jun – 5 Jul", time: "17:00 hs", sun: "18:17", dusk: "18:47", targetDoy: toDoy(5, 6), solstice: true },
-        { label: "6 Jul – 5 Ago", time: "17:15 hs", sun: "18:23", dusk: "18:53", targetDoy: toDoy(6, 6) },
-        { label: "6 Ago – 5 Sep", time: "17:30 hs", sun: "18:47", dusk: "19:15", targetDoy: toDoy(7, 6) },
-        { label: "6 Sep – 5 Oct", time: "17:45 hs", sun: "19:15", dusk: "19:41", targetDoy: toDoy(8, 6) },
-        { label: "6 Oct – 5 Nov", time: "18:00 hs", sun: "19:42", dusk: "20:09", targetDoy: toDoy(9, 6) },
-        { label: "6 Nov – 5 Dic", time: "18:15 hs", sun: "20:15", dusk: "20:44", targetDoy: toDoy(10, 6) },
-        { label: "6 Dic – 5 Ene", time: "18:30 hs", sun: "20:47", dusk: "21:19", targetDoy: toDoy(11, 6), solstice: true }
+        { label: "6 Ene – 5 Feb", time: "18:15hs", sun: "21:01", dusk: "21:32", targetDoy: toDoy(0, 6) },
+        { label: "6 Feb – 5 Mar", time: "18:00hs", sun: "20:43", dusk: "21:12", targetDoy: toDoy(1, 6) },
+        { label: "6 Mar – 5 Abr", time: "17:45hs", sun: "20:05", dusk: "20:32", targetDoy: toDoy(2, 6) },
+        { label: "6 Abr – 5 May", time: "17:30hs", sun: "19:17", dusk: "19:43", targetDoy: toDoy(3, 6) },
+        { label: "6 May – 5 Jun", time: "17:15hs", sun: "18:37", dusk: "19:05", targetDoy: toDoy(4, 6) },
+        { label: "6 Jun – 5 Jul", time: "17:00hs", sun: "18:17", dusk: "18:47", targetDoy: toDoy(5, 6), solstice: true },
+        { label: "6 Jul – 5 Ago", time: "17:15hs", sun: "18:23", dusk: "18:53", targetDoy: toDoy(6, 6) },
+        { label: "6 Ago – 5 Sep", time: "17:30hs", sun: "18:47", dusk: "19:15", targetDoy: toDoy(7, 6) },
+        { label: "6 Sep – 5 Oct", time: "17:45hs", sun: "19:15", dusk: "19:41", targetDoy: toDoy(8, 6) },
+        { label: "6 Oct – 5 Nov", time: "18:00hs", sun: "19:42", dusk: "20:09", targetDoy: toDoy(9, 6) },
+        { label: "6 Nov – 5 Dic", time: "18:15hs", sun: "20:15", dusk: "20:44", targetDoy: toDoy(10, 6) },
+        { label: "6 Dic – 5 Ene", time: "18:30hs", sun: "20:47", dusk: "21:19", targetDoy: toDoy(11, 6), solstice: true }
       ];
 
       const periodsGrid = document.getElementById("periodsGrid");
@@ -1071,8 +1081,8 @@
         showSolstices: true
       };
 
-      const Y_MIN = 1020; // 17:00 hs
-      const Y_MAX = 1296; // 21:36 hs
+      const Y_MIN = 1020; // 17:00hs
+      const Y_MAX = 1296; // 21:36hs
 
       function getCanvasPalette() {
         if (state.darkMode) {
@@ -1174,23 +1184,23 @@
       function drawFloatingTooltip(targetCtx, width, height, pad, plotW, plotH, sel, hx, hyStep, pal) {
         const lines = [
           {
-            text: formatLongDateEs(sel) + (sel.isDay6 ? "  ·  ★ Día 6 (Cambio)" : ""),
+            text: "📅 " + formatLongDateEs(sel) + (sel.isDay6 ? "  ·  🕔 Día 6 (Cambio)" : ""),
             color: pal.tooltipHeader,
             font: "800 13px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
             isHeader: true
           },
           {
-            text: "Salida MarasMTB: " + minsToHhmm(sel.stepMins) + " hs",
+            text: "🚴 Salida MarasMTB: " + minsToHhmm(sel.stepMins) + "hs",
             color: pal.tooltipStep,
             font: "700 12px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
           },
           {
-            text: "Atardecer: " + minsToHhmm(sel.sunsetMins) + " hs  (Luz solar: " + formatDurationCompact(sel.sunMargin) + ")",
+            text: "🌇 Atardecer: " + minsToHhmm(sel.sunsetMins) + "hs  (Luz solar: " + formatDurationCompact(sel.sunMargin) + ")",
             color: pal.tooltipSun,
             font: "700 12px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
           },
           {
-            text: "Anochecer: " + minsToHhmm(sel.duskMins) + " hs  (Luz total: " + formatDurationCompact(sel.duskMargin) + ")",
+            text: "🌆 Anochecer: " + minsToHhmm(sel.duskMins) + "hs  (Luz total: " + formatDurationCompact(sel.duskMargin) + ")",
             color: pal.tooltipDusk,
             font: "700 12px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
           }
@@ -1327,10 +1337,10 @@
           targetCtx.textAlign = "right";
           targetCtx.font = "700 15px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
           targetCtx.fillStyle = "#ffffff";
-          targetCtx.fillText("▬ Salida MarasMTB   ▬ Atardecer   ┅ Anochecer (Crepúsculo)", width - 48, 55);
+          targetCtx.fillText("━●━ Salida MarasMTB   ━●━ Atardecer   ━●━ Anochecer (Crepúsculo)", width - 48, 55);
         }
 
-        // --- EJE Y CADA 15 MINUTOS (17:00 HS A 21:30 HS) ---
+        // --- EJE Y CADA 15 MINUTOS (17:00HS A 21:30HS) ---
         targetCtx.textAlign = "right";
         targetCtx.textBaseline = "middle";
 
@@ -1414,8 +1424,8 @@
             else targetCtx.lineTo(x, y);
           }
           targetCtx.strokeStyle = pal.duskColor;
-          targetCtx.lineWidth = opts.isExport ? 3 : 2.3;
-          targetCtx.setLineDash([7, 5]);
+          targetCtx.lineWidth = opts.isExport ? 4.2 : 3.2;
+          //targetCtx.setLineDash([7, 5]);
           targetCtx.stroke();
           targetCtx.setLineDash([]);
         }
@@ -1457,7 +1467,7 @@
           else targetCtx.lineTo(x, y);
         }
         targetCtx.strokeStyle = pal.sunColor;
-        targetCtx.lineWidth = opts.isExport ? 3.5 : 2.8;
+        targetCtx.lineWidth = opts.isExport ? 4.2 : 3.2;
         targetCtx.stroke();
 
         // --- MARCADORES DE SOLSTICIOS (21 JUN Y 21 DIC) ---
@@ -1650,7 +1660,7 @@
           targetCtx.textAlign = "left";
           targetCtx.textBaseline = "middle";
           targetCtx.fillText(
-            "Regla MarasMTB: Todos los días 6 de cada mes se ajusta el horario 15 min (entre 17:00 hs y 18:30 hs).",
+            "Regla MarasMTB: Todos los días 6 de cada mes se ajusta el horario 15 min (entre 17:00hs y 18:30hs).",
             48,
             height - 24
           );
@@ -1686,18 +1696,18 @@
           badge.textContent = "Día " + (d.doy + 1) + " / 365";
         }
 
-        document.getElementById("roStart").textContent = minsToHhmm(d.stepMins) + " hs";
+        document.getElementById("roStart").textContent = minsToHhmm(d.stepMins) + "hs";
 
         document.getElementById("roSunDusk").innerHTML =
-          '<span style="color: var(--amber-accent);">' + minsToHhmm(d.sunsetMins) + " hs</span>" +
+          '<span style="color: var(--amber-accent);">' + minsToHhmm(d.sunsetMins) + "hs</span>" +
           '<span style="color: var(--text-dim); font-weight: 500;"> · </span>' +
-          '<span style="color: var(--indigo-accent); font-size: 18px;">' + minsToHhmm(d.duskMins) + " hs</span>";
+          '<span style="color: var(--indigo-accent); font-size: 18px;">' + minsToHhmm(d.duskMins) + "hs</span>";
 
         document.getElementById("roSunMarginBig").innerHTML =
           '<span style="color: var(--amber-accent);">' + formatDurationCompact(d.sunMargin) + "</span>" +
           '<span style="color: var(--text-dim); font-weight: 500;"> · </span>' +
           '<span style="color: var(--indigo-accent); font-size: 18px;">' + formatDurationCompact(d.duskMargin) + "</span>";
-        document.getElementById("roDuskMarginSub").textContent = "Luz solar y luz total";
+        document.getElementById("roDuskMarginSub").textContent = "🌇 Luz solar y 🌆 luz total";
       }
 
       function selectDay(doy, syncDateInput) {
