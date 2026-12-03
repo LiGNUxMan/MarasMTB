@@ -959,14 +959,14 @@
 
       <div class="res-metrics">
         <div class="metric-tile">
-          <div class="metric-title">Desnivel cada 10 km</div>
+          <div class="metric-title">Desnivel en 10 km (equiv.)</div>
           <div class="metric-value" id="elevOutput">+462 m</div>
-          <div class="metric-sub" id="elevPerKmOutput">+46.2 m por km</div>
+          <div class="metric-sub" id="elevPerKmOutput">+4.62% media · ~46.2 m/km</div>
         </div>
         <div class="metric-tile">
           <div class="metric-title">Potencia extra viento</div>
           <div class="metric-value" id="wattsOutput">+240 W</div>
-          <div class="metric-sub" id="wkgOutput">+2.93 W/kg extra</div>
+          <div class="metric-sub" id="wkgOutput">+2.93 W/kg (peso ciclista)</div>
         </div>
       </div>
 
@@ -1278,9 +1278,9 @@
         slopeSummary.innerHTML = `A <strong>${p.speed} km/h</strong> contra <strong>${p.wind} km/h</strong> de frente hacés el mismo esfuerzo que subir una rampa continua del <strong>${res.slopePct.toFixed(2)}%</strong>.`;
 
         elevOutput.textContent = `+${Math.round(res.elev10km)} m`;
-        elevPerKmOutput.textContent = `+${res.elevPerKm.toFixed(1)} m por km`;
+        elevPerKmOutput.textContent = `+${res.slopePct.toFixed(2)}% media · ~${res.elevPerKm.toFixed(1)} m/km`;
         wattsOutput.textContent = `+${Math.round(res.extraWatts)} W`;
-        wkgOutput.textContent = `+${(res.extraWatts / p.rider).toFixed(2)} W/kg extra`;
+        wkgOutput.textContent = `+${(res.extraWatts / p.rider).toFixed(2)} W/kg (peso ciclista)`;
 
         syncQuickPills(p);
         renderChart();
