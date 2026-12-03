@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equivalencia Viento de Frente vs. Pendiente | MarasMTB XCM</title>
+  <style>
+    :root {
+      --bg-body: #090d16;
+      --bg-card: #111827;
+      --bg-card-alt: #0f1623;
+      --bg-input: #1a2333;
+      --bg-input-hover: #232f44;
+      --border: #1f2937;
+      --border-strong: #2d3b52;
+      --border-focus: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #f59e0b;
+      --accent-bright: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --cyan: #38bdf8;
+      --canvas-bg: #0c121e;
+      --grid-line: rgba(51, 65, 85, 0.45);
+      --grid-zero: #334155;
+      --tooltip-bg: rgba(15, 23, 38, 0.96);
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+    }
+
+    html[data-theme="light"] {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-alt: #f8fafc;
+      --bg-input: #f1f5f9;
+      --bg-input-hover: #e2e8f0;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --border-focus: #d97706;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #d97706;
+      --accent-bright: #f59e0b;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --cyan: #0284c7;
+      --canvas-bg: #ffffff;
+      --grid-line: rgba(148, 163, 184, 0.35);
+      --grid-zero: #94a3b8;
+      --tooltip-bg: rgba(255, 255, 255, 0.97);
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.45;
+      padding: 18px 16px 40px;
+      min-height: 100vh;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ENCABEZADO ESTILO MARASMTB XCM */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f3d56 0%, #155372 60%, #175c7e 100%);
+      border: 1px solid #226788;
+      border-radius: 20px;
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 12px 32px rgba(6, 24, 38, 0.45);
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(9, 25, 38, 0.48);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      color: #e0f2fe;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .btn-live-weather {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      color: #f0f9ff;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-live-weather:hover {
+      background: rgba(56, 189, 248, 0.3);
+      border-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-live-weather.loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .hero-subtitle {
+      font-size: 0.92rem;
+      color: #bae6fd;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-theme {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(11, 28, 42, 0.55);
+      border: 1px solid rgba(148, 197, 224, 0.28);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-theme:hover {
+      background: rgba(11, 28, 42, 0.8);
+      border-color: rgba(186, 230, 253, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      border: 1px solid #fcd34d;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.45);
+      transition: all 0.18s ease;
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp:active {
+      transform: translateY(0);
+    }
+
+    /* FILA DE CASILLAS DE PARÁMETROS */
+    .params-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .param-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.18s ease, background-color 0.22s ease;
+    }
+
+    .param-card:focus-within {
+      border-color: var(--border-focus);
+    }
+
+    .param-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .param-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .param-unit {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      background: var(--bg-input);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .info-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--cyan);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: all 0.15s;
+    }
+
+    .info-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .step-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-weight: 700;
+      width: 34px;
+      height: 38px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s, color 0.15s;
+      user-select: none;
+    }
+
+    .step-btn:hover {
+      background: var(--bg-input-hover);
+      color: var(--text-main);
+    }
+
+    .step-btn:active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    input[type="number"] {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 800;
+      padding: 6px 4px;
+      text-align: center;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .mini-pills {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .mini-pill {
+      flex: 1;
+      text-align: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 4px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .mini-pill:hover,
+    .mini-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Cajón desplegable de info CdA + Densidad aire y Gravedad */
+    .drawer-box {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-box.open {
+      display: flex;
+    }
+
+    .atmos-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .atmos-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+    }
+
+    .atmos-item input {
+      width: 58px;
+      font-size: 0.85rem;
+      padding: 2px;
+    }
+
+    /* TARJETA DE RESULTADO DESTACADO */
+    .result-banner {
+      background: var(--bg-card);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1.2fr 1.1fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .res-primary {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .res-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .res-slope-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .res-slope {
+      font-size: 2.85rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .res-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .res-summary {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .res-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .metric-tile {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .metric-title {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .metric-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .metric-sub {
+      font-size: 0.71rem;
+      color: var(--cyan);
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    .fantasias-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .fantasias-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+    }
+
+    .fantasias-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .fantasy-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .fantasy-btn span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .fantasy-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* TARJETA DEL GRÁFICO INTERACTIVO */
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chart-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .chart-tip {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 0.76rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .legend-item:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .legend-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      border-radius: 14px;
+      background: var(--canvas-bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    /* GLOBO FLOTANTE (TOOLTIP) */
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--tooltip-bg);
+      border: 1.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px 13px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      font-size: 0.8rem;
+      min-width: 210px;
+      z-index: 20;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.1s ease, transform 0.1s ease;
+    }
+
+    .tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tt-slope {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .tt-speed-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-input);
+      color: var(--text-main);
+    }
+
+    .tt-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 3px;
+      color: var(--text-muted);
+    }
+
+    .tt-line strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .tt-action {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed var(--border);
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    /* Toast de notificación */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f3d56;
+      color: #ffffff;
+      border: 1px solid #38bdf8;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .params-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .result-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero-banner {
+        padding: 18px 20px;
+      }
+      .hero-title {
+        font-size: 1.42rem;
+      }
+      .params-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .params-grid .param-card:last-child {
+        grid-column: span 2;
+      }
+      .canvas-container {
+        height: 340px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .params-grid {
+        grid-template-columns: 1fr;
+      }
+      .params-grid .param-card:last-child {
+        grid-column: span 1;
+      }
+      .hero-actions {
+        width: 100%;
+      }
+      .btn-theme,
+      .btn-whatsapp {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. ENCABEZADO ESTILO MARASMTB XCM -->
+    <header class="hero-banner">
+      <div class="hero-left">
+        <div class="hero-top-row">
+          <div class="hero-pill" id="sourcePill">MARASMTB XCM 🚴‍♂️🚴‍♀️ · NEUQUÉN CAPITAL</div>
+          <button type="button" class="btn-live-weather" id="liveWeatherBtn" title="Actualizar clima en vivo (presión, temperatura, densidad y viento)">
+            <span id="weatherIcon">🌐</span>
+            <span id="weatherBtnText">Clima en vivo</span>
+          </button>
+        </div>
+        <h1 class="hero-title">Equivalencia Viento de Frente vs. Pendiente</h1>
+        <p class="hero-subtitle">Calculadora Física y Gráfico de Pendiente Positiva (+%) según Viento, Velocidad y Aerodinámica</p>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="btn-theme" id="themeToggleBtn">
+          <span id="themeIcon">☀️</span>
+          <span id="themeText">Modo Claro</span>
+        </button>
+        <button type="button" class="btn-whatsapp" id="exportPngBtn">
+          <span>⬇ Descargar PNG para WhatsApp</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. CASILLAS DE PARÁMETROS SUPERIORES -->
+    <section class="params-grid" aria-label="Parámetros de cálculo">
+      <!-- Casilla 1: Viento de frente -->
+      <div class="param-card">
+        <div class="param-head">
+          <span class="param-label">Viento de Frente</span>
+          <span class="param-unit">km/h</span>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-target="windInput" data-step="-5" aria-label="Restar 5 km/h">−</button>
+          <input type="number" id="windInput" value="40" min="0" max="100" step="1" />
+          <button type="button" class="step-btn" data-target="windInput" data-step="5" aria-label="Sumar 5 km/h">+</button>
+        </div>
+        <div class="mini-pills">
+          <button type="button" class="mini-pill" data-set-wind="15">15</button>
+          <button type="button" class="mini-pill" data-set-wind="25">25</button>
+          <button type="button" class="mini-pill active" data-set-wind="40">40</button>
+          <button type="button" class="mini-pill" data-set-wind="55">55</button>
+          <button type="button" class="mini-pill" data-set-wind="70">70</button>
+        </div>
+      </div>
+
+      <!-- Casilla 2: Velocidad de avance -->
+      <div class="param-card">
+        <div class="param-head">
+          <span class="param-label">Velocidad Avance</span>
+          <span class="param-unit">km/h</span>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-target="speedInput" data-step="-1" aria-label="Restar 1 km/h">−</button>
+          <input type="number" id="speedInput" value="20" min="5" max="70" step="1" />
+          <button type="button" class="step-btn" data-target="speedInput" data-step="1" aria-label="Sumar 1 km/h">+</button>
+        </div>
+        <div class="mini-pills">
+          <button type="button" class="mini-pill" data-set-speed="15">15</button>
+          <button type="button" class="mini-pill active" data-set-speed="20">20</button>
+          <button type="button" class="mini-pill" data-set-speed="25">25</button>
+          <button type="button" class="mini-pill" data-set-speed="30">30</button>
+          <button type="button" class="mini-pill" data-set-speed="40">40</button>
+        </div>
+      </div>
+
+      <!-- Casilla 3: Peso ciclista -->
+      <div class="param-card">
+        <div class="param-head">
+          <span class="param-label">Peso Ciclista</span>
+          <span class="param-unit">kg</span>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-target="riderInput" data-step="-1" aria-label="Restar 1 kg">−</button>
+          <input type="number" id="riderInput" value="82" min="35" max="160" step="0.5" />
+          <button type="button" class="step-btn" data-target="riderInput" data-step="1" aria-label="Sumar 1 kg">+</button>
+        </div>
+        <div class="mini-pills">
+          <button type="button" class="mini-pill" data-set-rider="65">65</button>
+          <button type="button" class="mini-pill" data-set-rider="75">75</button>
+          <button type="button" class="mini-pill active" data-set-rider="82">82</button>
+          <button type="button" class="mini-pill" data-set-rider="90">90</button>
+        </div>
+      </div>
+
+      <!-- Casilla 4: Peso bicicleta -->
+      <div class="param-card">
+        <div class="param-head">
+          <span class="param-label">Peso Bicicleta</span>
+          <span class="param-unit">kg</span>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-target="bikeInput" data-step="-0.5" aria-label="Restar 0.5 kg">−</button>
+          <input type="number" id="bikeInput" value="13.5" min="5" max="30" step="0.5" />
+          <button type="button" class="step-btn" data-target="bikeInput" data-step="0.5" aria-label="Sumar 0.5 kg">+</button>
+        </div>
+        <div class="mini-pills">
+          <button type="button" class="mini-pill" data-set-bike="9.5">9.5</button>
+          <button type="button" class="mini-pill" data-set-bike="11.5">11.5</button>
+          <button type="button" class="mini-pill active" data-set-bike="13.5">13.5</button>
+          <button type="button" class="mini-pill" data-set-bike="15.5">15.5</button>
+        </div>
+      </div>
+
+      <!-- Casilla 5: Aerodinámica CdA -->
+      <div class="param-card">
+        <div class="param-head">
+          <span class="param-label">Aerodinámica CdA</span>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <span class="param-unit">m²</span>
+            <button type="button" class="info-btn" id="cdaInfoBtn" title="Explicación de CdA y ajustes atmosféricos">?</button>
+          </div>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-target="cdaInput" data-step="-0.01" aria-label="Restar 0.01 CdA">−</button>
+          <input type="number" id="cdaInput" value="0.35" min="0.15" max="0.65" step="0.01" />
+          <button type="button" class="step-btn" data-target="cdaInput" data-step="0.01" aria-label="Sumar 0.01 CdA">+</button>
+        </div>
+        <div class="mini-pills">
+          <button type="button" class="mini-pill active" data-set-cda="0.35">MTB 0.35</button>
+          <button type="button" class="mini-pill" data-set-cda="0.30">Gravel 0.30</button>
+          <button type="button" class="mini-pill" data-set-cda="0.26">Ruta 0.26</button>
+          <button type="button" class="mini-pill" data-set-cda="0.22">Aero 0.22</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cajón discreto de explicación CdA + Densidad aire y Gravedad -->
+    <div class="drawer-box" id="cdaDrawer">
+      <div style="max-width: 640px;">
+        <strong style="color: var(--text-main);">Explicación sobre el CdA (Coeficiente aerodinámico × Área frontal):</strong><br/>
+        • <strong>MTB erguido:</strong> <code>0.35 – 0.40 m²</code> (manillar ancho y postura alta).<br/>
+        • <strong>Ruta agachado:</strong> <code>0.25 – 0.30 m²</code> · <strong>Contrarreloj / Aero:</strong> <code>~0.22 m²</code>.
+      </div>
+      <div class="atmos-controls">
+        <label class="atmos-item">
+          <span>Presión:</span>
+          <input type="number" id="pressureInput" value="1021.2" min="800" max="1100" step="0.1" />
+          <span>hPa</span>
+        </label>
+        <label class="atmos-item">
+          <span>Temp:</span>
+          <input type="number" id="tempInput" value="20" min="-20" max="50" step="0.5" />
+          <span>°C</span>
+        </label>
+        <label class="atmos-item">
+          <span>Densidad aire (ρ):</span>
+          <input type="number" id="rhoInput" value="1.00" min="0.80" max="1.40" step="0.01" />
+          <span>kg/m³</span>
+        </label>
+        <label class="atmos-item">
+          <span>Gravedad (g):</span>
+          <input type="number" id="gravityInput" value="9.81" min="9.70" max="9.90" step="0.01" />
+          <span>m/s²</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- 3. TARJETA DE RESULTADO DESTACADO -->
+    <section class="result-banner">
+      <div class="res-primary">
+        <div class="res-eyebrow">
+          <span>Pendiente Positiva Equivalente</span>
+          <span id="massChip" style="color: var(--cyan);">· Masa total: 95.5 kg</span>
+        </div>
+        <div class="res-slope-row">
+          <div class="res-slope" id="slopeOutput">+4.62%</div>
+          <div class="res-badge" id="slopeTag">Subida tendida</div>
+        </div>
+        <p class="res-summary" id="slopeSummary">
+          A <strong>20 km/h</strong> contra <strong>40 km/h</strong> de frente hacés el mismo esfuerzo que subir una rampa continua del <strong>4.62%</strong>.
+        </p>
+      </div>
+
+      <div class="res-metrics">
+        <div class="metric-tile">
+          <div class="metric-title">Desnivel cada 10 km</div>
+          <div class="metric-value" id="elevOutput">+462 m</div>
+          <div class="metric-sub" id="elevPerKmOutput">+46.2 m por km</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-title">Potencia extra viento</div>
+          <div class="metric-value" id="wattsOutput">+240 W</div>
+          <div class="metric-sub" id="wkgOutput">+2.93 W/kg extra</div>
+        </div>
+      </div>
+
+      <div class="fantasias-box">
+        <div class="fantasias-title">Fantasías Patagónicas (Presets)</div>
+        <div class="fantasias-grid">
+          <button type="button" class="fantasy-btn" data-f-wind="20" data-f-speed="25">
+            Brisa del Valle
+            <span>20 km/h · 25 km/h</span>
+          </button>
+          <button type="button" class="fantasy-btn" data-f-wind="40" data-f-speed="20">
+            Viento Neuquino
+            <span>40 km/h · 20 km/h</span>
+          </button>
+          <button type="button" class="fantasy-btn" data-f-wind="55" data-f-speed="20">
+            Ráfaga de Barda
+            <span>55 km/h · 20 km/h</span>
+          </button>
+          <button type="button" class="fantasy-btn" data-f-wind="35" data-f-speed="35">
+            Pelotón Lanzado
+            <span>35 km/h · 35 km/h</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GRÁFICO INTERACTIVO EN HTML5 CANVAS -->
+    <section class="chart-card">
+      <div class="chart-header">
+        <h2 class="chart-title">Curvas de Pendiente Equivalente (+%) vs. Viento de Frente (0 a 70 km/h)</h2>
+        <div class="chart-tip">🖱️ Hover para ver globo · <strong>Clic en el gráfico</strong> para cargar viento y velocidad arriba</div>
+      </div>
+
+      <div class="legend-bar" id="legendBar"></div>
+
+      <div class="canvas-container" id="canvasContainer">
+        <canvas id="chartCanvas"></canvas>
+        <div class="tooltip" id="chartTooltip">
+          <div class="tt-top">
+            <span class="tt-slope" id="ttSlope">+0.00%</span>
+            <span class="tt-speed-tag" id="ttSpeed">Vel: 20 km/h</span>
+          </div>
+          <div class="tt-line"><span>Viento de frente:</span> <strong id="ttWind">0 km/h</strong></div>
+          <div class="tt-line"><span>Desnivel / 10 km:</span> <strong id="ttElev">+0 m</strong></div>
+          <div class="tt-line"><span>Potencia extra aire:</span> <strong id="ttWatts">+0 W</strong></div>
+          <div class="tt-action">Clic para cargar en las casillas</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toastMsg">Imagen PNG generada para WhatsApp</div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const sourcePill = document.getElementById('sourcePill');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeText = document.getElementById('themeText');
+      const exportPngBtn = document.getElementById('exportPngBtn');
+      const toastMsg = document.getElementById('toastMsg');
+
+      const windInput = document.getElementById('windInput');
+      const speedInput = document.getElementById('speedInput');
+      const riderInput = document.getElementById('riderInput');
+      const bikeInput = document.getElementById('bikeInput');
+      const cdaInput = document.getElementById('cdaInput');
+      const pressureInput = document.getElementById('pressureInput');
+      const tempInput = document.getElementById('tempInput');
+      const rhoInput = document.getElementById('rhoInput');
+      const gravityInput = document.getElementById('gravityInput');
+      const liveWeatherBtn = document.getElementById('liveWeatherBtn');
+      const weatherIcon = document.getElementById('weatherIcon');
+      const weatherBtnText = document.getElementById('weatherBtnText');
+      const cdaInfoBtn = document.getElementById('cdaInfoBtn');
+      const cdaDrawer = document.getElementById('cdaDrawer');
+
+      const massChip = document.getElementById('massChip');
+      const slopeOutput = document.getElementById('slopeOutput');
+      const slopeTag = document.getElementById('slopeTag');
+      const slopeSummary = document.getElementById('slopeSummary');
+      const elevOutput = document.getElementById('elevOutput');
+      const elevPerKmOutput = document.getElementById('elevPerKmOutput');
+      const wattsOutput = document.getElementById('wattsOutput');
+      const wkgOutput = document.getElementById('wkgOutput');
+
+      const legendBar = document.getElementById('legendBar');
+      const canvasContainer = document.getElementById('canvasContainer');
+      const canvas = document.getElementById('chartCanvas');
+      const ctx = canvas.getContext('2d');
+      const tooltip = document.getElementById('chartTooltip');
+
+      const ttSlope = document.getElementById('ttSlope');
+      const ttSpeed = document.getElementById('ttSpeed');
+      const ttWind = document.getElementById('ttWind');
+      const ttElev = document.getElementById('ttElev');
+      const ttWatts = document.getElementById('ttWatts');
+
+      const NEUQUEN_BASE = { lat: -38.9516, lon: -68.0591, label: 'NEUQUÉN CAPITAL' };
+
+      const SPEED_CURVES = [
+        { speed: 10, color: '#38bdf8' },
+        { speed: 15, color: '#22d3ee' },
+        { speed: 20, color: '#34d399' },
+        { speed: 25, color: '#a3e635' },
+        { speed: 30, color: '#facc15' },
+        { speed: 35, color: '#fb923c' },
+        { speed: 40, color: '#f87171' },
+        { speed: 50, color: '#e879f9' },
+        { speed: 60, color: '#a78bfa' }
+      ];
+
+      const MAX_WIND = 70;
+      let isolatedSpeed = null;
+      let hoverState = null;
+      let geo = null;
+
+      function computeAirDensityFromAtmos(pHpa, tempC) {
+        const pPa = pHpa * 100;
+        const tempK = tempC + 273.15;
+        return pPa / (287.05 * tempK);
+      }
+
+      async function resolveLocationName(lat, lon) {
+        try {
+          const geoUrl = `https://geocoding-api.open-meteo.com/v1/reverse?latitude=${lat}&longitude=${lon}&count=1&language=es`;
+          const r = await fetch(geoUrl);
+          if (!r.ok) return null;
+          const j = await r.json();
+          const place = j.results && j.results[0];
+          if (!place) return null;
+          const city = (place.name || '').toUpperCase();
+          const region = (place.admin1 || '').toUpperCase();
+          return region && !city.includes(region) ? `${city} (${region})` : city;
+        } catch {
+          return null;
+        }
+      }
+
+      async function applyWeatherFromCoords(lat, lon, fallbackLabel, isGeo) {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,surface_pressure,wind_speed_10m`;
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error('Error al consultar servicio meteorológico');
+        const data = await resp.json();
+        const cur = data.current || {};
+
+        let locLabel = fallbackLabel;
+        if (isGeo) {
+          const resolved = await resolveLocationName(lat, lon);
+          locLabel = resolved ? `${resolved} · EN VIVO` : `UBICACIÓN ACTUAL (${Number(lat).toFixed(2)}, ${Number(lon).toFixed(2)})`;
+        } else {
+          locLabel = `${fallbackLabel} · EN VIVO`;
+        }
+
+        sourcePill.textContent = `MARASMTB XCM 🚴‍♂️🚴‍♀️ · ${locLabel}`;
+
+        if (typeof cur.surface_pressure === 'number') {
+          pressureInput.value = cur.surface_pressure.toFixed(1);
+        }
+        if (typeof cur.temperature_2m === 'number') {
+          tempInput.value = cur.temperature_2m.toFixed(1);
+        }
+
+        const pHpa = parseFloat(pressureInput.value) || 1021.2;
+        const tC = parseFloat(tempInput.value) || 20;
+        rhoInput.value = computeAirDensityFromAtmos(pHpa, tC).toFixed(2);
+
+        if (typeof cur.wind_speed_10m === 'number') {
+          const serviceWind = Math.max(0, Math.min(100, Math.round(cur.wind_speed_10m)));
+          windInput.value = String(serviceWind);
+        }
+
+        updateAll();
+        showToast(
+          `${locLabel}: Viento ${windInput.value} km/h · ${pressureInput.value} hPa · ${tempInput.value} °C · ρ ${rhoInput.value}`
+        );
+      }
+
+      async function fetchLiveWeather(silentOnError) {
+        liveWeatherBtn.classList.add('loading');
+        weatherIcon.textContent = '⏳';
+        weatherBtnText.textContent = 'Consultando...';
+
+        const restoreBtn = () => {
+          liveWeatherBtn.classList.remove('loading');
+          weatherIcon.textContent = '🌐';
+          weatherBtnText.textContent = 'Clima en vivo';
+        };
+
+        try {
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+              async pos => {
+                try {
+                  await applyWeatherFromCoords(
+                    pos.coords.latitude.toFixed(4),
+                    pos.coords.longitude.toFixed(4),
+                    'UBICACIÓN ACTUAL',
+                    true
+                  );
+                } catch {
+                  await applyWeatherFromCoords(NEUQUEN_BASE.lat, NEUQUEN_BASE.lon, NEUQUEN_BASE.label, false);
+                } finally {
+                  restoreBtn();
+                }
+              },
+              async () => {
+                try {
+                  await applyWeatherFromCoords(NEUQUEN_BASE.lat, NEUQUEN_BASE.lon, NEUQUEN_BASE.label, false);
+                } finally {
+                  restoreBtn();
+                }
+              },
+              { timeout: 4500 }
+            );
+          } else {
+            await applyWeatherFromCoords(NEUQUEN_BASE.lat, NEUQUEN_BASE.lon, NEUQUEN_BASE.label, false);
+            restoreBtn();
+          }
+        } catch {
+          restoreBtn();
+          if (!silentOnError) {
+            showToast('No se pudo actualizar el clima en vivo ahora');
+          }
+        }
+      }
+
+      function getParams() {
+        const wind = Math.max(0, Math.min(120, parseFloat(windInput.value) || 0));
+        const speed = Math.max(1, Math.min(90, parseFloat(speedInput.value) || 20));
+        const rider = Math.max(20, Math.min(200, parseFloat(riderInput.value) || 82));
+        const bike = Math.max(3, Math.min(50, parseFloat(bikeInput.value) || 13.5));
+        const cda = Math.max(0.1, Math.min(1.0, parseFloat(cdaInput.value) || 0.35));
+        const rho = Math.max(0.5, Math.min(1.8, parseFloat(rhoInput.value) || 1.0));
+        const g = Math.max(9.0, Math.min(10.5, parseFloat(gravityInput.value) || 9.81));
+
+        return {
+          wind,
+          speed,
+          rider,
+          bike,
+          totalMass: rider + bike,
+          cda,
+          rho,
+          g
+        };
+      }
+
+      function calculateEquivalence(speedKmh, windKmh, p) {
+        const v = speedKmh / 3.6;
+        const w = windKmh / 3.6;
+        const vAir = v + w;
+
+        const aeroForceWithWind = 0.5 * p.rho * p.cda * vAir * vAir;
+        const aeroForceNoWind = 0.5 * p.rho * p.cda * v * v;
+        const extraDragForce = aeroForceWithWind - aeroForceNoWind;
+
+        const sinTheta = Math.min(0.999, Math.max(-0.999, extraDragForce / (p.totalMass * p.g)));
+        const theta = Math.asin(sinTheta);
+        const slopePct = Math.tan(theta) * 100;
+
+        const extraWatts = extraDragForce * v;
+        const elev10km = slopePct * 100;
+        const elevPerKm = slopePct * 10;
+
+        return {
+          slopePct,
+          extraWatts,
+          elev10km,
+          elevPerKm
+        };
+      }
+
+      function getSlopeBadge(slopePct) {
+        if (slopePct < 1.0) return 'Llano / Brisa suave';
+        if (slopePct < 3.0) return 'Falso llano exigente';
+        if (slopePct < 5.5) return 'Subida tendida';
+        if (slopePct < 8.5) return 'Puerto sostenido';
+        if (slopePct < 12.0) return 'Rampa dura de barda';
+        return 'Muro épico patagónico';
+      }
+
+      function syncQuickPills(p) {
+        document.querySelectorAll('[data-set-wind]').forEach(btn => {
+          btn.classList.toggle('active', parseFloat(btn.dataset.setWind) === p.wind);
+        });
+        document.querySelectorAll('[data-set-speed]').forEach(btn => {
+          btn.classList.toggle('active', parseFloat(btn.dataset.setSpeed) === p.speed);
+        });
+        document.querySelectorAll('[data-set-rider]').forEach(btn => {
+          btn.classList.toggle('active', parseFloat(btn.dataset.setRider) === p.rider);
+        });
+        document.querySelectorAll('[data-set-bike]').forEach(btn => {
+          btn.classList.toggle('active', parseFloat(btn.dataset.setBike) === p.bike);
+        });
+        document.querySelectorAll('[data-set-cda]').forEach(btn => {
+          btn.classList.toggle('active', Math.abs(parseFloat(btn.dataset.setCda) - p.cda) < 0.001);
+        });
+      }
+
+      function updateAll() {
+        const p = getParams();
+        const res = calculateEquivalence(p.speed, p.wind, p);
+
+        massChip.textContent = `· Masa total: ${p.totalMass.toFixed(1)} kg`;
+        slopeOutput.textContent = `+${res.slopePct.toFixed(2)}%`;
+        slopeTag.textContent = getSlopeBadge(res.slopePct);
+        slopeSummary.innerHTML = `A <strong>${p.speed} km/h</strong> contra <strong>${p.wind} km/h</strong> de frente hacés el mismo esfuerzo que subir una rampa continua del <strong>${res.slopePct.toFixed(2)}%</strong>.`;
+
+        elevOutput.textContent = `+${Math.round(res.elev10km)} m`;
+        elevPerKmOutput.textContent = `+${res.elevPerKm.toFixed(1)} m por km`;
+        wattsOutput.textContent = `+${Math.round(res.extraWatts)} W`;
+        wkgOutput.textContent = `+${(res.extraWatts / p.rider).toFixed(2)} W/kg extra`;
+
+        syncQuickPills(p);
+        renderChart();
+      }
+
+      function buildLegend() {
+        legendBar.innerHTML = '';
+
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'legend-item' + (isolatedSpeed === null ? ' active' : '');
+        allBtn.textContent = 'Todas las curvas';
+        allBtn.addEventListener('click', () => {
+          isolatedSpeed = null;
+          buildLegend();
+          renderChart();
+        });
+        legendBar.appendChild(allBtn);
+
+        SPEED_CURVES.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'legend-item' + (isolatedSpeed === item.speed ? ' active' : '');
+          btn.innerHTML = `<span class="legend-dot" style="background:${item.color}"></span><span>${item.speed} km/h</span>`;
+          btn.title = `Aislar o mostrar curva de ${item.speed} km/h`;
+          btn.addEventListener('click', () => {
+            isolatedSpeed = isolatedSpeed === item.speed ? null : item.speed;
+            buildLegend();
+            renderChart();
+          });
+          legendBar.appendChild(btn);
+        });
+      }
+
+      function drawChartOnContext(targetCtx, width, height, isDark, showInteractiveMarkers) {
+        const p = getParams();
+
+        const palette = isDark
+          ? {
+              bg: '#0c121e',
+              grid: 'rgba(51, 65, 85, 0.45)',
+              axis: '#475569',
+              text: '#94a3b8',
+              title: '#f8fafc',
+              accent: '#fbbf24'
+            }
+          : {
+              bg: '#ffffff',
+              grid: 'rgba(148, 163, 184, 0.35)',
+              axis: '#94a3b8',
+              text: '#475569',
+              title: '#0f172a',
+              accent: '#d97706'
+            };
+
+        const maxCurveSpeed = isolatedSpeed !== null ? isolatedSpeed : 60;
+        const maxRes = calculateEquivalence(maxCurveSpeed, MAX_WIND, p);
+        const currentRes = calculateEquivalence(p.speed, Math.min(MAX_WIND, p.wind), p);
+        const rawMaxY = Math.max(10, maxRes.slopePct * 1.12, currentRes.slopePct * 1.15);
+        const yStep = rawMaxY <= 14 ? 2 : rawMaxY <= 28 ? 4 : 5;
+        const maxY = Math.ceil(rawMaxY / yStep) * yStep;
+
+        // Margen izquierdo amplio para separar el rótulo vertical de los valores del eje Y
+        const pad = {
+          top: 26,
+          right: 28,
+          bottom: 48,
+          left: 68
+        };
+
+        const plotW = Math.max(100, width - pad.left - pad.right);
+        const plotH = Math.max(100, height - pad.top - pad.bottom);
+
+        const toX = w => pad.left + (w / MAX_WIND) * plotW;
+        const toY = s => pad.top + plotH - (s / maxY) * plotH;
+        const fromX = px => Math.max(0, Math.min(MAX_WIND, ((px - pad.left) / plotW) * MAX_WIND));
+
+        targetCtx.fillStyle = palette.bg;
+        targetCtx.fillRect(0, 0, width, height);
+
+        targetCtx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        targetCtx.textAlign = 'right';
+        targetCtx.textBaseline = 'middle';
+
+        for (let yVal = 0; yVal <= maxY + 0.001; yVal += yStep) {
+          const y = toY(yVal);
+          targetCtx.beginPath();
+          targetCtx.moveTo(pad.left, y);
+          targetCtx.lineTo(pad.left + plotW, y);
+          targetCtx.strokeStyle = yVal === 0 ? palette.axis : palette.grid;
+          targetCtx.lineWidth = yVal === 0 ? 1.5 : 1;
+          targetCtx.stroke();
+
+          targetCtx.fillStyle = palette.text;
+          targetCtx.fillText(`+${yVal.toFixed(0)}%`, pad.left - 10, y);
+        }
+
+        targetCtx.textAlign = 'center';
+        targetCtx.textBaseline = 'top';
+        for (let wVal = 0; wVal <= MAX_WIND; wVal += 10) {
+          const x = toX(wVal);
+          targetCtx.beginPath();
+          targetCtx.moveTo(x, pad.top);
+          targetCtx.lineTo(x, pad.top + plotH);
+          targetCtx.strokeStyle = wVal === 0 ? palette.axis : palette.grid;
+          targetCtx.lineWidth = wVal === 0 ? 1.5 : 1;
+          targetCtx.stroke();
+
+          targetCtx.fillStyle = palette.text;
+          targetCtx.fillText(`${wVal}`, x, pad.top + plotH + 8);
+        }
+
+        targetCtx.fillStyle = palette.text;
+        targetCtx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        targetCtx.textAlign = 'center';
+        targetCtx.fillText('Viento de frente (km/h)', pad.left + plotW / 2, height - 18);
+
+        // Rótulo del eje Y desplazado sutilmente a la izquierda
+        targetCtx.save();
+        targetCtx.translate(12, pad.top + plotH / 2);
+        targetCtx.rotate(-Math.PI / 2);
+        targetCtx.fillText('Pendiente equivalente (+%)', 0, 0);
+        targetCtx.restore();
+
+        SPEED_CURVES.forEach(curve => {
+          const isDimmed = isolatedSpeed !== null && isolatedSpeed !== curve.speed;
+          const isHoveredCurve = showInteractiveMarkers && hoverState && hoverState.speed === curve.speed;
+
+          targetCtx.save();
+          targetCtx.beginPath();
+          for (let w = 0; w <= MAX_WIND; w += 1) {
+            const val = calculateEquivalence(curve.speed, w, p).slopePct;
+            const x = toX(w);
+            const y = toY(val);
+            if (w === 0) targetCtx.moveTo(x, y);
+            else targetCtx.lineTo(x, y);
+          }
+
+          targetCtx.strokeStyle = curve.color;
+          targetCtx.globalAlpha = isDimmed ? 0.14 : isHoveredCurve ? 1 : 0.88;
+          targetCtx.lineWidth = isHoveredCurve ? 3.5 : 2.3;
+          targetCtx.stroke();
+
+          if (!isDimmed) {
+            const endVal = calculateEquivalence(curve.speed, MAX_WIND, p).slopePct;
+            const endY = toY(endVal);
+            targetCtx.font = '700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+            targetCtx.fillStyle = curve.color;
+            targetCtx.textAlign = 'left';
+            targetCtx.textBaseline = 'middle';
+            targetCtx.fillText(`${curve.speed}`, pad.left + plotW + 5, endY);
+          }
+          targetCtx.restore();
+        });
+
+        const hasExactCurve = SPEED_CURVES.some(c => c.speed === p.speed);
+        if (!hasExactCurve) {
+          targetCtx.save();
+          targetCtx.setLineDash([5, 4]);
+          targetCtx.beginPath();
+          for (let w = 0; w <= MAX_WIND; w += 1) {
+            const val = calculateEquivalence(p.speed, w, p).slopePct;
+            const x = toX(w);
+            const y = toY(val);
+            if (w === 0) targetCtx.moveTo(x, y);
+            else targetCtx.lineTo(x, y);
+          }
+          targetCtx.strokeStyle = palette.accent;
+          targetCtx.lineWidth = 2;
+          targetCtx.stroke();
+          targetCtx.restore();
+        }
+
+        if (p.wind >= 0 && p.wind <= MAX_WIND) {
+          const activeSlope = calculateEquivalence(p.speed, p.wind, p).slopePct;
+          const ax = toX(p.wind);
+          const ay = toY(activeSlope);
+
+          targetCtx.save();
+          targetCtx.setLineDash([4, 4]);
+          targetCtx.strokeStyle = palette.accent;
+          targetCtx.lineWidth = 1.2;
+
+          targetCtx.beginPath();
+          targetCtx.moveTo(ax, ay);
+          targetCtx.lineTo(ax, pad.top + plotH);
+          targetCtx.stroke();
+
+          targetCtx.beginPath();
+          targetCtx.moveTo(pad.left, ay);
+          targetCtx.lineTo(ax, ay);
+          targetCtx.stroke();
+          targetCtx.restore();
+
+          targetCtx.beginPath();
+          targetCtx.arc(ax, ay, 6.5, 0, Math.PI * 2);
+          targetCtx.fillStyle = palette.accent;
+          targetCtx.fill();
+          targetCtx.lineWidth = 2.5;
+          targetCtx.strokeStyle = palette.bg;
+          targetCtx.stroke();
+
+          const badgeText = `${p.wind} km/h · ${p.speed} km/h → +${activeSlope.toFixed(2)}%`;
+          targetCtx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          const textW = targetCtx.measureText(badgeText).width + 14;
+          const boxX = ax + 10 + textW > pad.left + plotW ? ax - textW - 10 : ax + 10;
+          const boxY = Math.max(pad.top + 4, ay - 26);
+
+          targetCtx.fillStyle = isDark ? 'rgba(15, 23, 42, 0.92)' : 'rgba(255, 255, 255, 0.95)';
+          targetCtx.strokeStyle = palette.accent;
+          targetCtx.lineWidth = 1.2;
+          roundRect(targetCtx, boxX, boxY, textW, 22, 6);
+          targetCtx.fill();
+          targetCtx.stroke();
+
+          targetCtx.fillStyle = palette.title;
+          targetCtx.textAlign = 'left';
+          targetCtx.textBaseline = 'middle';
+          targetCtx.fillText(badgeText, boxX + 7, boxY + 11);
+        }
+
+        if (showInteractiveMarkers && hoverState) {
+          const hx = toX(hoverState.wind);
+          const hy = toY(hoverState.slopePct);
+
+          targetCtx.save();
+          targetCtx.beginPath();
+          targetCtx.arc(hx, hy, 8, 0, Math.PI * 2);
+          targetCtx.fillStyle = hoverState.color;
+          targetCtx.globalAlpha = 0.28;
+          targetCtx.fill();
+          targetCtx.restore();
+
+          targetCtx.beginPath();
+          targetCtx.arc(hx, hy, 4.8, 0, Math.PI * 2);
+          targetCtx.fillStyle = hoverState.color;
+          targetCtx.fill();
+          targetCtx.lineWidth = 2;
+          targetCtx.strokeStyle = palette.bg;
+          targetCtx.stroke();
+        }
+
+        return { pad, plotW, plotH, maxY, toX, toY, fromX };
+      }
+
+      function roundRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+      }
+
+      function renderChart() {
+        const rect = canvasContainer.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const isDark = htmlEl.getAttribute('data-theme') !== 'light';
+        geo = drawChartOnContext(ctx, rect.width, rect.height, isDark, true);
+      }
+
+      function handlePointerMove(clientX, clientY) {
+        if (!geo) return;
+        const rect = canvas.getBoundingClientRect();
+        const mx = clientX - rect.left;
+        const my = clientY - rect.top;
+
+        if (
+          mx < geo.pad.left - 8 ||
+          mx > geo.pad.left + geo.plotW + 8 ||
+          my < geo.pad.top - 8 ||
+          my > geo.pad.top + geo.plotH + 8
+        ) {
+          hoverState = null;
+          tooltip.classList.remove('visible');
+          renderChart();
+          return;
+        }
+
+        const wind = Math.round(geo.fromX(mx));
+        const p = getParams();
+        const candidates = isolatedSpeed !== null
+          ? SPEED_CURVES.filter(c => c.speed === isolatedSpeed)
+          : SPEED_CURVES;
+
+        let best = null;
+        let minDist = Infinity;
+
+        candidates.forEach(c => {
+          const calc = calculateEquivalence(c.speed, wind, p);
+          const cy = geo.toY(calc.slopePct);
+          const dist = Math.abs(my - cy);
+          if (dist < minDist) {
+            minDist = dist;
+            best = {
+              wind,
+              speed: c.speed,
+              color: c.color,
+              ...calc
+            };
+          }
+        });
+
+        if (best && minDist <= 48) {
+          hoverState = best;
+          ttSlope.textContent = `+${best.slopePct.toFixed(2)}%`;
+          ttSlope.style.color = best.color;
+          ttSpeed.textContent = `Vel: ${best.speed} km/h`;
+          ttWind.textContent = `${best.wind} km/h`;
+          ttElev.textContent = `+${Math.round(best.elev10km)} m`;
+          ttWatts.textContent = `+${Math.round(best.extraWatts)} W`;
+
+          const tipW = 220;
+          const tipH = 136;
+          let left = geo.toX(best.wind) + 14;
+          let top = geo.toY(best.slopePct) - tipH / 2;
+
+          if (left + tipW > rect.width - 8) {
+            left = geo.toX(best.wind) - tipW - 14;
+          }
+          top = Math.max(8, Math.min(rect.height - tipH - 8, top));
+
+          tooltip.style.left = `${left}px`;
+          tooltip.style.top = `${top}px`;
+          tooltip.classList.add('visible');
+        } else {
+          hoverState = null;
+          tooltip.classList.remove('visible');
+        }
+
+        renderChart();
+      }
+
+      function applyHoveredPoint() {
+        if (!hoverState) return;
+        windInput.value = hoverState.wind;
+        speedInput.value = hoverState.speed;
+        updateAll();
+        showToast(`Cargado: Viento ${hoverState.wind} km/h · Velocidad ${hoverState.speed} km/h`);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastMsg.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastMsg.classList.remove('show');
+        }, 2800);
+      }
+
+      function exportWhatsAppPng() {
+        const p = getParams();
+        const res = calculateEquivalence(p.speed, p.wind, p);
+        const isDark = htmlEl.getAttribute('data-theme') !== 'light';
+
+        const off = document.createElement('canvas');
+        const W = 1200;
+        const H = 780;
+        off.width = W;
+        off.height = H;
+        const octx = off.getContext('2d');
+
+        octx.fillStyle = isDark ? '#090d16' : '#f1f5f9';
+        octx.fillRect(0, 0, W, H);
+
+        const grad = octx.createLinearGradient(28, 24, W - 28, 150);
+        grad.addColorStop(0, '#0f3d56');
+        grad.addColorStop(1, '#175c7e');
+        octx.fillStyle = grad;
+        roundRect(octx, 28, 24, W - 56, 126, 20);
+        octx.fill();
+
+        octx.fillStyle = '#bae6fd';
+        octx.font = '700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        octx.textAlign = 'left';
+        octx.fillText(sourcePill.textContent, 56, 56);
+
+        octx.fillStyle = '#ffffff';
+        octx.font = '800 32px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        octx.fillText('Equivalencia Viento de Frente vs. Pendiente', 56, 96);
+
+        octx.fillStyle = '#e0f2fe';
+        octx.font = '500 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        octx.fillText(
+          `Ciclista ${p.rider} kg + Bici ${p.bike} kg · CdA ${p.cda.toFixed(2)} m² · Densidad aire ${p.rho.toFixed(2)} kg/m³`,
+          56,
+          128
+        );
+
+        octx.fillStyle = isDark ? '#111827' : '#ffffff';
+        octx.strokeStyle = '#f59e0b';
+        octx.lineWidth = 2;
+        roundRect(octx, 28, 168, W - 56, 110, 16);
+        octx.fill();
+        octx.stroke();
+
+        octx.fillStyle = '#f59e0b';
+        octx.font = '900 46px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        octx.fillText(`+${res.slopePct.toFixed(2)}%`, 56, 226);
+
+        octx.fillStyle = isDark ? '#94a3b8' : '#475569';
+        octx.font = '700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        octx.fillText('PENDIENTE POSITIVA EQUIVALENTE', 56, 255);
+
+        octx.fillStyle = isDark ? '#f8fafc' : '#0f172a';
+        octx.font = '700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        octx.fillText(`Viento de frente: ${p.wind} km/h  |  Velocidad: ${p.speed} km/h`, 320, 212);
+
+        octx.fillStyle = '#38bdf8';
+        octx.font = '700 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        octx.fillText(
+          `Desnivel: +${Math.round(res.elev10km)} m cada 10 km  ·  Potencia extra: +${Math.round(res.extraWatts)} W`,
+          320,
+          246
+        );
+
+        octx.save();
+        octx.translate(28, 296);
+        drawChartOnContext(octx, W - 56, 452, isDark, false);
+        octx.restore();
+
+        const link = document.createElement('a');
+        link.download = `MarasMTB-Viento-${p.wind}kmh-Pendiente.png`;
+        link.href = off.toDataURL('image/png');
+        link.click();
+
+        showToast('PNG descargado listo para compartir en WhatsApp');
+      }
+
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetEl = document.getElementById(btn.dataset.target);
+          if (!targetEl) return;
+          const step = parseFloat(btn.dataset.step) || 1;
+          const min = targetEl.min !== '' ? parseFloat(targetEl.min) : -Infinity;
+          const max = targetEl.max !== '' ? parseFloat(targetEl.max) : Infinity;
+          const current = parseFloat(targetEl.value) || 0;
+          const decimals = step.toString().includes('.') ? step.toString().split('.')[1].length : 0;
+          const nextVal = Math.min(max, Math.max(min, current + step));
+          targetEl.value = decimals > 0 ? nextVal.toFixed(decimals) : String(Math.round(nextVal));
+          updateAll();
+        });
+      });
+
+      [windInput, speedInput, riderInput, bikeInput, cdaInput, rhoInput, gravityInput].forEach(el => {
+        el.addEventListener('input', updateAll);
+      });
+
+      [pressureInput, tempInput].forEach(el => {
+        el.addEventListener('input', () => {
+          const pHpa = parseFloat(pressureInput.value) || 1021.2;
+          const tC = parseFloat(tempInput.value) || 20;
+          rhoInput.value = computeAirDensityFromAtmos(pHpa, tC).toFixed(2);
+          updateAll();
+        });
+      });
+
+      liveWeatherBtn.addEventListener('click', () => fetchLiveWeather(false));
+
+      document.querySelectorAll('[data-set-wind]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          windInput.value = btn.dataset.setWind;
+          updateAll();
+        });
+      });
+
+      document.querySelectorAll('[data-set-speed]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          speedInput.value = btn.dataset.setSpeed;
+          updateAll();
+        });
+      });
+
+      document.querySelectorAll('[data-set-rider]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          riderInput.value = btn.dataset.setRider;
+          updateAll();
+        });
+      });
+
+      document.querySelectorAll('[data-set-bike]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          bikeInput.value = btn.dataset.setBike;
+          updateAll();
+        });
+      });
+
+      document.querySelectorAll('[data-set-cda]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          cdaInput.value = btn.dataset.setCda;
+          updateAll();
+        });
+      });
+
+      document.querySelectorAll('.fantasy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          windInput.value = btn.dataset.fWind;
+          speedInput.value = btn.dataset.fSpeed;
+          updateAll();
+          showToast(`Preset aplicado: ${btn.childNodes[0].textContent.trim()}`);
+        });
+      });
+
+      cdaInfoBtn.addEventListener('click', () => {
+        cdaDrawer.classList.toggle('open');
+      });
+
+      themeToggleBtn.addEventListener('click', () => {
+        const isLight = htmlEl.getAttribute('data-theme') === 'light';
+        const nextTheme = isLight ? 'dark' : 'light';
+        htmlEl.setAttribute('data-theme', nextTheme);
+        themeIcon.textContent = nextTheme === 'light' ? '🌙' : '☀️';
+        themeText.textContent = nextTheme === 'light' ? 'Modo Oscuro' : 'Modo Claro';
+        renderChart();
+      });
+
+      exportPngBtn.addEventListener('click', exportWhatsAppPng);
+
+      canvas.addEventListener('mousemove', e => {
+        handlePointerMove(e.clientX, e.clientY);
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        hoverState = null;
+        tooltip.classList.remove('visible');
+        renderChart();
+      });
+
+      canvas.addEventListener('click', () => {
+        applyHoveredPoint();
+      });
+
+      canvas.addEventListener('touchstart', e => {
+        if (e.touches.length > 0) {
+          const t = e.touches[0];
+          handlePointerMove(t.clientX, t.clientY);
+          applyHoveredPoint();
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', renderChart);
+
+      buildLegend();
+      updateAll();
+      fetchLiveWeather(true);
+    })();
+  </script>
+</body>
+</html>
