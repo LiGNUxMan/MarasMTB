@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Equivalencia Viento de Frente vs. Pendiente | MarasMTB XCM</title>
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Ccircle cx='64' cy='64' r='60' fill='%230f3d56' stroke='%23ea580c' stroke-width='7'/%3E%3Ccircle cx='64' cy='66' r='44' fill='%23ea580c'/%3E%3Cpath d='M16 78 L42 54 L62 72 L86 50 L112 78 Z' fill='%23ffffff' opacity='0.92'/%3E%3Cpath d='M14 96 Q58 84 114 100 L114 114 Q64 124 14 114 Z' fill='%23475569'/%3E%3Cg transform='translate(2,4)'%3E%3Cpath d='M74 36 C56 26 36 22 22 25 C34 33 50 38 66 42 Z' fill='%23f8fafc' stroke='%230f172a' stroke-width='2.5'/%3E%3Cpath d='M70 37 C54 30 38 27 28 29 C38 35 52 39 64 41 Z' fill='%23f472b6'/%3E%3Cpath d='M82 34 C66 20 48 14 34 15 C46 25 60 32 75 38 Z' fill='%23f8fafc' stroke='%230f172a' stroke-width='2.5'/%3E%3Cellipse cx='83' cy='50' rx='17' ry='14' transform='rotate(16 83 50)' fill='%23f8fafc' stroke='%230f172a' stroke-width='3'/%3E%3Cpath d='M67 45 C71 33 88 32 99 44 L94 49 C84 44 74 44 67 48 Z' fill='%2306b6d4' stroke='%230f172a' stroke-width='2.5'/%3E%3Cpath d='M82 47 L101 51 L97 59 L81 55 Z' fill='%2338bdf8' stroke='%230f172a' stroke-width='2.5'/%3E%3Ccircle cx='42' cy='92' r='14' fill='none' stroke='%230f172a' stroke-width='4.5'/%3E%3Ccircle cx='42' cy='92' r='11' fill='none' stroke='%2306b6d4' stroke-width='2'/%3E%3Ccircle cx='92' cy='96' r='14' fill='none' stroke='%230f172a' stroke-width='4.5'/%3E%3Ccircle cx='92' cy='96' r='11' fill='none' stroke='%2306b6d4' stroke-width='2'/%3E%3Cpath d='M42 92 L62 74 L84 76 L92 96 M62 74 L68 93 L42 92' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M55 62 C64 56 76 58 84 68 L74 75 L54 73 Z' fill='%2306b6d4' stroke='%230f172a' stroke-width='2.5'/%3E%3Cpath d='M48 61 C54 55 63 56 66 64 L54 71 Z' fill='%230284c7' stroke='%230f172a' stroke-width='2.5'/%3E%3C/g%3E%3Cpath d='M116 32 L92 32 M120 46 L98 46 M114 62 L95 62' stroke='%23bae6fd' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg-body: #090d16;
@@ -95,6 +96,25 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 10px;
+    }
+
+    .hero-brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .mara-emblem {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+      transition: transform 0.25s ease;
+    }
+
+    .mara-emblem:hover {
+      transform: scale(1.06) rotate(-2deg);
     }
 
     .hero-top-row {
@@ -748,6 +768,13 @@
       .hero-banner {
         padding: 18px 20px;
       }
+      .hero-brand-wrap {
+        gap: 13px;
+      }
+      .mara-emblem {
+        width: 62px;
+        height: 62px;
+      }
       .hero-title {
         font-size: 1.42rem;
       }
@@ -784,16 +811,90 @@
   <div class="container">
     <!-- 1. ENCABEZADO ESTILO MARASMTB XCM -->
     <header class="hero-banner">
-      <div class="hero-left">
-        <div class="hero-top-row">
-          <div class="hero-pill" id="sourcePill">MARASMTB XCM 🚴‍♂️🚴‍♀️ · NEUQUÉN CAPITAL</div>
-          <button type="button" class="btn-live-weather" id="liveWeatherBtn" title="Actualizar clima en vivo (presión, temperatura, densidad y viento)">
-            <span id="weatherIcon">🌐</span>
-            <span id="weatherBtnText">Clima en vivo</span>
-          </button>
+      <div class="hero-brand-wrap">
+        <!-- Emblema SVG de la Mara luchando contra el viento de frente -->
+        <svg class="mara-emblem" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo MarasMTB XCM contra el viento">
+          <defs>
+            <clipPath id="maraClip">
+              <circle cx="70" cy="70" r="63" />
+            </clipPath>
+          </defs>
+          <circle cx="70" cy="70" r="66" fill="#0f3d56" stroke="#ea580c" stroke-width="6" />
+          <g clip-path="url(#maraClip)">
+            <!-- Sol patagónico naranja -->
+            <circle cx="70" cy="72" r="47" fill="#ea580c" />
+            <!-- Bardas y cordillera -->
+            <path d="M10 86 L38 58 L58 76 L80 54 L106 80 L132 62 L132 102 L10 102 Z" fill="#f8fafc" opacity="0.93" />
+            <path d="M38 58 L47 75 L31 76 Z M80 54 L91 74 L73 74 Z" fill="#cbd5e1" />
+            <!-- Sendero -->
+            <path d="M6 104 Q64 90 134 108 L134 136 L6 136 Z" fill="#334155" />
+            <path d="M10 112 Q66 100 130 116" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" />
+
+            <!-- Ciclista Mara inclinada hacia adelante contra el viento -->
+            <g transform="translate(2, 3)">
+              <!-- Oreja trasera volando hacia atrás por el viento -->
+              <path d="M77 35 C56 22 33 17 17 21 C31 30 49 36 68 41 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M72 36 C55 27 37 23 25 25 C37 32 52 37 66 40 Z" fill="#f472b6" />
+              <!-- Oreja delantera echada hacia atrás -->
+              <path d="M86 33 C68 16 48 9 32 11 C45 22 61 30 78 37 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
+
+              <!-- Mochila -->
+              <path d="M47 64 C54 56 64 58 68 67 L55 75 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
+              <!-- Torso aerodinámico -->
+              <path d="M55 66 C66 59 80 61 89 72 L78 80 L55 77 Z" fill="#06b6d4" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
+              <!-- Pierna pedaleando -->
+              <path d="M56 77 L66 86 L58 99" fill="none" stroke="#f8fafc" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M56 77 L66 86 L58 99" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Zapatilla amarilla -->
+              <path d="M53 99 L65 99 L67 103 L52 103 Z" fill="#facc15" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+
+              <!-- Brazo estirado al manubrio -->
+              <path d="M79 68 L94 79" fill="none" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round" />
+              <path d="M79 68 L94 79" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="95" cy="79" r="3.5" fill="#06b6d4" stroke="#0f172a" stroke-width="1.8" />
+
+              <!-- Cabeza de la Mara agachada cortando el viento -->
+              <ellipse cx="89" cy="51" rx="18" ry="14.5" transform="rotate(18 89 51)" fill="#f8fafc" stroke="#0f172a" stroke-width="2.6" />
+              <!-- Casco MTB cian con visera -->
+              <path d="M72 45 C77 32 95 31 107 45 L113 48 L101 50 C91 44 79 44 72 48 Z" fill="#06b6d4" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round" />
+              <!-- Antiparras espejadas -->
+              <path d="M88 47 L109 52 L104 61 L87 56 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.3" stroke-linejoin="round" />
+              <path d="M91 49 L104 53" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
+              <!-- Bigotes empujados hacia atrás -->
+              <path d="M103 60 L90 63 M102 63 L89 67" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" />
+
+              <!-- Bicicleta MTB blanca/cian -->
+              <circle cx="43" cy="100" r="15" fill="none" stroke="#0f172a" stroke-width="4.5" />
+              <circle cx="43" cy="100" r="11.8" fill="none" stroke="#06b6d4" stroke-width="2.2" />
+              <circle cx="99" cy="104" r="15" fill="none" stroke="#0f172a" stroke-width="4.5" />
+              <circle cx="99" cy="104" r="11.8" fill="none" stroke="#06b6d4" stroke-width="2.2" />
+              <!-- Cuadro -->
+              <path d="M43 100 L64 81 L88 83 L99 104 M64 81 L70 100 L43 100 M88 83 L95 79" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M43 100 L64 81 L88 83 L99 104 M64 81 L70 100 L43 100" fill="none" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+
+            <!-- Ráfagas de viento de frente impactando -->
+            <g stroke="#e0f2fe" stroke-linecap="round" fill="none">
+              <path d="M132 30 L104 30" stroke-width="3" />
+              <path d="M136 44 L112 44" stroke-width="3.5" />
+              <path d="M130 60 L110 60" stroke-width="2.6" />
+              <path d="M134 75 L106 75" stroke-width="3" />
+              <path d="M32 38 L14 38" stroke-width="2.4" opacity="0.8" />
+            </g>
+          </g>
+        </svg>
+
+        <div class="hero-left">
+          <div class="hero-top-row">
+            <div class="hero-pill" id="sourcePill">MARASMTB XCM 🚴‍♂️🚴‍♀️ · NEUQUÉN CAPITAL</div>
+            <button type="button" class="btn-live-weather" id="liveWeatherBtn" title="Actualizar clima en vivo (presión, temperatura, densidad y viento)">
+              <span id="weatherIcon">🌐</span>
+              <span id="weatherBtnText">Clima en vivo</span>
+            </button>
+          </div>
+          <h1 class="hero-title">Equivalencia Viento de Frente vs. Pendiente</h1>
+          <p class="hero-subtitle">Calculadora Física y Gráfico de Pendiente Positiva (+%) según Viento, Velocidad y Aerodinámica</p>
         </div>
-        <h1 class="hero-title">Equivalencia Viento de Frente vs. Pendiente</h1>
-        <p class="hero-subtitle">Calculadora Física y Gráfico de Pendiente Positiva (+%) según Viento, Velocidad y Aerodinámica</p>
       </div>
 
       <div class="hero-actions">
@@ -996,8 +1097,8 @@
     <!-- 4. GRÁFICO INTERACTIVO EN HTML5 CANVAS -->
     <section class="chart-card">
       <div class="chart-header">
-        <h2 class="chart-title">Curvas de Pendiente Equivalente (+%) vs. Viento de Frente (0 a 70 km/h)</h2>
-        <div class="chart-tip">🖱️ Hover para ver globo · <strong>Clic en el gráfico</strong> para cargar viento y velocidad arriba</div>
+        <h2 class="chart-title">Curvas de Pendiente Equivalente (+%) vs. Viento de Frente (0 a 70 km/h) · Velocidades hasta 60 km/h</h2>
+        <div class="chart-tip">🖱️ Pasá el mouse o tocá para ver el globo · <strong>Clic en el gráfico</strong> para cargar viento y velocidad arriba</div>
       </div>
 
       <div class="legend-bar" id="legendBar"></div>
@@ -1067,89 +1168,134 @@
       const ttWatts = document.getElementById('ttWatts');
 
       const NEUQUEN_BASE = { lat: -38.9516, lon: -68.0591, label: 'NEUQUÉN CAPITAL' };
+      const STORAGE_KEY = 'marasmtb_viento_pendiente_prefs_v1';
 
       const SPEED_CURVES = [
-        { speed: 10, color: '#38bdf8' },
-        { speed: 15, color: '#22d3ee' },
-        { speed: 20, color: '#34d399' },
-        { speed: 25, color: '#a3e635' },
-        { speed: 30, color: '#facc15' },
-        { speed: 35, color: '#fb923c' },
-        { speed: 40, color: '#f87171' },
-        { speed: 50, color: '#e879f9' },
-        { speed: 60, color: '#a78bfa' }
+        { speed: 10, color: '#94a3b8', label: '10 km/h' },
+        { speed: 15, color: '#38bdf8', label: '15 km/h' },
+        { speed: 20, color: '#f59e0b', label: '20 km/h' },
+        { speed: 25, color: '#10b981', label: '25 km/h' },
+        { speed: 30, color: '#a855f7', label: '30 km/h' },
+        { speed: 35, color: '#f43f5e', label: '35 km/h' },
+        { speed: 40, color: '#eab308', label: '40 km/h' },
+        { speed: 50, color: '#ec4899', label: '50 km/h' },
+        { speed: 60, color: '#06b6d4', label: '60 km/h' }
       ];
 
-      const MAX_WIND = 70;
-      let isolatedSpeed = null;
       let hoverState = null;
       let geo = null;
 
-      function computeAirDensityFromAtmos(pHpa, tempC) {
-        const pPa = pHpa * 100;
-        const tempK = tempC + 273.15;
-        return pPa / (287.05 * tempK);
-      }
-
-      async function resolveLocationName(lat, lon) {
+      function saveUserPreferences() {
         try {
-          const geoUrl = `https://geocoding-api.open-meteo.com/v1/reverse?latitude=${lat}&longitude=${lon}&count=1&language=es`;
-          const r = await fetch(geoUrl);
-          if (!r.ok) return null;
-          const j = await r.json();
-          const place = j.results && j.results[0];
-          if (!place) return null;
-          const city = (place.name || '').toUpperCase();
-          const region = (place.admin1 || '').toUpperCase();
-          return region && !city.includes(region) ? `${city} (${region})` : city;
+          const prefs = {
+            speed: parseFloat(speedInput.value) || 20,
+            rider: parseFloat(riderInput.value) || 82,
+            bike: parseFloat(bikeInput.value) || 13.5,
+            cda: parseFloat(cdaInput.value) || 0.35,
+            gravity: parseFloat(gravityInput.value) || 9.81,
+            theme: htmlEl.getAttribute('data-theme') || 'dark'
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
         } catch {
-          return null;
+          // Ignorar si el navegador bloquea almacenamiento local
         }
       }
 
-      async function applyWeatherFromCoords(lat, lon, fallbackLabel, isGeo) {
+      function loadUserPreferences() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const prefs = JSON.parse(raw);
+          if (typeof prefs.speed === 'number' && !isNaN(prefs.speed)) speedInput.value = String(prefs.speed);
+          if (typeof prefs.rider === 'number' && !isNaN(prefs.rider)) riderInput.value = String(prefs.rider);
+          if (typeof prefs.bike === 'number' && !isNaN(prefs.bike)) bikeInput.value = String(prefs.bike);
+          if (typeof prefs.cda === 'number' && !isNaN(prefs.cda)) cdaInput.value = prefs.cda.toFixed(2);
+          if (typeof prefs.gravity === 'number' && !isNaN(prefs.gravity)) gravityInput.value = prefs.gravity.toFixed(2);
+          if (prefs.theme === 'light' || prefs.theme === 'dark') {
+            htmlEl.setAttribute('data-theme', prefs.theme);
+            themeIcon.textContent = prefs.theme === 'light' ? '🌙' : '☀️';
+            themeText.textContent = prefs.theme === 'light' ? 'Modo Oscuro' : 'Modo Claro';
+          }
+        } catch {
+          // Ignorar si hay datos corruptos
+        }
+      }
+
+      function computeAirDensityFromAtmos(pHpa, tempC) {
+        const pressurePa = pHpa * 100;
+        const tempK = tempC + 273.15;
+        return pressurePa / (287.05 * tempK);
+      }
+
+      let toastTimer = null;
+      function showToast(text) {
+        toastMsg.textContent = text;
+        toastMsg.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastMsg.classList.remove('show');
+        }, 3200);
+      }
+
+      async function applyWeatherFromCoords(lat, lon, fallbackLabel, notifyUser, resolvePlaceName) {
         const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,surface_pressure,wind_speed_10m`;
-        const resp = await fetch(url);
-        if (!resp.ok) throw new Error('Error al consultar servicio meteorológico');
-        const data = await resp.json();
-        const cur = data.current || {};
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Error de red al consultar clima');
+        const data = await res.json();
+        if (!data || !data.current) throw new Error('Respuesta sin datos actuales');
 
-        let locLabel = fallbackLabel;
-        if (isGeo) {
-          const resolved = await resolveLocationName(lat, lon);
-          locLabel = resolved ? `${resolved} · EN VIVO` : `UBICACIÓN ACTUAL (${Number(lat).toFixed(2)}, ${Number(lon).toFixed(2)})`;
-        } else {
-          locLabel = `${fallbackLabel} · EN VIVO`;
+        const tempC = Number(data.current.temperature_2m);
+        const pHpa = Number(data.current.surface_pressure);
+        const windKmh = Number(data.current.wind_speed_10m);
+
+        let placeLabel = fallbackLabel;
+        if (resolvePlaceName) {
+          try {
+            const geoRes = await fetch(
+              `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=es`
+            );
+            if (geoRes.ok) {
+              const geoData = await geoRes.json();
+              const city = geoData.city || geoData.locality || geoData.principalSubdivision;
+              if (city) {
+                placeLabel = /confluencia/i.test(city) ? NEUQUEN_BASE.label : city.toUpperCase();
+              }
+            }
+          } catch {
+            // Usar fallbackLabel si falla la geocodificación inversa
+          }
         }
 
-        sourcePill.textContent = `MARASMTB XCM 🚴‍♂️🚴‍♀️ · ${locLabel}`;
-
-        if (typeof cur.surface_pressure === 'number') {
-          pressureInput.value = cur.surface_pressure.toFixed(1);
-        }
-        if (typeof cur.temperature_2m === 'number') {
-          tempInput.value = cur.temperature_2m.toFixed(1);
+        if (!isNaN(pHpa) && !isNaN(tempC)) {
+          pressureInput.value = pHpa.toFixed(1);
+          tempInput.value = tempC.toFixed(1);
+          const rho = computeAirDensityFromAtmos(pHpa, tempC);
+          rhoInput.value = rho.toFixed(2);
         }
 
-        const pHpa = parseFloat(pressureInput.value) || 1021.2;
-        const tC = parseFloat(tempInput.value) || 20;
-        rhoInput.value = computeAirDensityFromAtmos(pHpa, tC).toFixed(2);
-
-        if (typeof cur.wind_speed_10m === 'number') {
-          const serviceWind = Math.max(0, Math.min(100, Math.round(cur.wind_speed_10m)));
-          windInput.value = String(serviceWind);
+        if (!isNaN(windKmh)) {
+          windInput.value = String(Math.round(windKmh));
         }
 
+        sourcePill.textContent = `MARASMTB XCM 🚴‍♂️🚴‍♀️ · ${placeLabel}`;
         updateAll();
-        showToast(
-          `${locLabel}: Viento ${windInput.value} km/h · ${pressureInput.value} hPa · ${tempInput.value} °C · ρ ${rhoInput.value}`
-        );
+
+        if (notifyUser) {
+          showToast(`Clima actualizado (${placeLabel}): ${Math.round(windKmh)} km/h · ${tempC.toFixed(1)}°C · ${pHpa.toFixed(1)} hPa`);
+        }
       }
 
-      async function fetchLiveWeather(silentOnError) {
+      async function fetchLiveWeather(useDeviceLocation) {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          if (useDeviceLocation) {
+            showToast('Sin conexión a internet: usando valores cargados');
+          }
+          return;
+        }
+
         liveWeatherBtn.classList.add('loading');
         weatherIcon.textContent = '⏳';
-        weatherBtnText.textContent = 'Consultando...';
+        weatherBtnText.textContent = useDeviceLocation ? 'Ubicando...' : 'Neuquén...';
 
         const restoreBtn = () => {
           liveWeatherBtn.classList.remove('loading');
@@ -1158,7 +1304,7 @@
         };
 
         try {
-          if (navigator.geolocation) {
+          if (useDeviceLocation && navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(
               async pos => {
                 try {
@@ -1166,389 +1312,335 @@
                     pos.coords.latitude.toFixed(4),
                     pos.coords.longitude.toFixed(4),
                     'UBICACIÓN ACTUAL',
+                    true,
                     true
                   );
                 } catch {
-                  await applyWeatherFromCoords(NEUQUEN_BASE.lat, NEUQUEN_BASE.lon, NEUQUEN_BASE.label, false);
+                  await applyWeatherFromCoords(NEUQUEN_BASE.lat, NEUQUEN_BASE.lon, NEUQUEN_BASE.label, false, false);
                 } finally {
                   restoreBtn();
                 }
               },
               async () => {
                 try {
-                  await applyWeatherFromCoords(NEUQUEN_BASE.lat, NEUQUEN_BASE.lon, NEUQUEN_BASE.label, false);
+                  showToast('Sin permiso GPS: cargando Neuquén Capital');
+                  await applyWeatherFromCoords(NEUQUEN_BASE.lat, NEUQUEN_BASE.lon, NEUQUEN_BASE.label, false, false);
                 } finally {
                   restoreBtn();
                 }
               },
-              { timeout: 4500 }
+              { timeout: 5000 }
             );
           } else {
-            await applyWeatherFromCoords(NEUQUEN_BASE.lat, NEUQUEN_BASE.lon, NEUQUEN_BASE.label, false);
+            await applyWeatherFromCoords(NEUQUEN_BASE.lat, NEUQUEN_BASE.lon, NEUQUEN_BASE.label, false, false);
             restoreBtn();
           }
         } catch {
           restoreBtn();
-          if (!silentOnError) {
+          if (useDeviceLocation) {
             showToast('No se pudo actualizar el clima en vivo ahora');
           }
         }
       }
 
       function getParams() {
-        const wind = Math.max(0, Math.min(120, parseFloat(windInput.value) || 0));
-        const speed = Math.max(1, Math.min(90, parseFloat(speedInput.value) || 20));
-        const rider = Math.max(20, Math.min(200, parseFloat(riderInput.value) || 82));
-        const bike = Math.max(3, Math.min(50, parseFloat(bikeInput.value) || 13.5));
-        const cda = Math.max(0.1, Math.min(1.0, parseFloat(cdaInput.value) || 0.35));
-        const rho = Math.max(0.5, Math.min(1.8, parseFloat(rhoInput.value) || 1.0));
-        const g = Math.max(9.0, Math.min(10.5, parseFloat(gravityInput.value) || 9.81));
-
+        const windKmh = Math.max(0, parseFloat(windInput.value) || 0);
+        const speedKmh = Math.max(1, parseFloat(speedInput.value) || 20);
+        const riderKg = Math.max(20, parseFloat(riderInput.value) || 82);
+        const bikeKg = Math.max(2, parseFloat(bikeInput.value) || 13.5);
+        const cda = Math.max(0.05, parseFloat(cdaInput.value) || 0.35);
+        const rho = Math.max(0.5, parseFloat(rhoInput.value) || 1.0);
+        const g = Math.max(9.0, parseFloat(gravityInput.value) || 9.81);
         return {
-          wind,
-          speed,
-          rider,
-          bike,
-          totalMass: rider + bike,
+          windKmh,
+          speedKmh,
+          riderKg,
+          bikeKg,
+          totalMass: riderKg + bikeKg,
           cda,
           rho,
           g
         };
       }
 
-      function calculateEquivalence(speedKmh, windKmh, p) {
-        const v = speedKmh / 3.6;
-        const w = windKmh / 3.6;
-        const vAir = v + w;
-
-        const aeroForceWithWind = 0.5 * p.rho * p.cda * vAir * vAir;
-        const aeroForceNoWind = 0.5 * p.rho * p.cda * v * v;
-        const extraDragForce = aeroForceWithWind - aeroForceNoWind;
-
-        const sinTheta = Math.min(0.999, Math.max(-0.999, extraDragForce / (p.totalMass * p.g)));
-        const theta = Math.asin(sinTheta);
-        const slopePct = Math.tan(theta) * 100;
-
-        const extraWatts = extraDragForce * v;
-        const elev10km = slopePct * 100;
-        const elevPerKm = slopePct * 10;
-
+      function computeEquivalence(windKmh, speedKmh, p) {
+        const vMs = speedKmh / 3.6;
+        const wMs = windKmh / 3.6;
+        const vRel = vMs + wMs;
+        const extraDragN = 0.5 * p.rho * p.cda * (vRel * vRel - vMs * vMs);
+        const sinTheta = Math.min(0.999, Math.max(0, extraDragN / (p.totalMass * p.g)));
+        const thetaRad = Math.asin(sinTheta);
+        const slopePct = Math.tan(thetaRad) * 100;
+        const elev10Km = slopePct * 100;
+        const extraWatts = extraDragN * vMs;
+        const extraWkg = extraWatts / p.riderKg;
         return {
           slopePct,
+          elev10Km,
           extraWatts,
-          elev10km,
-          elevPerKm
+          extraWkg
         };
       }
 
-      function getSlopeBadge(slopePct) {
-        if (slopePct < 1.0) return 'Llano / Brisa suave';
-        if (slopePct < 3.0) return 'Falso llano exigente';
-        if (slopePct < 5.5) return 'Subida tendida';
-        if (slopePct < 8.5) return 'Puerto sostenido';
-        if (slopePct < 12.0) return 'Rampa dura de barda';
-        return 'Muro épico patagónico';
+      function classifySlope(pct) {
+        if (pct < 0.8) return 'Llano / Brisa leve';
+        if (pct < 2.5) return 'Falso llano duro';
+        if (pct < 5.0) return 'Subida tendida';
+        if (pct < 8.5) return 'Subida exigente';
+        if (pct < 13.0) return 'Rampa patagónica';
+        return 'Muro contra el viento';
       }
 
-      function syncQuickPills(p) {
-        document.querySelectorAll('[data-set-wind]').forEach(btn => {
-          btn.classList.toggle('active', parseFloat(btn.dataset.setWind) === p.wind);
+      function syncMiniPills() {
+        const w = parseFloat(windInput.value);
+        const s = parseFloat(speedInput.value);
+        const r = parseFloat(riderInput.value);
+        const b = parseFloat(bikeInput.value);
+        const c = parseFloat(cdaInput.value);
+
+        document.querySelectorAll('[data-set-wind]').forEach(el => {
+          el.classList.toggle('active', Math.abs(parseFloat(el.dataset.setWind) - w) < 0.1);
         });
-        document.querySelectorAll('[data-set-speed]').forEach(btn => {
-          btn.classList.toggle('active', parseFloat(btn.dataset.setSpeed) === p.speed);
+        document.querySelectorAll('[data-set-speed]').forEach(el => {
+          el.classList.toggle('active', Math.abs(parseFloat(el.dataset.setSpeed) - s) < 0.1);
         });
-        document.querySelectorAll('[data-set-rider]').forEach(btn => {
-          btn.classList.toggle('active', parseFloat(btn.dataset.setRider) === p.rider);
+        document.querySelectorAll('[data-set-rider]').forEach(el => {
+          el.classList.toggle('active', Math.abs(parseFloat(el.dataset.setRider) - r) < 0.1);
         });
-        document.querySelectorAll('[data-set-bike]').forEach(btn => {
-          btn.classList.toggle('active', parseFloat(btn.dataset.setBike) === p.bike);
+        document.querySelectorAll('[data-set-bike]').forEach(el => {
+          el.classList.toggle('active', Math.abs(parseFloat(el.dataset.setBike) - b) < 0.1);
         });
-        document.querySelectorAll('[data-set-cda]').forEach(btn => {
-          btn.classList.toggle('active', Math.abs(parseFloat(btn.dataset.setCda) - p.cda) < 0.001);
+        document.querySelectorAll('[data-set-cda]').forEach(el => {
+          el.classList.toggle('active', Math.abs(parseFloat(el.dataset.setCda) - c) < 0.005);
+        });
+
+        document.querySelectorAll('.legend-item').forEach(el => {
+          el.classList.toggle('active', Math.abs(parseFloat(el.dataset.speed) - s) < 0.1);
         });
       }
 
       function updateAll() {
         const p = getParams();
-        const res = calculateEquivalence(p.speed, p.wind, p);
+        const res = computeEquivalence(p.windKmh, p.speedKmh, p);
 
         massChip.textContent = `· Masa total: ${p.totalMass.toFixed(1)} kg`;
         slopeOutput.textContent = `+${res.slopePct.toFixed(2)}%`;
-        slopeTag.textContent = getSlopeBadge(res.slopePct);
-        slopeSummary.innerHTML = `A <strong>${p.speed} km/h</strong> contra <strong>${p.wind} km/h</strong> de frente hacés el mismo esfuerzo que subir una rampa continua del <strong>${res.slopePct.toFixed(2)}%</strong>.`;
+        slopeTag.textContent = classifySlope(res.slopePct);
+        slopeSummary.innerHTML = `A <strong>${p.speedKmh} km/h</strong> contra <strong>${p.windKmh} km/h</strong> de frente hacés el mismo esfuerzo que subir una rampa continua del <strong>${res.slopePct.toFixed(2)}%</strong>.`;
 
-        elevOutput.textContent = `+${Math.round(res.elev10km)} m`;
-        elevPerKmOutput.textContent = `+${res.slopePct.toFixed(2)}% media · ~${res.elevPerKm.toFixed(1)} m/km`;
+        elevOutput.textContent = `+${Math.round(res.elev10Km)} m`;
+        elevPerKmOutput.textContent = `+${res.slopePct.toFixed(2)}% media · ~${(res.elev10Km / 10).toFixed(1)} m/km`;
+
         wattsOutput.textContent = `+${Math.round(res.extraWatts)} W`;
-        wkgOutput.textContent = `+${(res.extraWatts / p.rider).toFixed(2)} W/kg (peso ciclista)`;
+        wkgOutput.textContent = `+${res.extraWkg.toFixed(2)} W/kg (peso ciclista)`;
 
-        syncQuickPills(p);
+        syncMiniPills();
         renderChart();
       }
 
       function buildLegend() {
         legendBar.innerHTML = '';
-
-        const allBtn = document.createElement('button');
-        allBtn.type = 'button';
-        allBtn.className = 'legend-item' + (isolatedSpeed === null ? ' active' : '');
-        allBtn.textContent = 'Todas las curvas';
-        allBtn.addEventListener('click', () => {
-          isolatedSpeed = null;
-          buildLegend();
-          renderChart();
-        });
-        legendBar.appendChild(allBtn);
-
-        SPEED_CURVES.forEach(item => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'legend-item' + (isolatedSpeed === item.speed ? ' active' : '');
-          btn.innerHTML = `<span class="legend-dot" style="background:${item.color}"></span><span>${item.speed} km/h</span>`;
-          btn.title = `Aislar o mostrar curva de ${item.speed} km/h`;
-          btn.addEventListener('click', () => {
-            isolatedSpeed = isolatedSpeed === item.speed ? null : item.speed;
-            buildLegend();
-            renderChart();
-          });
-          legendBar.appendChild(btn);
-        });
-      }
-
-      function drawChartOnContext(targetCtx, width, height, isDark, showInteractiveMarkers) {
-        const p = getParams();
-
-        const palette = isDark
-          ? {
-              bg: '#0c121e',
-              grid: 'rgba(51, 65, 85, 0.45)',
-              axis: '#475569',
-              text: '#94a3b8',
-              title: '#f8fafc',
-              accent: '#fbbf24'
-            }
-          : {
-              bg: '#ffffff',
-              grid: 'rgba(148, 163, 184, 0.35)',
-              axis: '#94a3b8',
-              text: '#475569',
-              title: '#0f172a',
-              accent: '#d97706'
-            };
-
-        const maxCurveSpeed = isolatedSpeed !== null ? isolatedSpeed : 60;
-        const maxRes = calculateEquivalence(maxCurveSpeed, MAX_WIND, p);
-        const currentRes = calculateEquivalence(p.speed, Math.min(MAX_WIND, p.wind), p);
-        const rawMaxY = Math.max(10, maxRes.slopePct * 1.12, currentRes.slopePct * 1.15);
-        const yStep = rawMaxY <= 14 ? 2 : rawMaxY <= 28 ? 4 : 5;
-        const maxY = Math.ceil(rawMaxY / yStep) * yStep;
-
-        // Margen izquierdo amplio para separar el rótulo vertical de los valores del eje Y
-        const pad = {
-          top: 26,
-          right: 28,
-          bottom: 48,
-          left: 68
-        };
-
-        const plotW = Math.max(100, width - pad.left - pad.right);
-        const plotH = Math.max(100, height - pad.top - pad.bottom);
-
-        const toX = w => pad.left + (w / MAX_WIND) * plotW;
-        const toY = s => pad.top + plotH - (s / maxY) * plotH;
-        const fromX = px => Math.max(0, Math.min(MAX_WIND, ((px - pad.left) / plotW) * MAX_WIND));
-
-        targetCtx.fillStyle = palette.bg;
-        targetCtx.fillRect(0, 0, width, height);
-
-        targetCtx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        targetCtx.textAlign = 'right';
-        targetCtx.textBaseline = 'middle';
-
-        for (let yVal = 0; yVal <= maxY + 0.001; yVal += yStep) {
-          const y = toY(yVal);
-          targetCtx.beginPath();
-          targetCtx.moveTo(pad.left, y);
-          targetCtx.lineTo(pad.left + plotW, y);
-          targetCtx.strokeStyle = yVal === 0 ? palette.axis : palette.grid;
-          targetCtx.lineWidth = yVal === 0 ? 1.5 : 1;
-          targetCtx.stroke();
-
-          targetCtx.fillStyle = palette.text;
-          targetCtx.fillText(`+${yVal.toFixed(0)}%`, pad.left - 10, y);
-        }
-
-        targetCtx.textAlign = 'center';
-        targetCtx.textBaseline = 'top';
-        for (let wVal = 0; wVal <= MAX_WIND; wVal += 10) {
-          const x = toX(wVal);
-          targetCtx.beginPath();
-          targetCtx.moveTo(x, pad.top);
-          targetCtx.lineTo(x, pad.top + plotH);
-          targetCtx.strokeStyle = wVal === 0 ? palette.axis : palette.grid;
-          targetCtx.lineWidth = wVal === 0 ? 1.5 : 1;
-          targetCtx.stroke();
-
-          targetCtx.fillStyle = palette.text;
-          targetCtx.fillText(`${wVal}`, x, pad.top + plotH + 8);
-        }
-
-        targetCtx.fillStyle = palette.text;
-        targetCtx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        targetCtx.textAlign = 'center';
-        targetCtx.fillText('Viento de frente (km/h)', pad.left + plotW / 2, height - 18);
-
-        // Rótulo del eje Y desplazado sutilmente a la izquierda
-        targetCtx.save();
-        targetCtx.translate(12, pad.top + plotH / 2);
-        targetCtx.rotate(-Math.PI / 2);
-        targetCtx.fillText('Pendiente equivalente (+%)', 0, 0);
-        targetCtx.restore();
-
         SPEED_CURVES.forEach(curve => {
-          const isDimmed = isolatedSpeed !== null && isolatedSpeed !== curve.speed;
-          const isHoveredCurve = showInteractiveMarkers && hoverState && hoverState.speed === curve.speed;
-
-          targetCtx.save();
-          targetCtx.beginPath();
-          for (let w = 0; w <= MAX_WIND; w += 1) {
-            const val = calculateEquivalence(curve.speed, w, p).slopePct;
-            const x = toX(w);
-            const y = toY(val);
-            if (w === 0) targetCtx.moveTo(x, y);
-            else targetCtx.lineTo(x, y);
-          }
-
-          targetCtx.strokeStyle = curve.color;
-          targetCtx.globalAlpha = isDimmed ? 0.14 : isHoveredCurve ? 1 : 0.88;
-          targetCtx.lineWidth = isHoveredCurve ? 3.5 : 2.3;
-          targetCtx.stroke();
-
-          if (!isDimmed) {
-            const endVal = calculateEquivalence(curve.speed, MAX_WIND, p).slopePct;
-            const endY = toY(endVal);
-            targetCtx.font = '700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-            targetCtx.fillStyle = curve.color;
-            targetCtx.textAlign = 'left';
-            targetCtx.textBaseline = 'middle';
-            targetCtx.fillText(`${curve.speed}`, pad.left + plotW + 5, endY);
-          }
-          targetCtx.restore();
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'legend-item';
+          item.dataset.speed = String(curve.speed);
+          item.innerHTML = `<span class="legend-dot" style="background:${curve.color}"></span><span>${curve.label}</span>`;
+          item.addEventListener('click', () => {
+            speedInput.value = String(curve.speed);
+            saveUserPreferences();
+            updateAll();
+          });
+          legendBar.appendChild(item);
         });
-
-        const hasExactCurve = SPEED_CURVES.some(c => c.speed === p.speed);
-        if (!hasExactCurve) {
-          targetCtx.save();
-          targetCtx.setLineDash([5, 4]);
-          targetCtx.beginPath();
-          for (let w = 0; w <= MAX_WIND; w += 1) {
-            const val = calculateEquivalence(p.speed, w, p).slopePct;
-            const x = toX(w);
-            const y = toY(val);
-            if (w === 0) targetCtx.moveTo(x, y);
-            else targetCtx.lineTo(x, y);
-          }
-          targetCtx.strokeStyle = palette.accent;
-          targetCtx.lineWidth = 2;
-          targetCtx.stroke();
-          targetCtx.restore();
-        }
-
-        if (p.wind >= 0 && p.wind <= MAX_WIND) {
-          const activeSlope = calculateEquivalence(p.speed, p.wind, p).slopePct;
-          const ax = toX(p.wind);
-          const ay = toY(activeSlope);
-
-          targetCtx.save();
-          targetCtx.setLineDash([4, 4]);
-          targetCtx.strokeStyle = palette.accent;
-          targetCtx.lineWidth = 1.2;
-
-          targetCtx.beginPath();
-          targetCtx.moveTo(ax, ay);
-          targetCtx.lineTo(ax, pad.top + plotH);
-          targetCtx.stroke();
-
-          targetCtx.beginPath();
-          targetCtx.moveTo(pad.left, ay);
-          targetCtx.lineTo(ax, ay);
-          targetCtx.stroke();
-          targetCtx.restore();
-
-          targetCtx.beginPath();
-          targetCtx.arc(ax, ay, 6.5, 0, Math.PI * 2);
-          targetCtx.fillStyle = palette.accent;
-          targetCtx.fill();
-          targetCtx.lineWidth = 2.5;
-          targetCtx.strokeStyle = palette.bg;
-          targetCtx.stroke();
-
-          const badgeText = `${p.wind} km/h · ${p.speed} km/h → +${activeSlope.toFixed(2)}%`;
-          targetCtx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-          const textW = targetCtx.measureText(badgeText).width + 14;
-          const boxX = ax + 10 + textW > pad.left + plotW ? ax - textW - 10 : ax + 10;
-          const boxY = Math.max(pad.top + 4, ay - 26);
-
-          targetCtx.fillStyle = isDark ? 'rgba(15, 23, 42, 0.92)' : 'rgba(255, 255, 255, 0.95)';
-          targetCtx.strokeStyle = palette.accent;
-          targetCtx.lineWidth = 1.2;
-          roundRect(targetCtx, boxX, boxY, textW, 22, 6);
-          targetCtx.fill();
-          targetCtx.stroke();
-
-          targetCtx.fillStyle = palette.title;
-          targetCtx.textAlign = 'left';
-          targetCtx.textBaseline = 'middle';
-          targetCtx.fillText(badgeText, boxX + 7, boxY + 11);
-        }
-
-        if (showInteractiveMarkers && hoverState) {
-          const hx = toX(hoverState.wind);
-          const hy = toY(hoverState.slopePct);
-
-          targetCtx.save();
-          targetCtx.beginPath();
-          targetCtx.arc(hx, hy, 8, 0, Math.PI * 2);
-          targetCtx.fillStyle = hoverState.color;
-          targetCtx.globalAlpha = 0.28;
-          targetCtx.fill();
-          targetCtx.restore();
-
-          targetCtx.beginPath();
-          targetCtx.arc(hx, hy, 4.8, 0, Math.PI * 2);
-          targetCtx.fillStyle = hoverState.color;
-          targetCtx.fill();
-          targetCtx.lineWidth = 2;
-          targetCtx.strokeStyle = palette.bg;
-          targetCtx.stroke();
-        }
-
-        return { pad, plotW, plotH, maxY, toX, toY, fromX };
       }
 
-      function roundRect(c, x, y, w, h, r) {
-        c.beginPath();
-        c.moveTo(x + r, y);
-        c.lineTo(x + w - r, y);
-        c.quadraticCurveTo(x + w, y, x + w, y + r);
-        c.lineTo(x + w, y + h - r);
-        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-        c.lineTo(x + r, y + h);
-        c.quadraticCurveTo(x, y + h, x, y + h - r);
-        c.lineTo(x, y + r);
-        c.quadraticCurveTo(x, y, x + r, y);
-        c.closePath();
+      function getNiceCeiling(maxVal) {
+        if (maxVal <= 6) return 6;
+        if (maxVal <= 10) return 10;
+        if (maxVal <= 14) return 14;
+        if (maxVal <= 20) return 20;
+        return Math.ceil(maxVal / 5) * 5;
       }
 
       function renderChart() {
         const rect = canvasContainer.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(rect.width * dpr);
-        canvas.height = Math.round(rect.height * dpr);
+        const dpr = window.devicePixelRatio || 1;
+        const width = Math.max(300, rect.width);
+        const height = Math.max(240, rect.height);
 
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const isDark = htmlEl.getAttribute('data-theme') !== 'light';
-        geo = drawChartOnContext(ctx, rect.width, rect.height, isDark, true);
+        if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+        }
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const isLight = htmlEl.getAttribute('data-theme') === 'light';
+        const pad = { top: 24, right: 56, bottom: 44, left: 68 };
+        const plotW = width - pad.left - pad.right;
+        const plotH = height - pad.top - pad.bottom;
+
+        const p = getParams();
+        const maxWind = 70;
+        let peakSlope = 4;
+
+        SPEED_CURVES.forEach(c => {
+          const r = computeEquivalence(maxWind, c.speed, p);
+          if (r.slopePct > peakSlope) peakSlope = r.slopePct;
+        });
+        const activeMaxCheck = computeEquivalence(maxWind, p.speedKmh, p);
+        if (activeMaxCheck.slopePct > peakSlope) peakSlope = activeMaxCheck.slopePct;
+
+        const maxSlope = getNiceCeiling(peakSlope * 1.08);
+        const xToPx = w => pad.left + (w / maxWind) * plotW;
+        const yToPx = s => pad.top + plotH - (s / maxSlope) * plotH;
+
+        geo = { pad, plotW, plotH, maxWind, maxSlope, xToPx, yToPx };
+
+        // Grilla horizontal
+        const ySteps = 5;
+        ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        for (let i = 0; i <= ySteps; i++) {
+          const val = (maxSlope / ySteps) * i;
+          const y = yToPx(val);
+          ctx.beginPath();
+          ctx.moveTo(pad.left, y);
+          ctx.lineTo(pad.left + plotW, y);
+          ctx.strokeStyle = i === 0
+            ? (isLight ? '#94a3b8' : '#334155')
+            : (isLight ? 'rgba(148, 163, 184, 0.35)' : 'rgba(51, 65, 85, 0.45)');
+          ctx.lineWidth = i === 0 ? 1.5 : 1;
+          ctx.stroke();
+
+          ctx.fillStyle = isLight ? '#475569' : '#94a3b8';
+          ctx.fillText(`+${val.toFixed(1)}%`, pad.left - 10, y);
+        }
+
+        // Grilla vertical
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        for (let w = 0; w <= maxWind; w += 10) {
+          const x = xToPx(w);
+          ctx.beginPath();
+          ctx.moveTo(x, pad.top);
+          ctx.lineTo(x, pad.top + plotH);
+          ctx.strokeStyle = w === 0
+            ? (isLight ? '#94a3b8' : '#334155')
+            : (isLight ? 'rgba(148, 163, 184, 0.3)' : 'rgba(51, 65, 85, 0.35)');
+          ctx.lineWidth = w === 0 ? 1.5 : 1;
+          ctx.stroke();
+
+          ctx.fillStyle = isLight ? '#475569' : '#94a3b8';
+          ctx.fillText(`${w} km/h`, x, pad.top + plotH + 8);
+        }
+
+        // Títulos de ejes
+        ctx.save();
+        ctx.translate(15, pad.top + plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = isLight ? '#334155' : '#cbd5e1';
+        ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText('Pendiente equivalente (+%)', 0, 0);
+        ctx.restore();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = isLight ? '#334155' : '#cbd5e1';
+        ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText('Velocidad del viento de frente (km/h)', pad.left + plotW / 2, height - 15);
+
+        // Curvas de referencia
+        SPEED_CURVES.forEach(curve => {
+          const isSelected = Math.abs(curve.speed - p.speedKmh) < 0.1;
+          ctx.beginPath();
+          for (let w = 0; w <= maxWind; w += 1) {
+            const pt = computeEquivalence(w, curve.speed, p);
+            const x = xToPx(w);
+            const y = yToPx(pt.slopePct);
+            if (w === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = curve.color;
+          ctx.lineWidth = isSelected ? 3.5 : 2;
+          ctx.globalAlpha = isSelected ? 1 : 0.72;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+
+          const endPt = computeEquivalence(maxWind, curve.speed, p);
+          const endY = yToPx(endPt.slopePct);
+          ctx.font = isSelected
+            ? '800 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+            : '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = curve.color;
+          ctx.fillText(String(curve.speed), pad.left + plotW + 7, endY);
+        });
+
+        // Si la velocidad actual no está en las curvas fijas, dibujar su curva en dorado punteado
+        const matchesPreset = SPEED_CURVES.some(c => Math.abs(c.speed - p.speedKmh) < 0.1);
+        if (!matchesPreset) {
+          ctx.save();
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          for (let w = 0; w <= maxWind; w += 1) {
+            const pt = computeEquivalence(w, p.speedKmh, p);
+            const x = xToPx(w);
+            const y = yToPx(pt.slopePct);
+            if (w === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = isLight ? '#d97706' : '#fbbf24';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Punto actual fijado por las casillas
+        const clampedWind = Math.min(maxWind, Math.max(0, p.windKmh));
+        const activeEq = computeEquivalence(clampedWind, p.speedKmh, p);
+        const ax = xToPx(clampedWind);
+        const ay = yToPx(activeEq.slopePct);
+
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = isLight ? 'rgba(217, 119, 6, 0.55)' : 'rgba(251, 191, 36, 0.55)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(ax, pad.top + plotH);
+        ctx.lineTo(ax, ay);
+        ctx.lineTo(pad.left, ay);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(ax, ay, 7.5, 0, Math.PI * 2);
+        ctx.fillStyle = isLight ? '#d97706' : '#fbbf24';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = isLight ? '#ffffff' : '#090d16';
+        ctx.stroke();
+
+        // Punto de hover
+        if (hoverState) {
+          const hx = xToPx(hoverState.wind);
+          const hy = yToPx(hoverState.slopePct);
+          ctx.beginPath();
+          ctx.arc(hx, hy, 6, 0, Math.PI * 2);
+          ctx.fillStyle = hoverState.color;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+
+        ctx.restore();
       }
 
       function handlePointerMove(clientX, clientY) {
@@ -1557,30 +1649,26 @@
         const mx = clientX - rect.left;
         const my = clientY - rect.top;
 
-        if (
-          mx < geo.pad.left - 8 ||
-          mx > geo.pad.left + geo.plotW + 8 ||
-          my < geo.pad.top - 8 ||
-          my > geo.pad.top + geo.plotH + 8
-        ) {
+        if (mx < geo.pad.left || mx > geo.pad.left + geo.plotW || my < geo.pad.top || my > geo.pad.top + geo.plotH) {
           hoverState = null;
           tooltip.classList.remove('visible');
           renderChart();
           return;
         }
 
-        const wind = Math.round(geo.fromX(mx));
+        const wind = Math.round(((mx - geo.pad.left) / geo.plotW) * geo.maxWind);
         const p = getParams();
-        const candidates = isolatedSpeed !== null
-          ? SPEED_CURVES.filter(c => c.speed === isolatedSpeed)
-          : SPEED_CURVES;
+        const candidateCurves = [...SPEED_CURVES];
+        if (!candidateCurves.some(c => Math.abs(c.speed - p.speedKmh) < 0.1)) {
+          candidateCurves.push({ speed: p.speedKmh, color: '#fbbf24', label: `${p.speedKmh} km/h` });
+        }
 
         let best = null;
         let minDist = Infinity;
 
-        candidates.forEach(c => {
-          const calc = calculateEquivalence(c.speed, wind, p);
-          const cy = geo.toY(calc.slopePct);
+        candidateCurves.forEach(c => {
+          const eq = computeEquivalence(wind, c.speed, p);
+          const cy = geo.yToPx(eq.slopePct);
           const dist = Math.abs(my - cy);
           if (dist < minDist) {
             minDist = dist;
@@ -1588,135 +1676,119 @@
               wind,
               speed: c.speed,
               color: c.color,
-              ...calc
+              slopePct: eq.slopePct,
+              elev10Km: eq.elev10Km,
+              extraWatts: eq.extraWatts
             };
           }
         });
 
-        if (best && minDist <= 48) {
+        if (best && minDist <= 42) {
           hoverState = best;
           ttSlope.textContent = `+${best.slopePct.toFixed(2)}%`;
           ttSlope.style.color = best.color;
           ttSpeed.textContent = `Vel: ${best.speed} km/h`;
           ttWind.textContent = `${best.wind} km/h`;
-          ttElev.textContent = `+${Math.round(best.elev10km)} m`;
+          ttElev.textContent = `+${Math.round(best.elev10Km)} m`;
           ttWatts.textContent = `+${Math.round(best.extraWatts)} W`;
 
-          const tipW = 220;
-          const tipH = 136;
-          let left = geo.toX(best.wind) + 14;
-          let top = geo.toY(best.slopePct) - tipH / 2;
-
-          if (left + tipW > rect.width - 8) {
-            left = geo.toX(best.wind) - tipW - 14;
-          }
-          top = Math.max(8, Math.min(rect.height - tipH - 8, top));
-
-          tooltip.style.left = `${left}px`;
-          tooltip.style.top = `${top}px`;
+          const tx = Math.min(rect.width - 225, Math.max(12, mx + 14));
+          const ty = Math.min(rect.height - 135, Math.max(12, my - 65));
+          tooltip.style.left = `${tx}px`;
+          tooltip.style.top = `${ty}px`;
           tooltip.classList.add('visible');
         } else {
           hoverState = null;
           tooltip.classList.remove('visible');
         }
-
         renderChart();
       }
 
-      function applyHoveredPoint() {
-        if (!hoverState) return;
-        windInput.value = hoverState.wind;
-        speedInput.value = hoverState.speed;
-        updateAll();
-        showToast(`Cargado: Viento ${hoverState.wind} km/h · Velocidad ${hoverState.speed} km/h`);
-      }
+      canvas.addEventListener('mousemove', e => handlePointerMove(e.clientX, e.clientY));
+      canvas.addEventListener('mouseleave', () => {
+        hoverState = null;
+        tooltip.classList.remove('visible');
+        renderChart();
+      });
 
-      let toastTimer = null;
-      function showToast(msg) {
-        toastMsg.textContent = msg;
-        toastMsg.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastMsg.classList.remove('show');
-        }, 2800);
-      }
+      canvas.addEventListener('click', () => {
+        if (!hoverState) return;
+        windInput.value = String(hoverState.wind);
+        speedInput.value = String(hoverState.speed);
+        saveUserPreferences();
+        updateAll();
+        showToast(`Cargado: ${hoverState.wind} km/h viento · ${hoverState.speed} km/h avance`);
+      });
+
+      canvas.addEventListener(
+        'touchstart',
+        e => {
+          if (e.touches && e.touches[0]) {
+            handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        },
+        { passive: true }
+      );
 
       function exportWhatsAppPng() {
         const p = getParams();
-        const res = calculateEquivalence(p.speed, p.wind, p);
-        const isDark = htmlEl.getAttribute('data-theme') !== 'light';
+        const res = computeEquivalence(p.windKmh, p.speedKmh, p);
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = 1080;
+        exportCanvas.height = 1080;
+        const ectx = exportCanvas.getContext('2d');
 
-        const off = document.createElement('canvas');
-        const W = 1200;
-        const H = 780;
-        off.width = W;
-        off.height = H;
-        const octx = off.getContext('2d');
+        // Fondo degradado oscuro
+        const bgGrad = ectx.createLinearGradient(0, 0, 1080, 1080);
+        bgGrad.addColorStop(0, '#091524');
+        bgGrad.addColorStop(1, '#0f3d56');
+        ectx.fillStyle = bgGrad;
+        ectx.fillRect(0, 0, 1080, 1080);
 
-        octx.fillStyle = isDark ? '#090d16' : '#f1f5f9';
-        octx.fillRect(0, 0, W, H);
+        // Marco
+        ectx.strokeStyle = '#ea580c';
+        ectx.lineWidth = 10;
+        ectx.strokeRect(26, 26, 1028, 1028);
 
-        const grad = octx.createLinearGradient(28, 24, W - 28, 150);
-        grad.addColorStop(0, '#0f3d56');
-        grad.addColorStop(1, '#175c7e');
-        octx.fillStyle = grad;
-        roundRect(octx, 28, 24, W - 56, 126, 20);
-        octx.fill();
+        // Encabezado
+        ectx.fillStyle = '#38bdf8';
+        ectx.font = 'bold 28px sans-serif';
+        ectx.fillText(sourcePill.textContent, 64, 92);
 
-        octx.fillStyle = '#bae6fd';
-        octx.font = '700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        octx.textAlign = 'left';
-        octx.fillText(sourcePill.textContent, 56, 56);
+        ectx.fillStyle = '#ffffff';
+        ectx.font = '900 46px sans-serif';
+        ectx.fillText('Viento de Frente vs. Pendiente', 64, 152);
 
-        octx.fillStyle = '#ffffff';
-        octx.font = '800 32px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        octx.fillText('Equivalencia Viento de Frente vs. Pendiente', 56, 96);
+        // Resultado principal
+        ectx.fillStyle = '#fbbf24';
+        ectx.font = '900 120px sans-serif';
+        ectx.fillText(`+${res.slopePct.toFixed(2)}%`, 64, 286);
 
-        octx.fillStyle = '#e0f2fe';
-        octx.font = '500 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        octx.fillText(
-          `Ciclista ${p.rider} kg + Bici ${p.bike} kg · CdA ${p.cda.toFixed(2)} m² · Densidad aire ${p.rho.toFixed(2)} kg/m³`,
-          56,
-          128
+        ectx.fillStyle = '#e0f2fe';
+        ectx.font = 'bold 30px sans-serif';
+        ectx.fillText(`${classifySlope(res.slopePct)} · Desnivel equiv: +${Math.round(res.elev10Km)} m / 10 km`, 64, 342);
+
+        // Datos clave
+        ectx.fillStyle = '#cbd5e1';
+        ectx.font = '600 25px sans-serif';
+        ectx.fillText(
+          `Viento: ${p.windKmh} km/h  |  Avance: ${p.speedKmh} km/h  |  Potencia extra: +${Math.round(res.extraWatts)} W (+${res.extraWkg.toFixed(2)} W/kg)`,
+          64,
+          395
+        );
+        ectx.fillText(
+          `Masa total: ${p.totalMass.toFixed(1)} kg  |  CdA: ${p.cda.toFixed(2)} m²  |  ρ: ${p.rho.toFixed(2)} kg/m³`,
+          64,
+          435
         );
 
-        octx.fillStyle = isDark ? '#111827' : '#ffffff';
-        octx.strokeStyle = '#f59e0b';
-        octx.lineWidth = 2;
-        roundRect(octx, 28, 168, W - 56, 110, 16);
-        octx.fill();
-        octx.stroke();
-
-        octx.fillStyle = '#f59e0b';
-        octx.font = '900 46px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        octx.fillText(`+${res.slopePct.toFixed(2)}%`, 56, 226);
-
-        octx.fillStyle = isDark ? '#94a3b8' : '#475569';
-        octx.font = '700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        octx.fillText('PENDIENTE POSITIVA EQUIVALENTE', 56, 255);
-
-        octx.fillStyle = isDark ? '#f8fafc' : '#0f172a';
-        octx.font = '700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        octx.fillText(`Viento de frente: ${p.wind} km/h  |  Velocidad: ${p.speed} km/h`, 320, 212);
-
-        octx.fillStyle = '#38bdf8';
-        octx.font = '700 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        octx.fillText(
-          `Desnivel: +${Math.round(res.elev10km)} m cada 10 km  ·  Potencia extra: +${Math.round(res.extraWatts)} W`,
-          320,
-          246
-        );
-
-        octx.save();
-        octx.translate(28, 296);
-        drawChartOnContext(octx, W - 56, 452, isDark, false);
-        octx.restore();
+        // Gráfico incrustado
+        ectx.drawImage(canvas, 64, 475, 952, 520);
 
         const link = document.createElement('a');
-        link.download = `MarasMTB-Viento-${p.wind}kmh-Pendiente.png`;
-        link.href = off.toDataURL('image/png');
+        link.download = `MarasMTB-Viento-${p.windKmh}kmh-Pendiente.png`;
+        link.href = exportCanvas.toDataURL('image/png');
         link.click();
-
         showToast('PNG descargado listo para compartir en WhatsApp');
       }
 
@@ -1724,19 +1796,23 @@
         btn.addEventListener('click', () => {
           const targetEl = document.getElementById(btn.dataset.target);
           if (!targetEl) return;
-          const step = parseFloat(btn.dataset.step) || 1;
-          const min = targetEl.min !== '' ? parseFloat(targetEl.min) : -Infinity;
-          const max = targetEl.max !== '' ? parseFloat(targetEl.max) : Infinity;
+          const step = parseFloat(btn.dataset.step) || 0;
+          const min = parseFloat(targetEl.min);
+          const max = parseFloat(targetEl.max);
           const current = parseFloat(targetEl.value) || 0;
-          const decimals = step.toString().includes('.') ? step.toString().split('.')[1].length : 0;
+          const decimals = (String(Math.abs(step)).split('.')[1] || '').length;
           const nextVal = Math.min(max, Math.max(min, current + step));
           targetEl.value = decimals > 0 ? nextVal.toFixed(decimals) : String(Math.round(nextVal));
+          saveUserPreferences();
           updateAll();
         });
       });
 
       [windInput, speedInput, riderInput, bikeInput, cdaInput, rhoInput, gravityInput].forEach(el => {
-        el.addEventListener('input', updateAll);
+        el.addEventListener('input', () => {
+          saveUserPreferences();
+          updateAll();
+        });
       });
 
       [pressureInput, tempInput].forEach(el => {
@@ -1748,7 +1824,7 @@
         });
       });
 
-      liveWeatherBtn.addEventListener('click', () => fetchLiveWeather(false));
+      liveWeatherBtn.addEventListener('click', () => fetchLiveWeather(true));
 
       document.querySelectorAll('[data-set-wind]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1760,6 +1836,7 @@
       document.querySelectorAll('[data-set-speed]').forEach(btn => {
         btn.addEventListener('click', () => {
           speedInput.value = btn.dataset.setSpeed;
+          saveUserPreferences();
           updateAll();
         });
       });
@@ -1767,6 +1844,7 @@
       document.querySelectorAll('[data-set-rider]').forEach(btn => {
         btn.addEventListener('click', () => {
           riderInput.value = btn.dataset.setRider;
+          saveUserPreferences();
           updateAll();
         });
       });
@@ -1774,6 +1852,7 @@
       document.querySelectorAll('[data-set-bike]').forEach(btn => {
         btn.addEventListener('click', () => {
           bikeInput.value = btn.dataset.setBike;
+          saveUserPreferences();
           updateAll();
         });
       });
@@ -1781,6 +1860,7 @@
       document.querySelectorAll('[data-set-cda]').forEach(btn => {
         btn.addEventListener('click', () => {
           cdaInput.value = btn.dataset.setCda;
+          saveUserPreferences();
           updateAll();
         });
       });
@@ -1789,6 +1869,7 @@
         btn.addEventListener('click', () => {
           windInput.value = btn.dataset.fWind;
           speedInput.value = btn.dataset.fSpeed;
+          saveUserPreferences();
           updateAll();
           showToast(`Preset aplicado: ${btn.childNodes[0].textContent.trim()}`);
         });
@@ -1804,38 +1885,20 @@
         htmlEl.setAttribute('data-theme', nextTheme);
         themeIcon.textContent = nextTheme === 'light' ? '🌙' : '☀️';
         themeText.textContent = nextTheme === 'light' ? 'Modo Oscuro' : 'Modo Claro';
+        saveUserPreferences();
         renderChart();
       });
 
       exportPngBtn.addEventListener('click', exportWhatsAppPng);
 
-      canvas.addEventListener('mousemove', e => {
-        handlePointerMove(e.clientX, e.clientY);
-      });
-
-      canvas.addEventListener('mouseleave', () => {
-        hoverState = null;
-        tooltip.classList.remove('visible');
+      window.addEventListener('resize', () => {
         renderChart();
       });
 
-      canvas.addEventListener('click', () => {
-        applyHoveredPoint();
-      });
-
-      canvas.addEventListener('touchstart', e => {
-        if (e.touches.length > 0) {
-          const t = e.touches[0];
-          handlePointerMove(t.clientX, t.clientY);
-          applyHoveredPoint();
-        }
-      }, { passive: true });
-
-      window.addEventListener('resize', renderChart);
-
       buildLegend();
+      loadUserPreferences();
       updateAll();
-      fetchLiveWeather(true);
+      fetchLiveWeather(false);
     })();
   </script>
 </body>
