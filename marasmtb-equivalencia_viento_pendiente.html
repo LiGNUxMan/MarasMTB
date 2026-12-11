@@ -79,8 +79,8 @@
 
     /* ENCABEZADO ESTILO MARASMTB XCM */
     .hero-banner {
-      background: linear-gradient(135deg, #0f3d56 0%, #155372 60%, #175c7e 100%);
-      border: 1px solid #226788;
+      background: #1b576f;
+      border: 1px solid #287493;
       border-radius: 20px;
       padding: 24px 28px;
       display: flex;
@@ -1085,10 +1085,11 @@
       const ttWind = document.getElementById('ttWind');
       const ttWindOnly = document.getElementById('ttWindOnly');
       const ttElev = document.getElementById('ttElev');
-      const ttWatts = document.getElementById('ttWatts');
+    const ttWatts = document.getElementById('ttWatts');
+    const ttAction = tooltip.querySelector('.tt-action');
 
-      const NEUQUEN_BASE = { lat: -38.9516, lon: -68.0591, label: 'NEUQUÉN CAPITAL' };
-      const STORAGE_KEY = 'marasmtb_viento_pendiente_prefs_v1';
+    const NEUQUEN_BASE = { lat: -38.9516, lon: -68.0591, label: 'NEUQUÉN CAPITAL' };
+    const STORAGE_KEY = 'marasmtb_viento_pendiente_prefs_v1';
 
       const SPEED_CURVES = [
         { speed: 10, color: '#94a3b8', label: '10 km/h' },
@@ -1602,6 +1603,55 @@
         }
 
         ctx.restore();
+        syncTooltipDisplay(ax, ay, activeEq, p);
+      }
+
+      function syncTooltipDisplay(ax, ay, activeEq, p) {
+        const rect = canvas.getBoundingClientRect();
+        const isHover = Boolean(hoverState);
+        const target = isHover
+          ? hoverState
+          : {
+              wind: Math.min(geo.maxWind, Math.max(0, p.windKmh)),
+              speed: p.speedKmh,
+              color: htmlEl.getAttribute('data-theme') === 'light' ? '#d97706' : '#fbbf24',
+              slopePct: activeEq.slopePct,
+              windSlopePct: activeEq.windSlopePct,
+              elev10Km: activeEq.elev10Km,
+              extraWatts: activeEq.extraWatts
+            };
+
+        ttSlope.textContent = `${formatSigned(target.slopePct, 2)}%`;
+        ttSlope.style.color = target.color;
+        ttSpeed.textContent = `Vel: ${target.speed} km/h`;
+        ttWind.textContent = `${target.wind} km/h`;
+        ttWindOnly.textContent = `+${(target.windSlopePct || 0).toFixed(2)}%`;
+        ttElev.textContent = `${formatSigned(Math.round(target.elev10Km), 0)} m`;
+        ttWatts.textContent = `+${Math.round(target.extraWatts)} W`;
+        if (ttAction) {
+          ttAction.textContent = isHover ? 'Clic para cargar en las casillas' : 'Punto actual activo';
+        }
+
+        const px = isHover ? geo.xToPx(target.wind) : ax;
+        const py = isHover ? geo.yToPx(target.slopePct) : ay;
+        const tipW = tooltip.offsetWidth || 215;
+        const tipH = tooltip.offsetHeight || 138;
+
+        let tx = px + 14;
+        if (tx + tipW > rect.width - 10) {
+          tx = px - tipW - 14;
+        }
+        tx = Math.max(10, Math.min(rect.width - tipW - 10, tx));
+
+        let ty = py - tipH - 12;
+        if (ty < 10) {
+          ty = py + 14;
+        }
+        ty = Math.max(10, Math.min(rect.height - tipH - 10, ty));
+
+        tooltip.style.left = `${tx}px`;
+        tooltip.style.top = `${ty}px`;
+        tooltip.classList.add('visible');
       }
 
       function handlePointerMove(clientX, clientY) {
@@ -1612,7 +1662,6 @@
 
         if (mx < geo.pad.left || mx > geo.pad.left + geo.plotW || my < geo.pad.top || my > geo.pad.top + geo.plotH) {
           hoverState = null;
-          tooltip.classList.remove('visible');
           renderChart();
           return;
         }
@@ -1647,22 +1696,8 @@
 
         if (best && minDist <= 42) {
           hoverState = best;
-          ttSlope.textContent = `${formatSigned(best.slopePct, 2)}%`;
-          ttSlope.style.color = best.color;
-          ttSpeed.textContent = `Vel: ${best.speed} km/h`;
-          ttWind.textContent = `${best.wind} km/h`;
-          ttWindOnly.textContent = `+${(best.windSlopePct || 0).toFixed(2)}%`;
-          ttElev.textContent = `${formatSigned(Math.round(best.elev10Km), 0)} m`;
-          ttWatts.textContent = `+${Math.round(best.extraWatts)} W`;
-
-          const tx = Math.min(rect.width - 225, Math.max(12, mx + 14));
-          const ty = Math.min(rect.height - 135, Math.max(12, my - 65));
-          tooltip.style.left = `${tx}px`;
-          tooltip.style.top = `${ty}px`;
-          tooltip.classList.add('visible');
         } else {
           hoverState = null;
-          tooltip.classList.remove('visible');
         }
         renderChart();
       }
@@ -1670,7 +1705,6 @@
       canvas.addEventListener('mousemove', e => handlePointerMove(e.clientX, e.clientY));
       canvas.addEventListener('mouseleave', () => {
         hoverState = null;
-        tooltip.classList.remove('visible');
         renderChart();
       });
 
