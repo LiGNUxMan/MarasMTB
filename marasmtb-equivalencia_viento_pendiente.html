@@ -98,25 +98,6 @@
       gap: 10px;
     }
 
-    .hero-brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .mara-emblem {
-      width: 78px;
-      height: 78px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
-      transition: transform 0.25s ease;
-    }
-
-    .mara-emblem:hover {
-      transform: scale(1.06) rotate(-2deg);
-    }
-
     .hero-top-row {
       display: flex;
       flex-wrap: wrap;
@@ -239,7 +220,7 @@
     /* FILA DE CASILLAS DE PARÁMETROS */
     .params-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 12px;
     }
 
@@ -755,7 +736,7 @@
     }
 
     /* RESPONSIVE */
-    @media (max-width: 1024px) {
+    @media (max-width: 1120px) {
       .params-grid {
         grid-template-columns: repeat(3, 1fr);
       }
@@ -768,21 +749,11 @@
       .hero-banner {
         padding: 18px 20px;
       }
-      .hero-brand-wrap {
-        gap: 13px;
-      }
-      .mara-emblem {
-        width: 62px;
-        height: 62px;
-      }
       .hero-title {
         font-size: 1.42rem;
       }
       .params-grid {
         grid-template-columns: repeat(2, 1fr);
-      }
-      .params-grid .param-card:last-child {
-        grid-column: span 2;
       }
       .canvas-container {
         height: 340px;
@@ -792,9 +763,6 @@
     @media (max-width: 440px) {
       .params-grid {
         grid-template-columns: 1fr;
-      }
-      .params-grid .param-card:last-child {
-        grid-column: span 1;
       }
       .hero-actions {
         width: 100%;
@@ -811,90 +779,16 @@
   <div class="container">
     <!-- 1. ENCABEZADO ESTILO MARASMTB XCM -->
     <header class="hero-banner">
-      <div class="hero-brand-wrap">
-        <!-- Emblema SVG de la Mara luchando contra el viento de frente -->
-        <svg class="mara-emblem" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo MarasMTB XCM contra el viento">
-          <defs>
-            <clipPath id="maraClip">
-              <circle cx="70" cy="70" r="63" />
-            </clipPath>
-          </defs>
-          <circle cx="70" cy="70" r="66" fill="#0f3d56" stroke="#ea580c" stroke-width="6" />
-          <g clip-path="url(#maraClip)">
-            <!-- Sol patagónico naranja -->
-            <circle cx="70" cy="72" r="47" fill="#ea580c" />
-            <!-- Bardas y cordillera -->
-            <path d="M10 86 L38 58 L58 76 L80 54 L106 80 L132 62 L132 102 L10 102 Z" fill="#f8fafc" opacity="0.93" />
-            <path d="M38 58 L47 75 L31 76 Z M80 54 L91 74 L73 74 Z" fill="#cbd5e1" />
-            <!-- Sendero -->
-            <path d="M6 104 Q64 90 134 108 L134 136 L6 136 Z" fill="#334155" />
-            <path d="M10 112 Q66 100 130 116" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" />
-
-            <!-- Ciclista Mara inclinada hacia adelante contra el viento -->
-            <g transform="translate(2, 3)">
-              <!-- Oreja trasera volando hacia atrás por el viento -->
-              <path d="M77 35 C56 22 33 17 17 21 C31 30 49 36 68 41 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
-              <path d="M72 36 C55 27 37 23 25 25 C37 32 52 37 66 40 Z" fill="#f472b6" />
-              <!-- Oreja delantera echada hacia atrás -->
-              <path d="M86 33 C68 16 48 9 32 11 C45 22 61 30 78 37 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
-
-              <!-- Mochila -->
-              <path d="M47 64 C54 56 64 58 68 67 L55 75 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
-              <!-- Torso aerodinámico -->
-              <path d="M55 66 C66 59 80 61 89 72 L78 80 L55 77 Z" fill="#06b6d4" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
-              <!-- Pierna pedaleando -->
-              <path d="M56 77 L66 86 L58 99" fill="none" stroke="#f8fafc" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M56 77 L66 86 L58 99" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Zapatilla amarilla -->
-              <path d="M53 99 L65 99 L67 103 L52 103 Z" fill="#facc15" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
-
-              <!-- Brazo estirado al manubrio -->
-              <path d="M79 68 L94 79" fill="none" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round" />
-              <path d="M79 68 L94 79" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" />
-              <circle cx="95" cy="79" r="3.5" fill="#06b6d4" stroke="#0f172a" stroke-width="1.8" />
-
-              <!-- Cabeza de la Mara agachada cortando el viento -->
-              <ellipse cx="89" cy="51" rx="18" ry="14.5" transform="rotate(18 89 51)" fill="#f8fafc" stroke="#0f172a" stroke-width="2.6" />
-              <!-- Casco MTB cian con visera -->
-              <path d="M72 45 C77 32 95 31 107 45 L113 48 L101 50 C91 44 79 44 72 48 Z" fill="#06b6d4" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round" />
-              <!-- Antiparras espejadas -->
-              <path d="M88 47 L109 52 L104 61 L87 56 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.3" stroke-linejoin="round" />
-              <path d="M91 49 L104 53" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
-              <!-- Bigotes empujados hacia atrás -->
-              <path d="M103 60 L90 63 M102 63 L89 67" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" />
-
-              <!-- Bicicleta MTB blanca/cian -->
-              <circle cx="43" cy="100" r="15" fill="none" stroke="#0f172a" stroke-width="4.5" />
-              <circle cx="43" cy="100" r="11.8" fill="none" stroke="#06b6d4" stroke-width="2.2" />
-              <circle cx="99" cy="104" r="15" fill="none" stroke="#0f172a" stroke-width="4.5" />
-              <circle cx="99" cy="104" r="11.8" fill="none" stroke="#06b6d4" stroke-width="2.2" />
-              <!-- Cuadro -->
-              <path d="M43 100 L64 81 L88 83 L99 104 M64 81 L70 100 L43 100 M88 83 L95 79" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M43 100 L64 81 L88 83 L99 104 M64 81 L70 100 L43 100" fill="none" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-            </g>
-
-            <!-- Ráfagas de viento de frente impactando -->
-            <g stroke="#e0f2fe" stroke-linecap="round" fill="none">
-              <path d="M132 30 L104 30" stroke-width="3" />
-              <path d="M136 44 L112 44" stroke-width="3.5" />
-              <path d="M130 60 L110 60" stroke-width="2.6" />
-              <path d="M134 75 L106 75" stroke-width="3" />
-              <path d="M32 38 L14 38" stroke-width="2.4" opacity="0.8" />
-            </g>
-          </g>
-        </svg>
-
-        <div class="hero-left">
-          <div class="hero-top-row">
-            <div class="hero-pill" id="sourcePill">MARASMTB XCM 🚴‍♂️🚴‍♀️ · NEUQUÉN CAPITAL</div>
-            <button type="button" class="btn-live-weather" id="liveWeatherBtn" title="Actualizar clima en vivo (presión, temperatura, densidad y viento)">
-              <span id="weatherIcon">🌐</span>
-              <span id="weatherBtnText">Clima en vivo</span>
-            </button>
-          </div>
-          <h1 class="hero-title">Equivalencia Viento de Frente vs. Pendiente</h1>
-          <p class="hero-subtitle">Calculadora Física y Gráfico de Pendiente Positiva (+%) según Viento, Velocidad y Aerodinámica</p>
+      <div class="hero-left">
+        <div class="hero-top-row">
+          <div class="hero-pill" id="sourcePill">MARASMTB XCM 🚴‍♂️🚴‍♀️ · NEUQUÉN CAPITAL</div>
+          <button type="button" class="btn-live-weather" id="liveWeatherBtn" title="Actualizar clima en vivo (presión, temperatura, densidad y viento)">
+            <span id="weatherIcon">🌐</span>
+            <span id="weatherBtnText">Clima en vivo</span>
+          </button>
         </div>
+        <h1 class="hero-title">Equivalencia Viento de Frente vs. Pendiente</h1>
+        <p class="hero-subtitle">Calculadora Física de Pendiente Equivalente según Viento, Pendiente Real, Velocidad y Aerodinámica</p>
       </div>
 
       <div class="hero-actions">
@@ -947,6 +841,26 @@
           <button type="button" class="mini-pill" data-set-speed="25">25</button>
           <button type="button" class="mini-pill" data-set-speed="30">30</button>
           <button type="button" class="mini-pill" data-set-speed="40">40</button>
+        </div>
+      </div>
+
+      <!-- Casilla 3: Pendiente Real del terreno (+ subida / - bajada) -->
+      <div class="param-card">
+        <div class="param-head">
+          <span class="param-label">Pendiente Real</span>
+          <span class="param-unit">%</span>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-target="gradeInput" data-step="-1" aria-label="Restar 1%">−</button>
+          <input type="number" id="gradeInput" value="0" min="-25" max="30" step="0.5" />
+          <button type="button" class="step-btn" data-target="gradeInput" data-step="1" aria-label="Sumar 1%">+</button>
+        </div>
+        <div class="mini-pills">
+          <button type="button" class="mini-pill" data-set-grade="-10">-10</button>
+          <button type="button" class="mini-pill" data-set-grade="-5">-5</button>
+          <button type="button" class="mini-pill active" data-set-grade="0">0</button>
+          <button type="button" class="mini-pill" data-set-grade="5">+5</button>
+          <button type="button" class="mini-pill" data-set-grade="10">+10</button>
         </div>
       </div>
 
@@ -1046,7 +960,7 @@
     <section class="result-banner">
       <div class="res-primary">
         <div class="res-eyebrow">
-          <span>Pendiente Positiva Equivalente</span>
+          <span id="slopeEyebrow">Pendiente Positiva Equivalente</span>
           <span id="massChip" style="color: var(--cyan);">· Masa total: 95.5 kg</span>
         </div>
         <div class="res-slope-row">
@@ -1060,7 +974,7 @@
 
       <div class="res-metrics">
         <div class="metric-tile">
-          <div class="metric-title">Desnivel en 10 km (equiv.)</div>
+          <div class="metric-title" id="elevTitle">Desnivel en 10 km (equiv.)</div>
           <div class="metric-value" id="elevOutput">+462 m</div>
           <div class="metric-sub" id="elevPerKmOutput">+4.62% media · ~46.2 m/km</div>
         </div>
@@ -1074,19 +988,19 @@
       <div class="fantasias-box">
         <div class="fantasias-title">Fantasías Patagónicas (Presets)</div>
         <div class="fantasias-grid">
-          <button type="button" class="fantasy-btn" data-f-wind="20" data-f-speed="25">
-            Brisa del Valle
-            <span>20 km/h · 25 km/h</span>
+          <button type="button" class="fantasy-btn" data-f-wind="40" data-f-speed="12" data-f-grade="10">
+            Barda +10% y Viento
+            <span>40 km/h · +10% real</span>
           </button>
-          <button type="button" class="fantasy-btn" data-f-wind="40" data-f-speed="20">
-            Viento Neuquino
-            <span>40 km/h · 20 km/h</span>
+          <button type="button" class="fantasy-btn" data-f-wind="50" data-f-speed="22" data-f-grade="-4">
+            Bajada Frenada
+            <span>50 km/h · -4% bajada</span>
           </button>
-          <button type="button" class="fantasy-btn" data-f-wind="55" data-f-speed="20">
-            Ráfaga de Barda
-            <span>55 km/h · 20 km/h</span>
+          <button type="button" class="fantasy-btn" data-f-wind="55" data-f-speed="20" data-f-grade="0">
+            Ráfaga en Llano
+            <span>55 km/h · 0% real</span>
           </button>
-          <button type="button" class="fantasy-btn" data-f-wind="35" data-f-speed="35">
+          <button type="button" class="fantasy-btn" data-f-wind="35" data-f-speed="35" data-f-grade="0">
             Pelotón Lanzado
             <span>35 km/h · 35 km/h</span>
           </button>
@@ -1097,7 +1011,7 @@
     <!-- 4. GRÁFICO INTERACTIVO EN HTML5 CANVAS -->
     <section class="chart-card">
       <div class="chart-header">
-        <h2 class="chart-title">Curvas de Pendiente Equivalente (+%) vs. Viento de Frente (0 a 70 km/h) · Velocidades hasta 60 km/h</h2>
+        <h2 class="chart-title" id="chartMainTitle">Curvas de Pendiente Equivalente (%) vs. Viento de Frente (0 a 70 km/h) · Velocidades hasta 60 km/h</h2>
         <div class="chart-tip">🖱️ Pasá el mouse o tocá para ver el globo · <strong>Clic en el gráfico</strong> para cargar viento y velocidad arriba</div>
       </div>
 
@@ -1111,6 +1025,7 @@
             <span class="tt-speed-tag" id="ttSpeed">Vel: 20 km/h</span>
           </div>
           <div class="tt-line"><span>Viento de frente:</span> <strong id="ttWind">0 km/h</strong></div>
+          <div class="tt-line"><span>Aporte solo viento:</span> <strong id="ttWindOnly">+0.00%</strong></div>
           <div class="tt-line"><span>Desnivel / 10 km:</span> <strong id="ttElev">+0 m</strong></div>
           <div class="tt-line"><span>Potencia extra aire:</span> <strong id="ttWatts">+0 W</strong></div>
           <div class="tt-action">Clic para cargar en las casillas</div>
@@ -1132,6 +1047,7 @@
       const toastMsg = document.getElementById('toastMsg');
 
       const windInput = document.getElementById('windInput');
+      const gradeInput = document.getElementById('gradeInput');
       const speedInput = document.getElementById('speedInput');
       const riderInput = document.getElementById('riderInput');
       const bikeInput = document.getElementById('bikeInput');
@@ -1146,14 +1062,17 @@
       const cdaInfoBtn = document.getElementById('cdaInfoBtn');
       const cdaDrawer = document.getElementById('cdaDrawer');
 
+      const slopeEyebrow = document.getElementById('slopeEyebrow');
       const massChip = document.getElementById('massChip');
       const slopeOutput = document.getElementById('slopeOutput');
       const slopeTag = document.getElementById('slopeTag');
       const slopeSummary = document.getElementById('slopeSummary');
+      const elevTitle = document.getElementById('elevTitle');
       const elevOutput = document.getElementById('elevOutput');
       const elevPerKmOutput = document.getElementById('elevPerKmOutput');
       const wattsOutput = document.getElementById('wattsOutput');
       const wkgOutput = document.getElementById('wkgOutput');
+      const chartMainTitle = document.getElementById('chartMainTitle');
 
       const legendBar = document.getElementById('legendBar');
       const canvasContainer = document.getElementById('canvasContainer');
@@ -1164,6 +1083,7 @@
       const ttSlope = document.getElementById('ttSlope');
       const ttSpeed = document.getElementById('ttSpeed');
       const ttWind = document.getElementById('ttWind');
+      const ttWindOnly = document.getElementById('ttWindOnly');
       const ttElev = document.getElementById('ttElev');
       const ttWatts = document.getElementById('ttWatts');
 
@@ -1345,6 +1265,7 @@
 
       function getParams() {
         const windKmh = Math.max(0, parseFloat(windInput.value) || 0);
+        const realGradePct = Math.min(35, Math.max(-35, parseFloat(gradeInput.value) || 0));
         const speedKmh = Math.max(1, parseFloat(speedInput.value) || 20);
         const riderKg = Math.max(20, parseFloat(riderInput.value) || 82);
         const bikeKg = Math.max(2, parseFloat(bikeInput.value) || 13.5);
@@ -1353,6 +1274,7 @@
         const g = Math.max(9.0, parseFloat(gravityInput.value) || 9.81);
         return {
           windKmh,
+          realGradePct,
           speedKmh,
           riderKg,
           bikeKg,
@@ -1363,26 +1285,44 @@
         };
       }
 
+      function formatSigned(val, decimals) {
+        const fixed = val.toFixed(decimals);
+        return val >= 0 ? `+${fixed}` : fixed;
+      }
+
       function computeEquivalence(windKmh, speedKmh, p) {
         const vMs = speedKmh / 3.6;
         const wMs = windKmh / 3.6;
         const vRel = vMs + wMs;
         const extraDragN = 0.5 * p.rho * p.cda * (vRel * vRel - vMs * vMs);
-        const sinTheta = Math.min(0.999, Math.max(0, extraDragN / (p.totalMass * p.g)));
-        const thetaRad = Math.asin(sinTheta);
-        const slopePct = Math.tan(thetaRad) * 100;
+
+        // Pendiente debida únicamente al viento de frente
+        const sinWind = Math.min(0.999, Math.max(0, extraDragN / (p.totalMass * p.g)));
+        const windSlopePct = Math.tan(Math.asin(sinWind)) * 100;
+
+        // Componente gravitacional de la pendiente real (+ subida / - bajada) + arrastre del viento
+        const realAngleRad = Math.atan(p.realGradePct / 100);
+        const gravityForceN = p.totalMass * p.g * Math.sin(realAngleRad);
+        const totalForceN = gravityForceN + extraDragN;
+        const sinTotal = Math.min(0.999, Math.max(-0.999, totalForceN / (p.totalMass * p.g)));
+        const slopePct = Math.tan(Math.asin(sinTotal)) * 100;
+
         const elev10Km = slopePct * 100;
         const extraWatts = extraDragN * vMs;
         const extraWkg = extraWatts / p.riderKg;
         return {
           slopePct,
+          windSlopePct,
           elev10Km,
           extraWatts,
           extraWkg
         };
       }
 
-      function classifySlope(pct) {
+      function classifySlope(pct, realGradePct) {
+        if (realGradePct < 0 && pct >= 0.4) return 'Bajada frenada por viento';
+        if (pct < -2.5) return 'Bajada rápida';
+        if (pct < -0.4) return 'Bajada suave';
         if (pct < 0.8) return 'Llano / Brisa leve';
         if (pct < 2.5) return 'Falso llano duro';
         if (pct < 5.0) return 'Subida tendida';
@@ -1393,6 +1333,7 @@
 
       function syncMiniPills() {
         const w = parseFloat(windInput.value);
+        const gr = parseFloat(gradeInput.value);
         const s = parseFloat(speedInput.value);
         const r = parseFloat(riderInput.value);
         const b = parseFloat(bikeInput.value);
@@ -1400,6 +1341,9 @@
 
         document.querySelectorAll('[data-set-wind]').forEach(el => {
           el.classList.toggle('active', Math.abs(parseFloat(el.dataset.setWind) - w) < 0.1);
+        });
+        document.querySelectorAll('[data-set-grade]').forEach(el => {
+          el.classList.toggle('active', Math.abs(parseFloat(el.dataset.setGrade) - gr) < 0.1);
         });
         document.querySelectorAll('[data-set-speed]').forEach(el => {
           el.classList.toggle('active', Math.abs(parseFloat(el.dataset.setSpeed) - s) < 0.1);
@@ -1422,17 +1366,38 @@
       function updateAll() {
         const p = getParams();
         const res = computeEquivalence(p.windKmh, p.speedKmh, p);
+        const hasRealGrade = Math.abs(p.realGradePct) >= 0.05;
 
+        slopeEyebrow.textContent = hasRealGrade
+          ? 'Pendiente Total Equivalente (Terreno + Viento)'
+          : 'Pendiente Positiva Equivalente';
         massChip.textContent = `· Masa total: ${p.totalMass.toFixed(1)} kg`;
-        slopeOutput.textContent = `+${res.slopePct.toFixed(2)}%`;
-        slopeTag.textContent = classifySlope(res.slopePct);
-        slopeSummary.innerHTML = `A <strong>${p.speedKmh} km/h</strong> contra <strong>${p.windKmh} km/h</strong> de frente hacés el mismo esfuerzo que subir una rampa continua del <strong>${res.slopePct.toFixed(2)}%</strong>.`;
+        slopeOutput.textContent = `${formatSigned(res.slopePct, 2)}%`;
+        slopeTag.textContent = classifySlope(res.slopePct, p.realGradePct);
 
-        elevOutput.textContent = `+${Math.round(res.elev10Km)} m`;
-        elevPerKmOutput.textContent = `+${res.slopePct.toFixed(2)}% media · ~${(res.elev10Km / 10).toFixed(1)} m/km`;
+        if (!hasRealGrade) {
+          slopeSummary.innerHTML = `A <strong>${p.speedKmh} km/h</strong> contra <strong>${p.windKmh} km/h</strong> de frente hacés el mismo esfuerzo que subir una rampa continua del <strong>+${res.slopePct.toFixed(2)}%</strong>.`;
+        } else if (p.realGradePct > 0) {
+          slopeSummary.innerHTML = `Subiendo una pendiente real del <strong>+${p.realGradePct.toFixed(1)}%</strong> a <strong>${p.speedKmh} km/h</strong> con <strong>${p.windKmh} km/h</strong> de frente (aporte viento <strong>+${res.windSlopePct.toFixed(2)}%</strong>), tus piernas sienten una subida total del <strong>${formatSigned(res.slopePct, 2)}%</strong>.`;
+        } else {
+          const feelText = res.slopePct >= 0
+            ? `¡el viento te frena tanto que equivale a subir una rampa del <strong>${formatSigned(res.slopePct, 2)}%</strong>!`
+            : `el viento te frena (aporta <strong>+${res.windSlopePct.toFixed(2)}%</strong>) y la bajada efectiva se reduce a <strong>${formatSigned(res.slopePct, 2)}%</strong>.`;
+          slopeSummary.innerHTML = `Bajando una pendiente real del <strong>${p.realGradePct.toFixed(1)}%</strong> a <strong>${p.speedKmh} km/h</strong> contra <strong>${p.windKmh} km/h</strong> de frente, ${feelText}`;
+        }
+
+        elevTitle.textContent = hasRealGrade ? 'Desnivel equiv. / 10 km' : 'Desnivel en 10 km (equiv.)';
+        elevOutput.textContent = `${formatSigned(Math.round(res.elev10Km), 0)} m`;
+        elevPerKmOutput.textContent = hasRealGrade
+          ? `Viento: +${res.windSlopePct.toFixed(2)}% · ~${(res.elev10Km / 10).toFixed(1)} m/km`
+          : `+${res.slopePct.toFixed(2)}% media · ~${(res.elev10Km / 10).toFixed(1)} m/km`;
 
         wattsOutput.textContent = `+${Math.round(res.extraWatts)} W`;
         wkgOutput.textContent = `+${res.extraWkg.toFixed(2)} W/kg (peso ciclista)`;
+
+        chartMainTitle.textContent = hasRealGrade
+          ? `Curvas de Pendiente Total (%) con Terreno ${formatSigned(p.realGradePct, 1)}% vs. Viento (0 a 70 km/h)`
+          : 'Curvas de Pendiente Equivalente (+%) vs. Viento de Frente (0 a 70 km/h) · Velocidades hasta 60 km/h';
 
         syncMiniPills();
         renderChart();
@@ -1485,20 +1450,25 @@
 
         const p = getParams();
         const maxWind = 70;
-        let peakSlope = 4;
+        let minSlope = Math.min(0, p.realGradePct);
+        let maxSlopeVal = Math.max(4, p.realGradePct + 4);
 
         SPEED_CURVES.forEach(c => {
-          const r = computeEquivalence(maxWind, c.speed, p);
-          if (r.slopePct > peakSlope) peakSlope = r.slopePct;
+          const r0 = computeEquivalence(0, c.speed, p);
+          const rMax = computeEquivalence(maxWind, c.speed, p);
+          if (r0.slopePct < minSlope) minSlope = r0.slopePct;
+          if (rMax.slopePct > maxSlopeVal) maxSlopeVal = rMax.slopePct;
         });
         const activeMaxCheck = computeEquivalence(maxWind, p.speedKmh, p);
-        if (activeMaxCheck.slopePct > peakSlope) peakSlope = activeMaxCheck.slopePct;
+        if (activeMaxCheck.slopePct > maxSlopeVal) maxSlopeVal = activeMaxCheck.slopePct;
 
-        const maxSlope = getNiceCeiling(peakSlope * 1.08);
+        const minY = minSlope < 0 ? Math.floor(minSlope / 2) * 2 : 0;
+        const maxSlope = getNiceCeiling(maxSlopeVal * 1.08);
+        const spanY = Math.max(2, maxSlope - minY);
         const xToPx = w => pad.left + (w / maxWind) * plotW;
-        const yToPx = s => pad.top + plotH - (s / maxSlope) * plotH;
+        const yToPx = s => pad.top + plotH - ((s - minY) / spanY) * plotH;
 
-        geo = { pad, plotW, plotH, maxWind, maxSlope, xToPx, yToPx };
+        geo = { pad, plotW, plotH, maxWind, minY, maxSlope, xToPx, yToPx };
 
         // Grilla horizontal
         const ySteps = 5;
@@ -1507,97 +1477,31 @@
         ctx.textBaseline = 'middle';
 
         for (let i = 0; i <= ySteps; i++) {
-          const val = (maxSlope / ySteps) * i;
+          const val = minY + (spanY / ySteps) * i;
           const y = yToPx(val);
           ctx.beginPath();
           ctx.moveTo(pad.left, y);
           ctx.lineTo(pad.left + plotW, y);
-          ctx.strokeStyle = i === 0
+          ctx.strokeStyle = Math.abs(val) < 0.05
             ? (isLight ? '#94a3b8' : '#334155')
             : (isLight ? 'rgba(148, 163, 184, 0.35)' : 'rgba(51, 65, 85, 0.45)');
-          ctx.lineWidth = i === 0 ? 1.5 : 1;
+          ctx.lineWidth = Math.abs(val) < 0.05 ? 1.6 : 1;
           ctx.stroke();
 
           ctx.fillStyle = isLight ? '#475569' : '#94a3b8';
-          ctx.fillText(`+${val.toFixed(1)}%`, pad.left - 10, y);
+          ctx.fillText(`${formatSigned(val, 1)}%`, pad.left - 10, y);
         }
 
-        // Grilla vertical
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        for (let w = 0; w <= maxWind; w += 10) {
-          const x = xToPx(w);
-          ctx.beginPath();
-          ctx.moveTo(x, pad.top);
-          ctx.lineTo(x, pad.top + plotH);
-          ctx.strokeStyle = w === 0
-            ? (isLight ? '#94a3b8' : '#334155')
-            : (isLight ? 'rgba(148, 163, 184, 0.3)' : 'rgba(51, 65, 85, 0.35)');
-          ctx.lineWidth = w === 0 ? 1.5 : 1;
-          ctx.stroke();
-
-          ctx.fillStyle = isLight ? '#475569' : '#94a3b8';
-          ctx.fillText(`${w} km/h`, x, pad.top + plotH + 8);
-        }
-
-        // Títulos de ejes
-        ctx.save();
-        ctx.translate(15, pad.top + plotH / 2);
-        ctx.rotate(-Math.PI / 2);
-        ctx.textAlign = 'center';
-        ctx.fillStyle = isLight ? '#334155' : '#cbd5e1';
-        ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        ctx.fillText('Pendiente equivalente (+%)', 0, 0);
-        ctx.restore();
-
-        ctx.textAlign = 'center';
-        ctx.fillStyle = isLight ? '#334155' : '#cbd5e1';
-        ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        ctx.fillText('Velocidad del viento de frente (km/h)', pad.left + plotW / 2, height - 15);
-
-        // Curvas de referencia
-        SPEED_CURVES.forEach(curve => {
-          const isSelected = Math.abs(curve.speed - p.speedKmh) < 0.1;
-          ctx.beginPath();
-          for (let w = 0; w <= maxWind; w += 1) {
-            const pt = computeEquivalence(w, curve.speed, p);
-            const x = xToPx(w);
-            const y = yToPx(pt.slopePct);
-            if (w === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.strokeStyle = curve.color;
-          ctx.lineWidth = isSelected ? 3.5 : 2;
-          ctx.globalAlpha = isSelected ? 1 : 0.72;
-          ctx.stroke();
-          ctx.globalAlpha = 1;
-
-          const endPt = computeEquivalence(maxWind, curve.speed, p);
-          const endY = yToPx(endPt.slopePct);
-          ctx.font = isSelected
-            ? '800 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
-            : '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-          ctx.textAlign = 'left';
-          ctx.textBaseline = 'middle';
-          ctx.fillStyle = curve.color;
-          ctx.fillText(String(curve.speed), pad.left + plotW + 7, endY);
-        });
-
-        // Si la velocidad actual no está en las curvas fijas, dibujar su curva en dorado punteado
-        const matchesPreset = SPEED_CURVES.some(c => Math.abs(c.speed - p.speedKmh) < 0.1);
-        if (!matchesPreset) {
+        // Línea de referencia 0% si hay pendientes negativas en pantalla
+        if (minY < 0 && maxSlope > 0) {
+          const yZero = yToPx(0);
           ctx.save();
-          ctx.setLineDash([6, 4]);
+          ctx.setLineDash([5, 5]);
           ctx.beginPath();
-          for (let w = 0; w <= maxWind; w += 1) {
-            const pt = computeEquivalence(w, p.speedKmh, p);
-            const x = xToPx(w);
-            const y = yToPx(pt.slopePct);
-            if (w === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.strokeStyle = isLight ? '#d97706' : '#fbbf24';
-          ctx.lineWidth = 3;
+          ctx.moveTo(pad.left, yZero);
+          ctx.lineTo(pad.left + plotW, yZero);
+          ctx.strokeStyle = isLight ? '#64748b' : '#475569';
+          ctx.lineWidth = 1.4;
           ctx.stroke();
           ctx.restore();
         }
@@ -1608,15 +1512,72 @@
         const ax = xToPx(clampedWind);
         const ay = yToPx(activeEq.slopePct);
 
+        // Curvas de velocidad y etiquetas al final de cada curva
+        const curvesToDraw = [...SPEED_CURVES];
+        if (!curvesToDraw.some(c => Math.abs(c.speed - p.speedKmh) < 0.1)) {
+          curvesToDraw.push({ speed: p.speedKmh, color: '#fbbf24', label: `${p.speedKmh} km/h` });
+        }
+
+        curvesToDraw.forEach(curve => {
+          const isCurrent = Math.abs(curve.speed - p.speedKmh) < 0.1;
+          ctx.save();
+          ctx.beginPath();
+          for (let w = 0; w <= maxWind; w += 1) {
+            const eq = computeEquivalence(w, curve.speed, p);
+            const px = xToPx(w);
+            const py = yToPx(eq.slopePct);
+            if (w === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = curve.color;
+          ctx.lineWidth = isCurrent ? 3.4 : 1.8;
+          ctx.globalAlpha = isCurrent ? 1 : 0.78;
+          ctx.stroke();
+
+          // Número de velocidad al final de cada curva en el borde derecho
+          const endEq = computeEquivalence(maxWind, curve.speed, p);
+          const endY = yToPx(endEq.slopePct);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = curve.color;
+          ctx.font = isCurrent
+            ? '800 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+            : '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(curve.speed), pad.left + plotW + 8, endY);
+          ctx.restore();
+        });
+
+        // Etiquetas del eje X (Viento de frente)
         ctx.save();
-        ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = isLight ? 'rgba(217, 119, 6, 0.55)' : 'rgba(251, 191, 36, 0.55)';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.moveTo(ax, pad.top + plotH);
-        ctx.lineTo(ax, ay);
-        ctx.lineTo(pad.left, ay);
-        ctx.stroke();
+        ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = isLight ? '#475569' : '#94a3b8';
+        for (let w = 0; w <= maxWind; w += 10) {
+          const x = xToPx(w);
+          ctx.beginPath();
+          ctx.moveTo(x, pad.top);
+          ctx.lineTo(x, pad.top + plotH);
+          ctx.strokeStyle = isLight ? 'rgba(148, 163, 184, 0.22)' : 'rgba(51, 65, 85, 0.3)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillText(`${w}`, x, pad.top + plotH + 8);
+        }
+        ctx.fillStyle = isLight ? '#334155' : '#cbd5e1';
+        ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText('Viento de frente (km/h)', pad.left + plotW / 2, pad.top + plotH + 25);
+        ctx.restore();
+
+        ctx.save();
+        // Títulos de ejes
+        ctx.save();
+        ctx.translate(15, pad.top + plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = isLight ? '#334155' : '#cbd5e1';
+        ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(Math.abs(p.realGradePct) >= 0.05 ? 'Pendiente total equivalente (%)' : 'Pendiente equivalente (+%)', 0, 0);
         ctx.restore();
 
         ctx.beginPath();
@@ -1677,6 +1638,7 @@
               speed: c.speed,
               color: c.color,
               slopePct: eq.slopePct,
+              windSlopePct: eq.windSlopePct,
               elev10Km: eq.elev10Km,
               extraWatts: eq.extraWatts
             };
@@ -1685,11 +1647,12 @@
 
         if (best && minDist <= 42) {
           hoverState = best;
-          ttSlope.textContent = `+${best.slopePct.toFixed(2)}%`;
+          ttSlope.textContent = `${formatSigned(best.slopePct, 2)}%`;
           ttSlope.style.color = best.color;
           ttSpeed.textContent = `Vel: ${best.speed} km/h`;
           ttWind.textContent = `${best.wind} km/h`;
-          ttElev.textContent = `+${Math.round(best.elev10Km)} m`;
+          ttWindOnly.textContent = `+${(best.windSlopePct || 0).toFixed(2)}%`;
+          ttElev.textContent = `${formatSigned(Math.round(best.elev10Km), 0)} m`;
           ttWatts.textContent = `+${Math.round(best.extraWatts)} W`;
 
           const tx = Math.min(rect.width - 225, Math.max(12, mx + 14));
@@ -1762,22 +1725,25 @@
         // Resultado principal
         ectx.fillStyle = '#fbbf24';
         ectx.font = '900 120px sans-serif';
-        ectx.fillText(`+${res.slopePct.toFixed(2)}%`, 64, 286);
+        ectx.fillText(`${formatSigned(res.slopePct, 2)}%`, 64, 286);
 
         ectx.fillStyle = '#e0f2fe';
-        ectx.font = 'bold 30px sans-serif';
-        ectx.fillText(`${classifySlope(res.slopePct)} · Desnivel equiv: +${Math.round(res.elev10Km)} m / 10 km`, 64, 342);
+        ectx.font = 'bold 29px sans-serif';
+        const gradeNote = Math.abs(p.realGradePct) >= 0.05
+          ? ` (Terreno ${formatSigned(p.realGradePct, 1)}% + Viento +${res.windSlopePct.toFixed(2)}%)`
+          : '';
+        ectx.fillText(`${classifySlope(res.slopePct, p.realGradePct)}${gradeNote}`, 64, 342);
 
         // Datos clave
         ectx.fillStyle = '#cbd5e1';
-        ectx.font = '600 25px sans-serif';
+        ectx.font = '600 24px sans-serif';
         ectx.fillText(
           `Viento: ${p.windKmh} km/h  |  Avance: ${p.speedKmh} km/h  |  Potencia extra: +${Math.round(res.extraWatts)} W (+${res.extraWkg.toFixed(2)} W/kg)`,
           64,
           395
         );
         ectx.fillText(
-          `Masa total: ${p.totalMass.toFixed(1)} kg  |  CdA: ${p.cda.toFixed(2)} m²  |  ρ: ${p.rho.toFixed(2)} kg/m³`,
+          `Pendiente real: ${formatSigned(p.realGradePct, 1)}%  |  Masa total: ${p.totalMass.toFixed(1)} kg  |  CdA: ${p.cda.toFixed(2)} m²  |  ρ: ${p.rho.toFixed(2)}`,
           64,
           435
         );
@@ -1801,16 +1767,18 @@
           const max = parseFloat(targetEl.max);
           const current = parseFloat(targetEl.value) || 0;
           const decimals = (String(Math.abs(step)).split('.')[1] || '').length;
-          const nextVal = Math.min(max, Math.max(min, current + step));
-          targetEl.value = decimals > 0 ? nextVal.toFixed(decimals) : String(Math.round(nextVal));
-          saveUserPreferences();
+          let nextVal = current + step;
+          if (!isNaN(min)) nextVal = Math.max(min, nextVal);
+          if (!isNaN(max)) nextVal = Math.min(max, nextVal);
+          targetEl.value = nextVal.toFixed(decimals);
+          if (targetEl !== windInput && targetEl !== gradeInput) saveUserPreferences();
           updateAll();
         });
       });
 
-      [windInput, speedInput, riderInput, bikeInput, cdaInput, rhoInput, gravityInput].forEach(el => {
+      [windInput, gradeInput, speedInput, riderInput, bikeInput, cdaInput, rhoInput, gravityInput].forEach(el => {
         el.addEventListener('input', () => {
-          saveUserPreferences();
+          if (el !== windInput && el !== gradeInput) saveUserPreferences();
           updateAll();
         });
       });
@@ -1829,6 +1797,13 @@
       document.querySelectorAll('[data-set-wind]').forEach(btn => {
         btn.addEventListener('click', () => {
           windInput.value = btn.dataset.setWind;
+          updateAll();
+        });
+      });
+
+      document.querySelectorAll('[data-set-grade]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          gradeInput.value = btn.dataset.setGrade;
           updateAll();
         });
       });
@@ -1869,6 +1844,9 @@
         btn.addEventListener('click', () => {
           windInput.value = btn.dataset.fWind;
           speedInput.value = btn.dataset.fSpeed;
+          if (btn.dataset.fGrade !== undefined) {
+            gradeInput.value = btn.dataset.fGrade;
+          }
           saveUserPreferences();
           updateAll();
           showToast(`Preset aplicado: ${btn.childNodes[0].textContent.trim()}`);
