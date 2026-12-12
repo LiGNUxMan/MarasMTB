@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Presión de Neumáticos — MarasMTB XCM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Personalización de sliders táctiles */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -7px;
+      background-color: var(--slider-thumb-color, #f59e0b);
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 10px var(--slider-thumb-glow, rgba(245, 158, 11, 0.45));
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background-color: var(--slider-thumb-hover, #fbbf24);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      background-color: var(--slider-thumb-color, #f59e0b);
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 10px var(--slider-thumb-glow, rgba(245, 158, 11, 0.45));
+    }
+
+    /* Ocultar flechas nativas de input number */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .card-panel {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.78) 0%, rgba(15, 23, 42, 0.92) 100%);
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    .toast-enter {
+      animation: slideUpFade 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="marasmtb-favicon-presion.svg">
+  <link rel="stylesheet" href="marasmtb-theme.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Encabezado oficial MarasMTB XCM (#1b576f) -->
+  <header style="background-color: #1b576f;" class="w-full border-b border-white/15 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3.5">
+        <!-- Emblema SVG minimalista de rueda y sendero -->
+        <div class="portal-wheel-mark w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.2 4.2M14.2 14.2l4.2 4.2M18.4 5.6l-4.2 4.2M9.8 14.2l-4.2 4.2" stroke-opacity="0.75" />
+          </svg>
+        </div>
+        <div>
+          <div class="header-topline">
+            <a class="portal-back" data-portal-back href="index.html" hidden>← Volver al inicio</a>
+            <div class="maras-brand-pill">MARASMTB XCM 🚴‍♂️🚴‍♀️ · NEUQUÉN CAPITAL</div>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+            Calculadora de Presión de Neumáticos
+          </h1>
+          <p class="text-xs sm:text-sm text-sky-100/90 font-medium mt-0.5">
+            Calculá una presión de referencia según tu tipo de bicicleta, peso, cubiertas y terreno.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4 pb-6 sm:pt-4 sm:pb-8 space-y-6">
+
+    <!-- Fila 1: Selector de Tipo de Bicicleta -->
+    <section aria-label="Tipo de bicicleta" class="card-panel rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3.5">
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">1. Tipo de Bicicleta / Modalidad</h2>
+          <p class="text-xs text-slate-400">Los valores iniciales cambian según la modalidad.</p>
+        </div>
+        <div class="sm:w-80 shrink-0">
+          <div id="badge-reparto" class="text-xs text-center sm:text-right font-semibold text-slate-300">
+            Reparto de carga: <strong class="text-violet-400">55% Tras</strong> / <strong class="text-amber-400">45% Del</strong>
+          </div>
+          <input id="rear-load-slider" type="range" min="40" max="60" step="1" value="55" dir="rtl" aria-label="Porcentaje de carga en la rueda trasera" class="w-full mt-1" style="--slider-thumb-color: #a78bfa; --slider-thumb-hover: #c4b5fd; --slider-thumb-glow: rgba(167, 139, 250, 0.45);" />
+          <p class="text-[11px] text-slate-400 text-center sm:text-right">Ajustá el reparto Trasera / Delantera.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="bike-type-selector">
+        <!-- Botón MTB -->
+        <button type="button" data-bike="mtb" class="bike-btn group relative flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border text-left transition-all cursor-pointer">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-slate-800/90 border border-slate-700 group-hover:border-amber-500/50 transition-colors">
+            <!-- Icono MTB -->
+            <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="5.5" cy="17.5" r="3.5" />
+              <circle cx="18.5" cy="17.5" r="3.5" />
+              <path d="M5.5 17.5L9.5 10h5l4 7.5M9.5 10L7.5 6.5h3M14.5 10l1.5-3.5h2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-bold text-base text-white flex items-center gap-2">
+              MTB XCM <span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">29"</span>
+            </div>
+            <p class="text-xs text-slate-400 truncate mt-0.5">Cubiertas 2.0" a 2.5" · Barda y ripio</p>
+          </div>
+        </button>
+
+        <!-- Botón Gravel -->
+        <button type="button" data-bike="gravel" class="bike-btn group relative flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border text-left transition-all cursor-pointer">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-slate-800/90 border border-slate-700 group-hover:border-amber-500/50 transition-colors">
+            <!-- Icono Gravel -->
+            <svg class="w-6 h-6 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="5.5" cy="17.5" r="3.5" />
+              <circle cx="18.5" cy="17.5" r="3.5" />
+              <path d="M5.5 17.5L10 10h5.5l3 7.5M10 10L8.5 7h2.5M15.5 10l1.5-3c1.2 0 2 .8 2 1.8s-.8 1.7-1.8 1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-bold text-base text-white flex items-center gap-2">
+              Gravel <span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">700c</span>
+            </div>
+            <p class="text-xs text-slate-400 truncate mt-0.5">Cubiertas 35c a 50c · Mixto rápido</p>
+          </div>
+        </button>
+
+        <!-- Botón Ruta -->
+        <button type="button" data-bike="road" class="bike-btn group relative flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border text-left transition-all cursor-pointer">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-slate-800/90 border border-slate-700 group-hover:border-amber-500/50 transition-colors">
+            <!-- Icono Ruta -->
+            <svg class="w-6 h-6 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="5.5" cy="17.5" r="3.5" />
+              <circle cx="18.5" cy="17.5" r="3.5" />
+              <path d="M5.5 17.5L10.5 9.5h5.5l2.5 8M10.5 9.5L9 6.5h2.5M16 9.5l1.5-3c1.3 0 2.2.8 2.2 1.9s-.9 1.8-2 1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-bold text-base text-white flex items-center gap-2">
+              Ruta <span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300">700c</span>
+            </div>
+            <p class="text-xs text-slate-400 truncate mt-0.5">Cubiertas 25c a 32c · Asfalto y enlace</p>
+          </div>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- Grid Principal: Controles a la izquierda (5 cols), Resultados + Canvas a la derecha (7 cols) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- COLUMNA IZQUIERDA: Parámetros de Entrada -->
+      <div class="lg:col-span-5 space-y-5">
+
+        <!-- Card de Pesos -->
+        <section class="card-panel rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">2. Peso del Sistema</h2>
+            <div class="px-3 py-1 rounded-xl bg-slate-900/90 border border-slate-700 text-xs font-semibold text-slate-300">
+              Total: <span id="total-weight-display" class="text-amber-400 font-extrabold text-sm">90.5 kg</span>
+            </div>
+          </div>
+
+          <!-- Peso Ciclista -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="rider-weight-slider" class="text-sm font-medium text-slate-200">
+                Peso del ciclista <span class="text-xs text-slate-400">(con equipo/hidratación)</span>
+              </label>
+              <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1">
+                <input id="rider-weight-input" type="number" min="45" max="140" step="0.5" value="78" class="w-14 bg-transparent text-right font-bold text-white text-sm focus:outline-none" />
+                <span class="text-xs text-slate-400 font-semibold">kg</span>
+              </div>
+            </div>
+            <input id="rider-weight-slider" type="range" min="45" max="140" step="0.5" value="78" class="w-full" />
+            <div class="flex justify-between text-[11px] text-slate-500">
+              <span>45 kg</span>
+              <span>90 kg</span>
+              <span>140 kg</span>
+            </div>
+          </div>
+
+          <!-- Peso Bicicleta -->
+          <div class="space-y-2 pt-2 border-t border-slate-800">
+            <div class="flex items-center justify-between">
+              <label for="bike-weight-slider" class="text-sm font-medium text-slate-200">
+                Peso de la bicicleta <span class="text-xs text-slate-400">(lista para rodar)</span>
+              </label>
+              <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1">
+                <input id="bike-weight-input" type="number" min="6.5" max="22" step="0.1" value="12.5" class="w-14 bg-transparent text-right font-bold text-white text-sm focus:outline-none" />
+                <span class="text-xs text-slate-400 font-semibold">kg</span>
+              </div>
+            </div>
+            <input id="bike-weight-slider" type="range" min="6.5" max="22" step="0.1" value="12.5" class="w-full" />
+            <div class="flex justify-between text-[11px] text-slate-500">
+              <span>6.5 kg</span>
+              <span>14 kg</span>
+              <span>22 kg</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card de Cubierta y Sistema (Tubeless vs Cámara) -->
+        <section class="card-panel rounded-2xl p-4 sm:p-5 space-y-4">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">3. Cubierta y Configuración</h2>
+
+          <!-- Ancho de cubierta -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-sm font-medium text-slate-200">Ancho real del neumático</label>
+              <span id="tire-mm-badge" class="text-xs font-semibold text-sky-400 bg-sky-950/60 border border-sky-800/60 px-2 py-0.5 rounded-md">
+                55.9 mm reales
+              </span>
+            </div>
+            <div id="tire-width-grid" class="grid grid-cols-4 gap-2">
+              <!-- Se genera dinámicamente según el tipo de bici -->
+            </div>
+          </div>
+
+          <!-- Sistema: Tubeless vs Cámara -->
+          <div class="pt-3 border-t border-slate-800">
+            <label class="block text-sm font-medium text-slate-200 mb-2">Sistema de sellado</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="btn-tubeless" data-system="tubeless" class="sys-btn p-3 rounded-xl border text-left transition-all cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm text-white">Tubeless</span>
+                  <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">-13% PSI</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1">Sin cámara · Mayor agarre y sin pellizcos</p>
+              </button>
+
+              <button type="button" id="btn-tube" data-system="tube" class="sys-btn p-3 rounded-xl border text-left transition-all cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm text-white">Con Cámara</span>
+                  <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-700 text-slate-300">Estándar</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1">Clincher · Protege contra llantazo</p>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card de Terreno -->
+        <section class="card-panel rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">4. Tipo de Terreno</h2>
+            <span id="terrain-factor-badge" class="text-xs font-semibold text-amber-400">Agarre óptimo</span>
+          </div>
+          <div id="terrain-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Se renderiza dinámicamente según disciplina -->
+          </div>
+        </section>
+
+      </div>
+
+      <!-- COLUMNA DERECHA: Resultados Principales + Gráfico Canvas + Acciones -->
+      <div class="lg:col-span-7 space-y-5">
+
+        <!-- Tarjetas de Resultados: Rueda Delantera y Rueda Trasera -->
+        <section aria-label="Presiones de referencia" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <!-- RUEDA TRASERA -->
+          <div class="card-panel rounded-2xl p-5 relative overflow-hidden border-t-4 border-t-violet-500">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-slate-300 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-violet-400"></span>
+                Rueda Trasera
+              </span>
+              <span id="rear-load-badge" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
+                55% · 49.8 kg
+              </span>
+            </div>
+
+            <!-- Valor principal PSI · BAR (Naranja #f59e0b · Violeta #a78bfa) -->
+            <div class="my-3 flex items-baseline flex-wrap gap-x-2.5 gap-y-1">
+              <div class="flex items-baseline gap-1">
+                <span id="rear-psi" class="text-4xl sm:text-5xl font-black tracking-tight" style="color: #f59e0b;">23.5</span>
+                <span class="text-sm font-extrabold uppercase" style="color: #f59e0b;">PSI</span>
+              </div>
+              <span class="text-2xl font-bold text-slate-600 select-none">·</span>
+              <div class="flex items-baseline gap-1">
+                <span id="rear-bar" class="text-2xl sm:text-3xl font-extrabold tracking-tight" style="color: #a78bfa;">1.62</span>
+                <span class="text-xs font-extrabold uppercase" style="color: #a78bfa;">BAR</span>
+              </div>
+            </div>
+
+            <!-- Rango estimado -->
+            <div class="pt-2.5 border-t border-slate-800/90 flex items-center justify-between text-xs">
+              <span class="text-slate-400">Rango:</span>
+              <span id="rear-range" class="font-bold text-slate-200">22.0 – 25.0 PSI | 1.52 – 1.72 BAR</span>
+            </div>
+          </div>
+
+          <!-- RUEDA DELANTERA -->
+          <div class="card-panel rounded-2xl p-5 relative overflow-hidden border-t-4 border-t-amber-500">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-slate-300 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                Rueda Delantera
+              </span>
+              <span id="front-load-badge" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
+                45% · 40.7 kg
+              </span>
+            </div>
+
+            <!-- Valor principal PSI · BAR (Naranja #f59e0b · Violeta #a78bfa) -->
+            <div class="my-3 flex items-baseline flex-wrap gap-x-2.5 gap-y-1">
+              <div class="flex items-baseline gap-1">
+                <span id="front-psi" class="text-4xl sm:text-5xl font-black tracking-tight" style="color: #f59e0b;">19.5</span>
+                <span class="text-sm font-extrabold uppercase" style="color: #f59e0b;">PSI</span>
+              </div>
+              <span class="text-2xl font-bold text-slate-600 select-none">·</span>
+              <div class="flex items-baseline gap-1">
+                <span id="front-bar" class="text-2xl sm:text-3xl font-extrabold tracking-tight" style="color: #a78bfa;">1.34</span>
+                <span class="text-xs font-extrabold uppercase" style="color: #a78bfa;">BAR</span>
+              </div>
+            </div>
+
+            <!-- Rango estimado -->
+            <div class="pt-2.5 border-t border-slate-800/90 flex items-center justify-between text-xs">
+              <span class="text-slate-400">Rango:</span>
+              <span id="front-range" class="font-bold text-slate-200">18.0 – 21.0 PSI | 1.24 – 1.45 BAR</span>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Visualización Técnica en HTML5 Canvas -->
+        <section class="card-panel rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <div>
+              <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">Vista orientativa de las ruedas</h2>
+              <p class="text-xs text-slate-400">La ilustración no verifica los límites de presión de la cubierta ni de la llanta.</p>
+            </div>
+            <span id="canvas-status-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 self-start sm:self-center">
+              ✓ Calibración equilibrada
+            </span>
+          </div>
+
+          <div id="canvas-container" class="w-full rounded-xl overflow-hidden bg-slate-950/90 border border-slate-800">
+            <canvas id="tire-canvas" class="w-full block"></canvas>
+          </div>
+        </section>
+
+        <!-- Botones de Acción para el Grupo (WhatsApp y Descarga PNG) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" id="btn-copy-whatsapp" class="flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] transition-all shadow-lg shadow-emerald-950/50 cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span>Copiar para WhatsApp</span>
+          </button>
+
+          <button type="button" id="btn-download-png" class="btn-download-png flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-xl font-bold text-sm hover:brightness-110 active:scale-[0.99] transition-all shadow-lg cursor-pointer">
+            <svg class="download-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Descargar gráfico en PNG</span>
+          </button>
+        </section>
+
+        <!-- Nota Técnica breve -->
+        <footer class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3.5 text-xs text-slate-400 leading-relaxed flex items-start gap-2.5">
+          <span class="text-amber-400 font-bold text-sm mt-0.5">ⓘ</span>
+          <p>
+            <strong class="text-slate-300">Criterio técnico MarasMTB:</strong> Esta presión es una estimación orientativa, no una garantía de seguridad ni reemplaza las indicaciones del fabricante. El cálculo considera el peso, el reparto de carga, el ancho nominal de la cubierta, el sistema (Tubeless o cámara) y el terreno; no contempla carcasas ni insertos. Antes de rodar, verificá los límites de presión de la cubierta y la llanta, y ajustá gradualmente. Cada ciclista debe comprobar que la presión sea adecuada para su bicicleta, sus componentes, su carga, el terreno y el uso que le dará. Si tenés dudas, consultá al fabricante o a un taller especializado.
+          </p>
+        </footer>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="maras-footer" aria-label="Información del sitio">
+    <span>© 2026 MarasMTB<br>Hecho para acompañar cada salida.</span>
+    <span class="maras-version">v0.1.30</span>
+  </footer>
+
+  <!-- Toast de notificación (reemplaza alert()) -->
+  <div id="toast-message" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-slate-900 border border-amber-500/50 text-white text-sm font-semibold shadow-2xl flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toast-text">Copiado al portapapeles</span>
+  </div>
+
+  <script>
+    /**
+     * CONFIGURACIÓN DE DISCIPLINAS, CUBIERTAS Y TERRENOS
+     * Basado en modelos de deflexión de neumático (15% drop / Frank Berto / Silca / SRAM)
+     */
+    const BIKE_CONFIGS = {
+      mtb: {
+        id: 'mtb',
+        name: 'MTB XCM (29")',
+        shortName: 'MTB 29"',
+        frontRatio: 0.45,
+        rearRatio: 0.55,
+        defaultBikeWeight: 12.5,
+        defaultWidth: '2.2"',
+        widths: [
+          { label: '2.0"', mm: 50.8 },
+          { label: '2.1"', mm: 53.3 },
+          { label: '2.2"', mm: 55.9 },
+          { label: '2.25"', mm: 57.2 },
+          { label: '2.35"', mm: 59.7 },
+          { label: '2.4"', mm: 61.0 },
+          { label: '2.5"', mm: 63.5 }
+        ],
+        minSafePsi: 15.0,
+        maxSafePsi: 38.0,
+        terrains: [
+          {
+            id: 'bardas',
+            name: 'Bardas / Ripio suelto',
+            desc: 'Arena, pedregullo suelto y huella seca',
+            icon: '🏜️',
+            factor: 0.91,
+            badge: 'Máximo agarre'
+          },
+          {
+            id: 'sendero',
+            name: 'Sendero compacto',
+            desc: 'Tierra firme, singletrack rápido',
+            icon: '🚵',
+            factor: 1.00,
+            badge: 'Equilibrado'
+          },
+          {
+            id: 'tecnico',
+            name: 'Técnico / Piedra',
+            desc: 'Escalones, roca y protección contra llantazo',
+            icon: '🪨',
+            factor: 1.05,
+            badge: 'Protección aro'
+          },
+          {
+            id: 'asfalto',
+            name: 'Asfalto / Enlace',
+            desc: 'Rodadura rápida en ruta o rural liso',
+            icon: '🛣️',
+            factor: 1.15,
+            badge: 'Baja resistencia'
+          }
+        ]
+      },
+      gravel: {
+        id: 'gravel',
+        name: 'Gravel (700c)',
+        shortName: 'Gravel 700c',
+        frontRatio: 0.43,
+        rearRatio: 0.57,
+        defaultBikeWeight: 10.2,
+        defaultWidth: '42c',
+        widths: [
+          { label: '35c', mm: 35.0 },
+          { label: '38c', mm: 38.0 },
+          { label: '40c', mm: 40.0 },
+          { label: '42c', mm: 42.0 },
+          { label: '45c', mm: 45.0 },
+          { label: '50c', mm: 50.0 }
+        ],
+        minSafePsi: 24.0,
+        maxSafePsi: 62.0,
+        terrains: [
+          {
+            id: 'bardas',
+            name: 'Ripio suelto / Bardas',
+            desc: 'Serrucho, arena y piedra suelta',
+            icon: '🏜️',
+            factor: 0.90,
+            badge: 'Máxima absorción'
+          },
+          {
+            id: 'sendero',
+            name: 'Rural compacto',
+            desc: 'Huella firme de tierra o ripio asentado',
+            icon: '🌾',
+            factor: 1.00,
+            badge: 'Equilibrado'
+          },
+          {
+            id: 'tecnico',
+            name: 'Piedra / Poceado',
+            desc: 'Caminos rotos con riesgo de golpe de llanta',
+            icon: '🪨',
+            factor: 1.06,
+            badge: 'Protección aro'
+          },
+          {
+            id: 'asfalto',
+            name: 'Asfalto / Mixto rápido',
+            desc: 'Tramos largos de pavimento o ciclovía',
+            icon: '🛣️',
+            factor: 1.16,
+            badge: 'Velocidad'
+          }
+        ]
+      },
+      road: {
+        id: 'road',
+        name: 'Ruta (700c)',
+        shortName: 'Ruta 700c',
+        frontRatio: 0.42,
+        rearRatio: 0.58,
+        defaultBikeWeight: 8.2,
+        defaultWidth: '28c',
+        widths: [
+          { label: '25c', mm: 25.0 },
+          { label: '28c', mm: 28.0 },
+          { label: '30c', mm: 30.0 },
+          { label: '32c', mm: 32.0 }
+        ],
+        minSafePsi: 50.0,
+        maxSafePsi: 115.0,
+        terrains: [
+          {
+            id: 'bardas',
+            name: 'Asfalto muy rugoso / Adoquín',
+            desc: 'Pavimento gastado, juntas o lluvia',
+            icon: '🌧️',
+            factor: 0.91,
+            badge: 'Confort y grip'
+          },
+          {
+            id: 'sendero',
+            name: 'Ruta estándar / Mixta',
+            desc: 'Asfalto habitual de ruta y banquinas',
+            icon: '🚴',
+            factor: 1.00,
+            badge: 'Equilibrado'
+          },
+          {
+            id: 'tecnico',
+            name: 'Asfalto con pozos / Bordes',
+            desc: 'Mayor firmeza frente a cortes o baches',
+            icon: '⚠️',
+            factor: 1.04,
+            badge: 'Firmeza'
+          },
+          {
+            id: 'asfalto',
+            name: 'Asfalto liso / Velódromo',
+            desc: 'Carpeta nueva y máxima eficiencia',
+            icon: '⚡',
+            factor: 1.10,
+            badge: 'Máxima velocidad'
+          }
+        ]
+      }
+    };
+
+    // Estado global de la aplicación
+    const state = {
+      bikeType: 'mtb',
+      frontRatio: 0.45,
+      riderWeight: 78.0,
+      bikeWeight: 12.5,
+      tireLabel: '2.2"',
+      tireMm: 55.9,
+      system: 'tubeless', // 'tubeless' | 'tube'
+      terrainId: 'sendero',
+      results: {
+        frontPsi: 19.5,
+        frontBar: 1.34,
+        frontMin: 18.0,
+        frontMax: 21.0,
+        rearPsi: 23.5,
+        rearBar: 1.62,
+        rearMin: 22.0,
+        rearMax: 25.0,
+        frontLoadKg: 40.7,
+        rearLoadKg: 49.8
+      }
+    };
+
+    // Referencias al DOM
+    const dom = {
+      bikeBtns: document.querySelectorAll('.bike-btn'),
+      badgeReparto: document.getElementById('badge-reparto'),
+      rearLoadSlider: document.getElementById('rear-load-slider'),
+      totalWeightDisplay: document.getElementById('total-weight-display'),
+      riderSlider: document.getElementById('rider-weight-slider'),
+      riderInput: document.getElementById('rider-weight-input'),
+      bikeSlider: document.getElementById('bike-weight-slider'),
+      bikeInput: document.getElementById('bike-weight-input'),
+      tireWidthGrid: document.getElementById('tire-width-grid'),
+      tireMmBadge: document.getElementById('tire-mm-badge'),
+      btnTubeless: document.getElementById('btn-tubeless'),
+      btnTube: document.getElementById('btn-tube'),
+      terrainGrid: document.getElementById('terrain-grid'),
+      terrainFactorBadge: document.getElementById('terrain-factor-badge'),
+      frontLoadBadge: document.getElementById('front-load-badge'),
+      rearLoadBadge: document.getElementById('rear-load-badge'),
+      frontPsi: document.getElementById('front-psi'),
+      frontBar: document.getElementById('front-bar'),
+      frontRange: document.getElementById('front-range'),
+      rearPsi: document.getElementById('rear-psi'),
+      rearBar: document.getElementById('rear-bar'),
+      rearRange: document.getElementById('rear-range'),
+      canvasStatusPill: document.getElementById('canvas-status-pill'),
+      canvasContainer: document.getElementById('canvas-container'),
+      canvas: document.getElementById('tire-canvas'),
+      btnCopyWhatsapp: document.getElementById('btn-copy-whatsapp'),
+      btnDownloadPng: document.getElementById('btn-download-png'),
+      toast: document.getElementById('toast-message'),
+      toastText: document.getElementById('toast-text')
+    };
+
+    const PRESSURE_STORAGE_KEY = 'marasmtb_presion_prefs_v1';
+
+    function savePressurePreferences() {
+      try {
+        const prefs = {
+          bikeType: state.bikeType,
+          frontRatio: state.frontRatio,
+          riderWeight: state.riderWeight,
+          bikeWeight: state.bikeWeight,
+          tireLabel: state.tireLabel,
+          system: state.system,
+          terrainId: state.terrainId
+        };
+        localStorage.setItem(PRESSURE_STORAGE_KEY, JSON.stringify(prefs));
+      } catch {
+        // Ignorar si el navegador bloquea el almacenamiento local.
+      }
+    }
+
+    function loadPressurePreferences() {
+      try {
+        const raw = localStorage.getItem(PRESSURE_STORAGE_KEY);
+        if (!raw) return;
+        const prefs = JSON.parse(raw);
+        if (!prefs || typeof prefs !== 'object') return;
+
+        if (typeof prefs.bikeType === 'string' && Object.prototype.hasOwnProperty.call(BIKE_CONFIGS, prefs.bikeType)) {
+          state.bikeType = prefs.bikeType;
+        }
+        if (typeof prefs.riderWeight === 'number' && Number.isFinite(prefs.riderWeight) && prefs.riderWeight >= 45 && prefs.riderWeight <= 140) {
+          state.riderWeight = prefs.riderWeight;
+        }
+        if (typeof prefs.bikeWeight === 'number' && Number.isFinite(prefs.bikeWeight) && prefs.bikeWeight >= 6.5 && prefs.bikeWeight <= 22) {
+          state.bikeWeight = prefs.bikeWeight;
+        }
+
+        const cfg = BIKE_CONFIGS[state.bikeType];
+        if (typeof prefs.frontRatio === 'number' && Number.isFinite(prefs.frontRatio) && prefs.frontRatio >= 0.4 && prefs.frontRatio <= 0.6) {
+          state.frontRatio = prefs.frontRatio;
+        } else {
+          state.frontRatio = cfg.frontRatio;
+        }
+        dom.rearLoadSlider.value = String(100 - Math.round(state.frontRatio * 100));
+        const defaultWidth = cfg.widths.find(width => width.label === cfg.defaultWidth) || cfg.widths[0];
+        const selectedWidth = cfg.widths.find(width => width.label === prefs.tireLabel) || defaultWidth;
+        state.tireLabel = selectedWidth.label;
+        state.tireMm = selectedWidth.mm;
+
+        if (prefs.system === 'tubeless' || prefs.system === 'tube') state.system = prefs.system;
+        if (cfg.terrains.some(terrain => terrain.id === prefs.terrainId)) state.terrainId = prefs.terrainId;
+
+        dom.riderInput.value = String(state.riderWeight);
+        dom.riderSlider.value = String(state.riderWeight);
+        dom.bikeInput.value = String(state.bikeWeight);
+        dom.bikeSlider.value = String(state.bikeWeight);
+      } catch {
+        // Ignorar preferencias dañadas o si el navegador bloquea el almacenamiento local.
+      }
+    }
+
+    /**
+     * MODELO DE REFERENCIA DE PRESIÓN
+     * Estimación simple a partir de carga por eje, ancho nominal de cubierta,
+     * tipo de sistema (tubeless/cámara) y terreno.
+     */
+    function calculatePressures() {
+      const cfg = BIKE_CONFIGS[state.bikeType];
+      const totalWeight = state.riderWeight + state.bikeWeight;
+      const frontLoad = totalWeight * state.frontRatio;
+      const rearLoad = totalWeight * (1 - state.frontRatio);
+
+      // La relación entre ancho nominal y presión es una aproximación de referencia.
+      const w = state.tireMm;
+      const baseConstant = 272.0;
+      const widthExponent = 1.56;
+
+      let rawFrontPsi = (baseConstant * frontLoad) / Math.pow(w, widthExponent);
+      let rawRearPsi = (baseConstant * rearLoad) / Math.pow(w, widthExponent);
+
+      // Ajuste heurístico por sistema; no sustituye los límites de cubierta y llanta.
+      const systemFactor = state.system === 'tubeless' ? 0.93 : 1.07;
+      rawFrontPsi *= systemFactor;
+      rawRearPsi *= systemFactor;
+
+      // Ajuste por tipo de terreno
+      const terrainObj = cfg.terrains.find(t => t.id === state.terrainId) || cfg.terrains[1];
+      rawFrontPsi *= terrainObj.factor;
+      rawRearPsi *= terrainObj.factor;
+
+      // Topes internos de la estimación; no son límites certificados del equipo.
+      const dynamicMin = Math.max(cfg.minSafePsi, (950 / w) * (state.system === 'tubeless' ? 0.88 : 1.02));
+      const dynamicMax = Math.min(cfg.maxSafePsi, (3450 / w));
+
+      const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
+
+      // Redondeo a 0.5 PSI para MTB/Gravel y 1.0 PSI para Ruta (más práctico para manómetros reales)
+      const step = state.bikeType === 'road' ? 1.0 : 0.5;
+      const roundStep = (val) => Math.round(val / step) * step;
+
+      const frontPsi = roundStep(clamp(rawFrontPsi, dynamicMin, dynamicMax));
+      const rearPsi = roundStep(clamp(rawRearPsi, dynamicMin * 1.05, dynamicMax));
+
+      // Conversión exacta PSI a BAR (1 PSI = 0.0689476 BAR)
+      const frontBar = +(frontPsi * 0.0689476).toFixed(2);
+      const rearBar = +(rearPsi * 0.0689476).toFixed(2);
+
+      // Rango de ajuste fino (±6% aprox)
+      const margin = state.bikeType === 'road' ? 3.0 : 1.5;
+      const frontMin = +(Math.max(dynamicMin - 1, frontPsi - margin)).toFixed(state.bikeType === 'road' ? 0 : 1);
+      const frontMax = +(frontPsi + margin).toFixed(state.bikeType === 'road' ? 0 : 1);
+      const rearMin = +(Math.max(dynamicMin, rearPsi - margin)).toFixed(state.bikeType === 'road' ? 0 : 1);
+      const rearMax = +(rearPsi + margin).toFixed(state.bikeType === 'road' ? 0 : 1);
+
+      state.results = {
+        frontPsi,
+        frontBar,
+        frontMin,
+        frontMax,
+        rearPsi,
+        rearBar,
+        rearMin,
+        rearMax,
+        frontLoadKg: +frontLoad.toFixed(1),
+        rearLoadKg: +rearLoad.toFixed(1),
+        minSafe: +dynamicMin.toFixed(1),
+        maxSafe: +dynamicMax.toFixed(1)
+      };
+    }
+
+    /**
+     * ACTUALIZACIÓN DE INTERFAZ Y RENDERIZADO
+     */
+    function renderBikeSelector() {
+      dom.bikeBtns.forEach(btn => {
+        const isSelected = btn.dataset.bike === state.bikeType;
+        if (isSelected) {
+          btn.classList.add('bg-slate-800/95', 'border-amber-500', 'ring-2', 'ring-amber-500/25');
+          btn.classList.remove('bg-slate-900/60', 'border-slate-800', 'hover:border-slate-700');
+        } else {
+          btn.classList.remove('bg-slate-800/95', 'border-amber-500', 'ring-2', 'ring-amber-500/25');
+          btn.classList.add('bg-slate-900/60', 'border-slate-800', 'hover:border-slate-700');
+        }
+      });
+
+      const cfg = BIKE_CONFIGS[state.bikeType];
+      const frontPct = Math.round(state.frontRatio * 100);
+      const rearPct = 100 - frontPct;
+      dom.badgeReparto.innerHTML = `Reparto de carga: <strong class="text-violet-400">${rearPct}% Tras</strong> / <strong class="text-amber-400">${frontPct}% Del</strong>`;
+      dom.rearLoadSlider.value = String(rearPct);
+      const rearCarriesMore = rearPct >= 50;
+      dom.rearLoadSlider.style.setProperty('--slider-thumb-color', rearCarriesMore ? '#a78bfa' : '#f59e0b');
+      dom.rearLoadSlider.style.setProperty('--slider-thumb-hover', rearCarriesMore ? '#c4b5fd' : '#fbbf24');
+      dom.rearLoadSlider.style.setProperty('--slider-thumb-glow', rearCarriesMore ? 'rgba(167, 139, 250, 0.45)' : 'rgba(245, 158, 11, 0.45)');
+    }
+
+    function renderTireWidths() {
+      const cfg = BIKE_CONFIGS[state.bikeType];
+      dom.tireWidthGrid.innerHTML = '';
+
+      cfg.widths.forEach(item => {
+        const isSelected = item.label === state.tireLabel;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = item.label;
+        btn.className = `py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
+          isSelected
+            ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-md shadow-amber-500/20'
+            : 'bg-slate-900/80 text-slate-300 border-slate-700/90 hover:border-slate-500'
+        }`;
+        btn.addEventListener('click', () => {
+          state.tireLabel = item.label;
+          state.tireMm = item.mm;
+          updateAll();
+        });
+        dom.tireWidthGrid.appendChild(btn);
+      });
+
+      dom.tireMmBadge.textContent = `${state.tireMm.toFixed(1)} mm reales`;
+    }
+
+    function renderSystemSelector() {
+      const updateBtn = (btn, active) => {
+        if (active) {
+          btn.classList.add('bg-slate-800', 'border-amber-500', 'ring-2', 'ring-amber-500/20');
+          btn.classList.remove('bg-slate-900/60', 'border-slate-800');
+        } else {
+          btn.classList.remove('bg-slate-800', 'border-amber-500', 'ring-2', 'ring-amber-500/20');
+          btn.classList.add('bg-slate-900/60', 'border-slate-800');
+        }
+      };
+      updateBtn(dom.btnTubeless, state.system === 'tubeless');
+      updateBtn(dom.btnTube, state.system === 'tube');
+    }
+
+    function renderTerrains() {
+      const cfg = BIKE_CONFIGS[state.bikeType];
+      dom.terrainGrid.innerHTML = '';
+
+      cfg.terrains.forEach(t => {
+        const isSelected = t.id === state.terrainId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-3 rounded-xl border text-left transition-all cursor-pointer flex items-start gap-2.5 ${
+          isSelected
+            ? 'bg-slate-800 border-amber-500 ring-2 ring-amber-500/20'
+            : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+        }`;
+        btn.innerHTML = `
+          <span class="text-lg leading-none mt-0.5">${t.icon}</span>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-bold text-white leading-snug">${t.name}</div>
+            <p class="text-[11px] text-slate-400 leading-tight mt-0.5">${t.desc}</p>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          state.terrainId = t.id;
+          updateAll();
+        });
+        dom.terrainGrid.appendChild(btn);
+      });
+
+      const activeTerrain = cfg.terrains.find(t => t.id === state.terrainId) || cfg.terrains[1];
+      dom.terrainFactorBadge.textContent = activeTerrain.badge;
+    }
+
+    function renderResults() {
+      const cfg = BIKE_CONFIGS[state.bikeType];
+      const totalW = (state.riderWeight + state.bikeWeight).toFixed(1);
+      dom.totalWeightDisplay.textContent = `${totalW} kg`;
+
+      const decimals = state.bikeType === 'road' ? 0 : 1;
+
+      dom.frontLoadBadge.textContent = `${Math.round(state.frontRatio * 100)}% · ${state.results.frontLoadKg} kg`;
+      dom.rearLoadBadge.textContent = `${100 - Math.round(state.frontRatio * 100)}% · ${state.results.rearLoadKg} kg`;
+
+      dom.frontPsi.textContent = state.results.frontPsi.toFixed(decimals);
+      dom.frontBar.textContent = state.results.frontBar.toFixed(2);
+      dom.frontRange.textContent = `${state.results.frontMin} – ${state.results.frontMax} PSI | ${(state.results.frontMin * 0.0689476).toFixed(2)} – ${(state.results.frontMax * 0.0689476).toFixed(2)} BAR`;
+
+      dom.rearPsi.textContent = state.results.rearPsi.toFixed(decimals);
+      dom.rearBar.textContent = state.results.rearBar.toFixed(2);
+      dom.rearRange.textContent = `${state.results.rearMin} – ${state.results.rearMax} PSI | ${(state.results.rearMin * 0.0689476).toFixed(2)} – ${(state.results.rearMax * 0.0689476).toFixed(2)} BAR`;
+
+      // Estado de seguridad en la píldora superior del Canvas
+      if (state.results.frontPsi <= state.results.minSafe + 0.5) {
+        dom.canvasStatusPill.textContent = '⚠️ Cerca del límite mínimo (cuidar llantazos)';
+        dom.canvasStatusPill.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 self-start sm:self-center';
+      } else {
+        dom.canvasStatusPill.textContent = '✓ Calibración equilibrada';
+        dom.canvasStatusPill.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 self-start sm:self-center';
+      }
+    }
+
+    /**
+     * DIBUJO TÉCNICO EN HTML5 CANVAS
+     * Muestra comparativa visual de ambos neumáticos (Delantero vs Trasero),
+     * huella de contacto (contact patch) y barra de rango seguro.
+     */
+    function drawCanvas() {
+      const canvas = dom.canvas;
+      const container = dom.canvasContainer;
+      if (!canvas || !container) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const rect = container.getBoundingClientRect();
+      const width = Math.max(300, rect.width);
+      const height = width < 480 ? 275 : 250;
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.height = `${height}px`;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      // Fondo técnico con grilla sutil
+      ctx.fillStyle = '#060c18';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.strokeStyle = 'rgba(51, 65, 85, 0.22)';
+      ctx.lineWidth = 1;
+      const gridStep = 24;
+      for (let x = 0; x < width; x += gridStep) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < height; y += gridStep) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      // Línea de suelo (terreno)
+      const groundY = height - 100;
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(20, groundY);
+      ctx.lineTo(width - 20, groundY);
+      ctx.stroke();
+
+      // Textura del terreno bajo la línea de suelo
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
+      for (let x = 28; x < width - 28; x += 14) {
+        ctx.fillRect(x, groundY + 4, 4, 2);
+        ctx.fillRect(x + 6, groundY + 9, 2, 2);
+      }
+
+      // Función auxiliar para dibujar cada rueda con deformación realista
+      const drawWheelSchematic = (centerX, label, psi, bar, loadKg, accentColor) => {
+        // Proporción visual de ancho de cubierta (de 25mm a 63.5mm)
+        const normWidth = (state.tireMm - 22) / (65 - 22);
+        const tireRadius = 42 + normWidth * 16; // Radio visual entre 42 y 58 px
+        const rimRadius = tireRadius * 0.56;
+
+        // Deformación inferior (contact patch) inversamente proporcional a la presión dentro de su rango
+        const ratioInRange = 1 - Math.min(1, Math.max(0, (psi - state.results.minSafe) / (state.results.maxSafe - state.results.minSafe)));
+        const deflection = 3.5 + ratioInRange * 5.5; // entre 3.5px y 9px de aplastamiento visual
+        const centerY = groundY - tireRadius + deflection;
+
+        // Sombra / Zona de contacto resaltada en el suelo
+        const patchHalfWidth = Math.sqrt(Math.max(10, tireRadius * tireRadius - Math.pow(tireRadius - deflection, 2))) + 4;
+        const gradPatch = ctx.createLinearGradient(centerX - patchHalfWidth, groundY, centerX + patchHalfWidth, groundY);
+        gradPatch.addColorStop(0, 'rgba(245, 158, 11, 0)');
+        gradPatch.addColorStop(0.5, accentColor === '#f59e0b' ? 'rgba(245, 158, 11, 0.7)' : 'rgba(167, 139, 250, 0.7)');
+        gradPatch.addColorStop(1, 'rgba(245, 158, 11, 0)');
+
+        ctx.strokeStyle = gradPatch;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(centerX - patchHalfWidth, groundY);
+        ctx.lineTo(centerX + patchHalfWidth, groundY);
+        ctx.stroke();
+
+        // Neumático exterior (recortado levemente en el suelo para simular pisada plana)
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, width, groundY);
+        ctx.clip();
+
+        // Cuerpo de goma del neumático
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, tireRadius, 0, Math.PI * 2);
+        ctx.fillStyle = '#1e293b';
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = accentColor;
+        ctx.stroke();
+
+        // Tacos de cubierta si es MTB o Gravel
+        if (state.bikeType !== 'road') {
+          const numKnobs = state.bikeType === 'mtb' ? 16 : 20;
+          ctx.fillStyle = accentColor;
+          for (let i = 0; i < numKnobs; i++) {
+            const angle = (i / numKnobs) * Math.PI * 2;
+            const kx = centerX + Math.cos(angle) * (tireRadius + 1.5);
+            const ky = centerY + Math.sin(angle) * (tireRadius + 1.5);
+            ctx.beginPath();
+            ctx.arc(kx, ky, state.bikeType === 'mtb' ? 2.1 : 1.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Llanta (Aro ISO 622)
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, rimRadius, 0, Math.PI * 2);
+        ctx.fillStyle = '#0f172a';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#64748b';
+        ctx.stroke();
+
+        // Rayos esquemáticos
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(centerX, centerY);
+          ctx.lineTo(centerX + Math.cos(a) * rimRadius, centerY + Math.sin(a) * rimRadius);
+          ctx.stroke();
+        }
+
+        // Buje central
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = accentColor;
+        ctx.fill();
+
+        ctx.restore();
+
+        // Etiqueta superior de la rueda con la misma carga que las tarjetas
+        const cfg = BIKE_CONFIGS[state.bikeType];
+        const wheelRatio = label === 'TRASERA' ? 1 - state.frontRatio : state.frontRatio;
+        const wheelTitle = `RUEDA ${label} (${Math.round(wheelRatio * 100)}% · ${loadKg} kg)`;
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = `700 ${width < 480 ? 8.5 : 11}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(wheelTitle, centerX, 22, width * 0.44);
+
+        // Etiqueta de PSI · BAR debajo del suelo
+        const decimals = state.bikeType === 'road' ? 0 : 1;
+        const psiText = `${psi.toFixed(decimals)} PSI`;
+        const barText = `${bar.toFixed(2)} BAR`;
+
+        ctx.font = '800 13px Inter, sans-serif';
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillText(psiText, centerX - 32, groundY + 24);
+
+        ctx.fillStyle = '#64748b';
+        ctx.fillText('·', centerX + 3, groundY + 24);
+
+        ctx.fillStyle = '#a78bfa';
+        ctx.fillText(barText, centerX + 38, groundY + 24);
+
+        const isRear = label === 'TRASERA';
+        const minPsi = isRear ? state.results.rearMin : state.results.frontMin;
+        const maxPsi = isRear ? state.results.rearMax : state.results.frontMax;
+        const minBar = (minPsi * 0.0689476).toFixed(2);
+        const maxBar = (maxPsi * 0.0689476).toFixed(2);
+        const rangeText = `Rango: ${minPsi} – ${maxPsi} PSI | ${minBar} – ${maxBar} BAR`;
+        const firstRangeLine = `Rango: ${minPsi} – ${maxPsi} PSI`;
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'center';
+        ctx.font = '600 9px Inter, sans-serif';
+        if (ctx.measureText(rangeText).width <= width * 0.43) {
+          ctx.fillText(rangeText, centerX, groundY + 42);
+        } else {
+          ctx.fillText(firstRangeLine, centerX, groundY + 38);
+          ctx.fillText(`${minBar}-${maxBar} BAR`, centerX, groundY + 50);
+        }
+      };
+
+      const leftX = width * 0.27;
+      const rightX = width * 0.73;
+
+      drawWheelSchematic(
+        leftX,
+        'TRASERA',
+        state.results.rearPsi,
+        state.results.rearBar,
+        state.results.rearLoadKg,
+        '#a78bfa'
+      );
+
+      drawWheelSchematic(
+        rightX,
+        'DELANTERA',
+        state.results.frontPsi,
+        state.results.frontBar,
+        state.results.frontLoadKg,
+        '#f59e0b'
+      );
+
+      // Barra inferior de espectro de presión (Zona segura vs Riesgo)
+      const barX = 24;
+      const barY = height - 28;
+      const barW = width - 48;
+      const barH = 8;
+
+      // Fondo de barra con gradiente semántico
+      const spectrumGrad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+      spectrumGrad.addColorStop(0.0, '#ef4444');   // Riesgo llantazo
+      spectrumGrad.addColorStop(0.22, '#10b981');  // Óptimo agarre
+      spectrumGrad.addColorStop(0.78, '#38bdf8');  // Óptimo velocidad
+      spectrumGrad.addColorStop(1.0, '#f97316');   // Sobrepresión / rebote
+
+      ctx.fillStyle = spectrumGrad;
+      ctx.beginPath();
+      ctx.roundRect(barX, barY, barW, barH, 4);
+      ctx.fill();
+
+      // Marcadores de Delantera y Trasera sobre la barra
+      const span = Math.max(5, state.results.maxSafe - state.results.minSafe + 6);
+      const scaleStart = Math.max(10, state.results.minSafe - 3);
+
+      const getPos = (val) => {
+        const pct = Math.min(0.98, Math.max(0.02, (val - scaleStart) / span));
+        return barX + pct * barW;
+      };
+
+      const fPos = getPos(state.results.frontPsi);
+      const rPos = getPos(state.results.rearPsi);
+
+      // Punto Delantera
+      ctx.beginPath();
+      ctx.arc(fPos, barY + barH / 2, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#0f172a';
+      ctx.stroke();
+
+      // Punto Trasera
+      ctx.beginPath();
+      ctx.arc(rPos, barY + barH / 2, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#a78bfa';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#0f172a';
+      ctx.stroke();
+
+      // Leyenda pequeña bajo la barra
+      ctx.font = '600 10px Inter, sans-serif';
+      ctx.fillStyle = '#94a3b8';
+      ctx.textAlign = 'left';
+      ctx.fillText('← Más agarre / Confort', barX, height - 6);
+      ctx.textAlign = 'right';
+      ctx.fillText('Más rodadura / Firmeza →', barX + barW, height - 6);
+    }
+
+    /**
+     * NOTIFICACIÓN TOAST
+     */
+    let toastTimeout = null;
+    function showToast(msg) {
+      dom.toastText.textContent = msg;
+      dom.toast.classList.remove('hidden');
+      dom.toast.classList.remove('toast-enter');
+      void dom.toast.offsetWidth; // reflow
+      dom.toast.classList.add('toast-enter');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        dom.toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    /**
+     * COPIAR RESUMEN FORMATEADO PARA WHATSAPP
+     */
+    function copySummaryForWhatsApp() {
+      const cfg = BIKE_CONFIGS[state.bikeType];
+      const terrainObj = cfg.terrains.find(t => t.id === state.terrainId) || cfg.terrains[1];
+      const decimals = state.bikeType === 'road' ? 0 : 1;
+      const sysLabel = state.system === 'tubeless' ? 'Tubeless' : 'Con Cámara';
+      const totalW = (state.riderWeight + state.bikeWeight).toFixed(1);
+
+      const text = [
+        `*MARASMTB XCM 🚴‍♂️🚴‍♀️ - PRESIÓN NEUMÁTICOS*`,
+        `• *Bici:* ${cfg.name} (${state.tireLabel} · ${sysLabel})`,
+        `• *Terreno:* ${terrainObj.name}`,
+        `• *Peso total:* ${totalW} kg (${state.riderWeight} kg + ${state.bikeWeight} kg)`,
+        ``,
+        `🔹 *Trasera:* *${state.results.rearPsi.toFixed(decimals)} PSI* (${state.results.rearBar.toFixed(2)} BAR) _(Rango ${state.results.rearMin}-${state.results.rearMax} PSI | ${(state.results.rearMin * 0.0689476).toFixed(2)}-${(state.results.rearMax * 0.0689476).toFixed(2)} BAR)_`,
+        `🔸 *Delantera:* *${state.results.frontPsi.toFixed(decimals)} PSI* (${state.results.frontBar.toFixed(2)} BAR) _(Rango ${state.results.frontMin}-${state.results.frontMax} PSI | ${(state.results.frontMin * 0.0689476).toFixed(2)}-${(state.results.frontMax * 0.0689476).toFixed(2)} BAR)_`
+      ].join('\n');
+
+      // Uso compatible con iFrames mediante textarea temporal y execCommand('copy')
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('✅ Resumen copiado listo para pegar en WhatsApp');
+      } catch (err) {
+        showToast('⚠️ No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * GENERAR Y DESCARGAR TARJETA PNG CON IDENTIDAD MARASMTB (#1b576f)
+     */
+    function downloadSummaryCardPNG() {
+      const cfg = BIKE_CONFIGS[state.bikeType];
+      const terrainObj = cfg.terrains.find(t => t.id === state.terrainId) || cfg.terrains[1];
+      const decimals = state.bikeType === 'road' ? 0 : 1;
+      const sysLabel = state.system === 'tubeless' ? 'Tubeless' : 'Con Cámara';
+      const totalW = (state.riderWeight + state.bikeWeight).toFixed(1);
+
+      const exportCanvas = document.createElement('canvas');
+      const w = 900;
+      const h = 540;
+      exportCanvas.width = w;
+      exportCanvas.height = h;
+      const ctx = exportCanvas.getContext('2d');
+
+      // Fondo oscuro principal
+      ctx.fillStyle = '#0b1120';
+      ctx.fillRect(0, 0, w, h);
+
+      // Encabezado oficial MarasMTB (#1b576f)
+      ctx.fillStyle = '#1b576f';
+      ctx.fillRect(0, 0, w, 80);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'left';
+      const cardTitle = 'MARASMTB XCM 🚴‍♂️🚴‍♀️ - PRESIÓN NEUMÁTICOS';
+      let titleSize = 30;
+      ctx.font = `900 ${titleSize}px Inter, sans-serif`;
+      while (ctx.measureText(cardTitle).width > w - 80 && titleSize > 22) {
+        titleSize -= 1;
+        ctx.font = `900 ${titleSize}px Inter, sans-serif`;
+      }
+      ctx.fillText(cardTitle, 40, 52);
+
+      // Datos resumidos, en el mismo orden y formato que el texto para WhatsApp
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.roundRect(40, 96, w - 80, 104, 14);
+      ctx.fill();
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 16px Inter, sans-serif';
+      ctx.fillText(`Bici: ${cfg.name} (${state.tireLabel} · ${sysLabel})`, 62, 124);
+      ctx.fillText(`Terreno: ${terrainObj.name}`, 62, 152);
+      ctx.fillText(`Peso total: ${totalW} kg (${state.riderWeight} kg + ${state.bikeWeight} kg)`, 62, 180);
+
+      // Tarjeta Izquierda: Rueda Trasera
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#a78bfa';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(40, 220, 395, 225, 20);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '800 16px Inter, sans-serif';
+      ctx.fillText(`RUEDA TRASERA (${100 - Math.round(state.frontRatio * 100)}% · ${state.results.rearLoadKg} kg)`, 68, 260);
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = '900 56px Inter, sans-serif';
+      ctx.fillText(`${state.results.rearPsi.toFixed(decimals)} PSI`, 68, 332);
+
+      ctx.fillStyle = '#a78bfa';
+      ctx.font = '800 32px Inter, sans-serif';
+      ctx.fillText(`${state.results.rearBar.toFixed(2)} BAR`, 68, 378);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 15px Inter, sans-serif';
+      ctx.fillText(`Rango: ${state.results.rearMin} – ${state.results.rearMax} PSI | ${(state.results.rearMin * 0.0689476).toFixed(2)} – ${(state.results.rearMax * 0.0689476).toFixed(2)} BAR`, 68, 418);
+
+      // Tarjeta Derecha: Rueda Delantera
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(465, 220, 395, 225, 20);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '800 16px Inter, sans-serif';
+      ctx.fillText(`RUEDA DELANTERA (${Math.round(state.frontRatio * 100)}% · ${state.results.frontLoadKg} kg)`, 493, 260);
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = '900 56px Inter, sans-serif';
+      ctx.fillText(`${state.results.frontPsi.toFixed(decimals)} PSI`, 493, 332);
+
+      ctx.fillStyle = '#a78bfa';
+      ctx.font = '800 32px Inter, sans-serif';
+      ctx.fillText(`${state.results.frontBar.toFixed(2)} BAR`, 493, 378);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 15px Inter, sans-serif';
+      ctx.fillText(`Rango: ${state.results.frontMin} – ${state.results.frontMax} PSI | ${(state.results.frontMin * 0.0689476).toFixed(2)} – ${(state.results.frontMax * 0.0689476).toFixed(2)} BAR`, 493, 418);
+
+      // Pie de tarjeta
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 14px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Calculado con la herramienta oficial de MarasMTB XCM 🚴‍♂️🚴‍♀️ - Neuquen Cap. - Patagonia - Argentina', w / 2, 500);
+
+      // Descarga
+      const link = document.createElement('a');
+      link.download = `Presion-Neumaticos-MarasMTB-${cfg.id.toUpperCase()}.png`;
+      link.href = exportCanvas.toDataURL('image/png');
+      link.click();
+      showToast('📸 Tarjeta PNG descargada');
+    }
+
+    /**
+     * ORQUESTADOR GENERAL DE ACTUALIZACIÓN
+     */
+    function updateAll() {
+      calculatePressures();
+      renderBikeSelector();
+      renderTireWidths();
+      renderSystemSelector();
+      renderTerrains();
+      renderResults();
+      drawCanvas();
+      savePressurePreferences();
+    }
+
+    /**
+     * EVENT LISTENERS
+     */
+    function initEvents() {
+      // Cambio de tipo de bici
+      dom.bikeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const newType = btn.dataset.bike;
+          if (newType === state.bikeType) return;
+
+          state.bikeType = newType;
+          const cfg = BIKE_CONFIGS[newType];
+          state.frontRatio = cfg.frontRatio;
+
+          // Actualizar valores por defecto coherentes con la modalidad
+          state.bikeWeight = cfg.defaultBikeWeight;
+          dom.bikeSlider.value = cfg.defaultBikeWeight;
+          dom.bikeInput.value = cfg.defaultBikeWeight;
+
+          const defTire = cfg.widths.find(w => w.label === cfg.defaultWidth) || cfg.widths[0];
+          state.tireLabel = defTire.label;
+          state.tireMm = defTire.mm;
+
+          updateAll();
+        });
+      });
+
+      dom.rearLoadSlider.addEventListener('input', (e) => {
+        const rearPct = Number(e.target.value);
+        if (!Number.isFinite(rearPct)) return;
+        state.frontRatio = 1 - rearPct / 100;
+        updateAll();
+      });
+
+      // Sincronización Peso Ciclista (Slider <-> Input)
+      dom.riderSlider.addEventListener('input', (e) => {
+        state.riderWeight = parseFloat(e.target.value) || 78;
+        dom.riderInput.value = state.riderWeight;
+        updateAll();
+      });
+
+      dom.riderInput.addEventListener('input', (e) => {
+        let val = parseFloat(e.target.value);
+        if (isNaN(val)) return;
+        val = Math.min(140, Math.max(45, val));
+        state.riderWeight = val;
+        dom.riderSlider.value = val;
+        updateAll();
+      });
+
+      // Sincronización Peso Bicicleta (Slider <-> Input)
+      dom.bikeSlider.addEventListener('input', (e) => {
+        state.bikeWeight = parseFloat(e.target.value) || 12.5;
+        dom.bikeInput.value = state.bikeWeight;
+        updateAll();
+      });
+
+      dom.bikeInput.addEventListener('input', (e) => {
+        let val = parseFloat(e.target.value);
+        if (isNaN(val)) return;
+        val = Math.min(22, Math.max(6.5, val));
+        state.bikeWeight = val;
+        dom.bikeSlider.value = val;
+        updateAll();
+      });
+
+      // Sistema Tubeless vs Cámara
+      dom.btnTubeless.addEventListener('click', () => {
+        state.system = 'tubeless';
+        updateAll();
+      });
+
+      dom.btnTube.addEventListener('click', () => {
+        state.system = 'tube';
+        updateAll();
+      });
+
+      // Botones de exportación
+      dom.btnCopyWhatsapp.addEventListener('click', copySummaryForWhatsApp);
+      dom.btnDownloadPng.addEventListener('click', downloadSummaryCardPNG);
+
+      // Redibujar Canvas al cambiar tamaño de pantalla
+      window.addEventListener('resize', () => {
+        drawCanvas();
+      });
+    }
+
+    // Inicialización al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPressurePreferences();
+      initEvents();
+      updateAll();
+    });
+  </script>
+  <script>
+    (async () => {
+      const link = document.querySelector('[data-portal-back]');
+      if (!link) return;
+      const show = () => { link.hidden = false; };
+      if (new URLSearchParams(window.location.search).get('from') === 'index') { show(); return; }
+      if (!['http:', 'https:'].includes(window.location.protocol)) return;
+      try {
+        let response = await fetch(new URL('index.html', window.location.href), { method: 'HEAD', cache: 'no-store' });
+        if (response.status === 405 || response.status === 501) {
+          response = await fetch(new URL('index.html', window.location.href), { cache: 'no-store' });
+        }
+        if (response.ok) show();
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

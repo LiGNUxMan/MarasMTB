@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b576f">
+  <meta name="description" content="Portal de herramientas y recursos de MarasMTB.">
+  <link rel="icon" type="image/png" href="marasmtb-logo.png">
+  <title>MarasMTB — Portal</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0a141b;--panel:#102832;--panel2:#153846;--line:#285064;--text:#f2f6f7;--muted:#adbdc2;--brand:#1b576f;--accent:#65b7d1;--orange:#f4a261}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#1b576f 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #ffffff1a}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--accent);color:#152218;font-size:21px}.brand-logo{width:48px;height:48px;object-fit:contain;border-radius:50%;border:1px solid #f4a26188}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.18em}
+    .status{font-size:12px;color:var(--accent);border:1px solid #76c5dc66;padding:7px 11px;border-radius:999px;letter-spacing:.04em}
+    main{padding:30px 0 48px}.eyebrow{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}h1{font-size:clamp(42px,5.2vw,64px);line-height:.98;letter-spacing:-.055em;margin:12px 0 12px;max-width:760px}h1 .hero-blue{color:var(--accent)}h1 .hero-white{color:var(--text)}.intro{color:var(--accent);font-size:17px;max-width:700px;margin:0}.brand-lock{white-space:nowrap;font-weight:700}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 0 12px}.section-head h2{font-size:21px;margin:0}.section-head p{margin:0;color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{position:relative;display:flex;flex-direction:column;min-height:184px;padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#174052ed,#0f2029ed);transition:transform .18s,border-color .18s,background .18s}.card.ready:hover{transform:translateY(-3px);border-color:var(--accent);background:var(--panel2)}.icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#1b576f55;color:var(--accent);font-size:20px;margin-bottom:15px}.card h3{font-size:17px;margin:0 0 6px}.card p{margin:0;color:var(--muted);font-size:13px}.card-foot{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;color:var(--accent);font-size:12px;font-weight:700}.soon{color:#c2c7bf;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;border:1px solid #ffffff20;border-radius:999px;padding:5px 9px}.arrow{font-size:19px}
+    .community{display:grid;grid-template-columns:180px minmax(0,1fr) 180px;grid-template-areas:"logo copy qr";align-items:center;gap:28px;margin-top:54px;padding:26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(140deg,#174052,#0f2029)}.community-logo{grid-area:logo;display:grid;place-items:center;width:180px;height:180px}.community-logo img{display:block;width:100%;height:100%;object-fit:contain}.community-copy{grid-area:copy;text-align:center}.community .eyebrow{color:var(--accent)}.community h2{font-size:22px;margin:0 0 8px;color:var(--text)}.community p{color:var(--accent);margin:0 auto 18px;max-width:520px}.fb-link{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border-radius:10px;background:var(--brand);border:1px solid #76c5dc66;color:#fff;font-size:14px;font-weight:750;transition:background .18s,transform .18s}.fb-link:hover{background:#246f8c;transform:translateY(-1px)}.fb-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.fb-mark{display:grid;place-items:center;width:22px;height:22px;border-radius:5px;background:#fff;color:#1877f2;font-size:18px;font-weight:900;line-height:1;font-family:Arial,sans-serif}.qr-frame{grid-area:qr;display:grid;place-items:center;width:180px;height:180px;padding:10px;border-radius:14px;background:#fff}.qr-frame img{width:100%;height:100%;object-fit:contain}.note{margin-top:20px;padding:16px 18px;border-left:2px solid var(--orange);background:#f4a2610c;color:var(--muted);font-size:13px;border-radius:0 10px 10px 0}.note strong{color:var(--text)}
+    footer.maras-footer{box-sizing:border-box;display:flex;align-items:end;justify-content:space-between;gap:16px;width:100%;max-width:1180px;margin:16px auto 0;padding:18px 0 12px;border-top:1px solid rgba(255,255,255,.12);color:var(--muted);font-size:12px;line-height:1.55}.maras-version{color:var(--accent);font-weight:700;letter-spacing:.04em;white-space:nowrap}
+    @media(max-width:760px){main{padding-top:24px}.grid{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;gap:8px;flex-direction:column}}
+    @media(max-width:760px){.community{grid-template-columns:140px minmax(0,1fr) 140px;gap:14px;padding:18px}.community-logo,.qr-frame{width:140px;height:140px}}
+    @media(max-width:650px) and (min-width:521px){.community{grid-template-columns:110px minmax(0,1fr) 110px;gap:12px;padding:16px}.community-logo,.qr-frame{width:110px;height:110px}.community h2{font-size:20px}.community p{font-size:14px}}
+    @media(max-width:520px){.community{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"copy copy" "logo qr";gap:20px 12px;padding:20px}.community-logo,.qr-frame{width:min(100%,160px);height:auto;aspect-ratio:1;justify-self:center}.qr-frame{padding:8px}.wrap{width:min(100% - 28px,1120px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{min-height:190px;padding:14px}.icon{width:34px;height:34px;margin-bottom:12px}.card h3{font-size:15px}.card p{font-size:12px}.card-foot{font-size:11px;padding-top:12px}.status{font-size:10px}.intro{font-size:15px}.maras-footer{align-items:flex-start}}
+    @media(max-width:359px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html" aria-label="MarasMTB, inicio"><img class="brand-logo" src="marasmtb-logo.png" alt="Logo MarasMTB XCM"><span>MARASMTB XCM 🚴‍♀️🚴‍♂️<small>PORTAL DE HERRAMIENTAS</small></span></a>
+      <span class="status">● SITIO BETA</span>
+    </header>
+    <main>
+      <div class="eyebrow">Un solo punto de partida</div>
+      <h1><span class="hero-blue">Todo para salir</span><br><span class="hero-white">a rodar mejor.</span></h1>
+      <p class="intro">Acceso rápido a las herramientas y recursos que estamos creando y desarrollando constantemente para <span class="brand-lock">MarasMTB XCM 🚴‍♀️🚴‍♂️</span>. Este portal irá creciendo junto al grupo y las salidas.</p>
+      <div class="section-head"><h2>Herramientas</h2></div>
+      <section class="grid" aria-label="Herramientas MarasMTB">
+        <a class="card ready" href="marasmtb-horarios.html?from=index"><span class="icon" aria-hidden="true">☼</span><h3>Horarios de salida y luz solar</h3><p>Calendario anual de horarios de salida, atardecer (puesta de sol) y anochecer (crepúsculo civil) en Neuquén Capital.</p><div class="card-foot"><span>Ver horarios</span><span class="arrow" aria-hidden="true">↗</span></div></a>
+        <a class="card ready" href="marasmtb-presion.html?from=index"><span class="icon" aria-hidden="true">◉</span><h3>Calculadora de presión de neumáticos</h3><p>Calculá una presión de referencia según tu tipo de bicicleta, peso, cubiertas y terreno.</p><div class="card-foot"><span>Abrir calculadora</span><span class="arrow" aria-hidden="true">↗</span></div></a>
+        <a class="card ready" href="marasmtb-viento.html?from=index"><span class="icon" aria-hidden="true">〽</span><h3>Viento de frente vs. pendiente</h3><p>Compará el esfuerzo del viento de frente con el de una pendiente equivalente, según tu velocidad y el terreno.</p><div class="card-foot"><span>Hacer equivalencia</span><span class="arrow" aria-hidden="true">↗</span></div></a>
+      </section>
+      <section class="community" aria-labelledby="community-title"><div class="community-logo"><img src="marasmtb-logo.png" alt="Logo de MarasMTB XCM"></div><div class="community-copy"><div class="eyebrow">Comunidad MarasMTB XCM 🚴‍♀️🚴‍♂️</div><h2 id="community-title">Rodamos en grupo.</h2><p>Escaneá el QR o hacé clic en el botón para entrar al grupo.</p><a class="fb-link" href="https://www.facebook.com/groups/marasmtb" target="_blank" rel="noopener noreferrer"><span class="fb-mark" aria-hidden="true">f</span> Ir al grupo de Facebook <span aria-hidden="true">↗</span></a></div><div class="qr-frame"><img src="marasmtb-facebook-qr.png" alt="Código QR para unirse al grupo de Facebook de MarasMTB"></div></section>
+    </main>
+    <footer class="maras-footer"><span>© 2026 MarasMTB<br>Hecho para acompañar cada salida.</span><span class="maras-version">v0.1.12</span></footer>
+  </div>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

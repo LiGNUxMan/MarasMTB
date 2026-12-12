@@ -1,0 +1,425 @@
+/* Base visual compartida para las herramientas MarasMTB XCM.
+   Mantiene intactos textos, controles y lógica de cada herramienta. */
+:root {
+  --maras-brand: #1b576f;
+  --maras-accent: #65b7d1;
+  --maras-bg: #0b151c;
+  --maras-panel: #14252e;
+  --maras-panel-alt: #10202a;
+  --maras-line: #294654;
+  --maras-text: #edf4f6;
+  --maras-muted: #a9bbc2;
+  --maras-font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html:not(.light):not([data-theme="light"]) body,
+html.dark body {
+  background-color: var(--maras-bg) !important;
+  color: var(--maras-text);
+}
+html.light body,
+html[data-theme="light"] body {
+  background-color: #eef3f6 !important;
+  color: #14252e;
+}
+body {
+  font-family: var(--maras-font) !important;
+}
+
+.container { max-width: 1180px !important; }
+.header-card,
+.hero-banner,
+body > header {
+  background: var(--maras-brand) !important;
+  border: 1px solid rgba(101, 183, 209, .42) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .28) !important;
+}
+.header-card,
+.hero-banner {
+  min-height: 112px;
+  padding: 20px 24px !important;
+}
+body > header {
+  width: calc(100% - 32px) !important;
+  max-width: 1180px !important;
+  min-height: 112px;
+  margin: 16px auto 0 !important;
+  padding: 0 !important;
+}
+body > header > div {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 18px 24px !important;
+}
+.header-title,
+.hero-title,
+body > header h1 {
+  display: block;
+  color: #fff !important;
+  font-family: var(--maras-font) !important;
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1.25 !important;
+}
+.header-subtitle,
+.hero-subtitle { color: #d7edf4 !important; }
+.header-card .header-title::before,
+.hero-banner .hero-title::before,
+body > header h1::before {
+  content: "";
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  margin: 0 10px -7px 0;
+  background: center / contain no-repeat;
+}
+.header-card .header-title::before { background-image: url("marasmtb-favicon-horarios.svg"); }
+.hero-banner .hero-title::before { background-image: url("marasmtb-favicon-viento.svg"); }
+body > header h1::before { background-image: url("marasmtb-favicon-presion.svg"); }
+
+.stat-card,
+.param-card,
+.result-banner,
+.card-panel {
+  border-color: var(--maras-line) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .22) !important;
+}
+html:not(.light):not([data-theme="light"]) .stat-card,
+html:not(.light):not([data-theme="light"]) .param-card,
+html:not(.light):not([data-theme="light"]) .result-banner,
+html:not(.light):not([data-theme="light"]) .card-panel {
+  background-color: var(--maras-panel) !important;
+}
+button { font-family: var(--maras-font); }
+.header-actions, .hero-actions { gap: 10px !important; }
+
+.portal-back[hidden] { display: none !important; }
+.portal-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 7px 11px;
+  border: 1px solid rgba(215, 237, 244, .4);
+  border-radius: 999px;
+  background: rgba(7, 25, 35, .28);
+  color: #e6f5f9;
+  font-family: var(--maras-font);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.portal-back:hover {
+  background: rgba(7, 25, 35, .48);
+  border-color: var(--maras-accent);
+  transform: translateY(-1px);
+}
+.portal-back:focus-visible {
+  outline: 3px solid var(--maras-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .header-card, .hero-banner { padding: 18px !important; }
+  body > header { width: calc(100% - 24px) !important; }
+  body > header > div { padding: 16px !important; }
+  .header-card, .hero-banner, body > header { min-height: 0; }
+}
+
+/* Tokens comunes para los estilos internos de cada herramienta. */
+:root {
+  --bg-page: var(--maras-bg);
+  --bg-card: var(--maras-panel);
+  --bg-card-alt: var(--maras-panel-alt);
+  --bg-input: #0d1c24;
+  --border-color: var(--maras-line);
+  --border-strong: #3b6475;
+  --text-main: var(--maras-text);
+  --text-muted: var(--maras-muted);
+  --text-dim: #829aa4;
+  --brand-primary: var(--maras-brand);
+  --brand-accent: var(--maras-accent);
+  --brand-glow: rgba(101, 183, 209, .18);
+  --bg-body: var(--maras-bg);
+  --bg-input-hover: #193641;
+  --border: var(--maras-line);
+  --border-focus: var(--maras-accent);
+  --accent: var(--maras-brand);
+  --accent-bright: var(--maras-accent);
+  --accent-soft: rgba(101, 183, 209, .16);
+  --cyan: var(--maras-accent);
+  --canvas-bg: #0e1b23;
+}
+html.light,
+html[data-theme="light"] {
+  --bg-page: #eef3f6;
+  --bg-card: #ffffff;
+  --bg-card-alt: #f4f8fa;
+  --bg-input: #f4f8fa;
+  --border-color: #d2e0e5;
+  --border-strong: #b6ccd4;
+  --text-main: #14252e;
+  --text-muted: #526b76;
+  --text-dim: #718994;
+  --brand-primary: var(--maras-brand);
+  --brand-accent: var(--maras-brand);
+  --brand-glow: rgba(27, 87, 111, .12);
+  --bg-body: #eef3f6;
+  --bg-input-hover: #e6eff2;
+  --border: #d2e0e5;
+  --border-strong: #b6ccd4;
+  --border-focus: var(--maras-brand);
+  --accent: var(--maras-brand);
+  --accent-bright: #287493;
+  --accent-soft: rgba(27, 87, 111, .12);
+  --cyan: #287493;
+  --canvas-bg: #ffffff;
+}
+
+/* Cabeceras con la misma medida y escala tipográfica en las tres herramientas. */
+.header-card,
+.hero-banner,
+body > header {
+  box-sizing: border-box !important;
+  width: 100%;
+  height: 148px !important;
+  min-height: 148px !important;
+  max-width: 1180px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  display: flex !important;
+  align-items: center !important;
+}
+body > header {
+  width: calc(100% - 32px) !important;
+  margin-top: 16px !important;
+}
+body > header > div {
+  min-height: 146px;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+}
+.header-subtitle,
+.hero-subtitle,
+body > header p {
+  color: #d7edf4 !important;
+  font-family: var(--maras-font) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+}
+.header-title,
+.hero-title,
+body > header h1 {
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem) !important;
+  line-height: 1.25 !important;
+}
+.header-actions,
+.hero-actions {
+  align-items: center !important;
+  gap: 10px !important;
+}
+.header-actions button,
+.hero-actions button {
+  min-height: 40px !important;
+  padding: 9px 14px !important;
+  border-radius: 10px !important;
+  font-family: var(--maras-font) !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+}
+.header-actions #themeIcon,
+.hero-actions #themeIcon { font-size: 15px !important; line-height: 1 !important; }
+
+@media (max-width: 760px) {
+  .header-card,
+  .hero-banner,
+  body > header {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .header-card,
+  .hero-banner { width: 100% !important; }
+  body > header { width: calc(100% - 24px) !important; }
+  body > header > div {
+    min-height: 0;
+    flex-wrap: wrap !important;
+    padding: 16px !important;
+  }
+  .header-actions,
+  .hero-actions { flex-wrap: wrap !important; }
+}
+
+/* Ancho compartido; cada encabezado ocupa el alto que realmente necesita. */
+.container {
+  width: min(1180px, calc(100vw - 32px)) !important;
+  max-width: none !important;
+}
+.header-card,
+.hero-banner {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+body > header {
+  width: min(1180px, calc(100vw - 32px)) !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+body > header > div { min-height: 0 !important; }
+.badge,
+.hero-pill,
+.maras-brand-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 11px !important;
+  border: 1px solid rgba(215, 237, 244, .28) !important;
+  border-radius: 999px !important;
+  background: rgba(7, 25, 35, .42) !important;
+  color: #e6f5f9 !important;
+  font-family: var(--maras-font) !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .06em !important;
+  line-height: 1.35 !important;
+  text-transform: uppercase;
+}
+.maras-brand-pill { margin-bottom: 6px; }
+@media (max-width: 760px) {
+  body > header { width: min(1180px, calc(100vw - 32px)) !important; }
+  body > header > div {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+}
+/* El icono del encabezado de presión lo sustituye el favicon junto al título. */
+.portal-wheel-mark { display: none !important; }
+body > header h1::before { display: inline-block; }
+
+/* Mismo ritmo vertical y misma altura para las etiquetas del encabezado. */
+.badge,
+.hero-pill,
+.maras-brand-pill,
+.btn-live-weather {
+  box-sizing: border-box !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 11px !important;
+  line-height: 1 !important;
+}
+.badge { margin-bottom: 6px !important; }
+.maras-brand-pill { margin: 0 0 6px !important; }
+.hero-left { gap: 0 !important; }
+.hero-top-row { margin-bottom: 6px !important; align-items: center !important; }
+.header-subtitle,
+.hero-subtitle,
+body > header p { margin-top: 4px !important; }
+.btn-live-weather {
+  font-family: var(--maras-font) !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+}
+@media (max-width: 420px) {
+  .badge, .hero-pill, .maras-brand-pill {
+    font-size: 10px !important;
+    letter-spacing: .02em !important;
+  }
+}
+
+.maras-footer {
+  box-sizing: border-box;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 16px auto 0;
+  padding: 18px 0 12px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  color: var(--maras-muted);
+  font-family: var(--maras-font);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.maras-version {
+  color: var(--maras-accent);
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .maras-footer { align-items: flex-start; padding-top: 14px; }
+}
+
+/* El regreso al portal comparte tamaño y alineación con la etiqueta de marca. */
+.header-topline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.header-topline .badge,
+.header-topline .maras-brand-pill { margin: 0 !important; }
+.header-card {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 4px !important;
+}
+.portal-back {
+  box-sizing: border-box !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 11px !important;
+  border: 1px solid #fcd34d !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%) !important;
+  color: #0f172a !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .06em !important;
+  line-height: 1 !important;
+  text-transform: uppercase;
+}
+.portal-back:hover {
+  filter: brightness(1.05);
+}
+.btn-download-png {
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%) !important;
+  border: 1px solid #fcd34d !important;
+  color: #0f172a !important;
+  box-shadow: 0 0 22px rgba(245, 158, 11, .35) !important;
+}
+.btn-download-png:hover { filter: brightness(1.05); }
+.download-arrow-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+@media (max-width: 420px) {
+  .portal-back { font-size: 10px !important; letter-spacing: .02em !important; }
+}
+
+/* El encabezado y el área principal de presión comparten exactamente el ancho. */
+body > main {
+  width: min(1180px, calc(100vw - 32px)) !important;
+  max-width: 1180px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+/* Los paneles del cuerpo llegan al mismo borde exterior que el encabezado. */
+body > main { padding-left: 0 !important; padding-right: 0 !important; }
