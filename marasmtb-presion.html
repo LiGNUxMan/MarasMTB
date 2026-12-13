@@ -622,7 +622,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
 <style>
 /* Utilidades locales para la calculadora; reemplazan Tailwind CDN. */
 .block { display:block; }
-.hidden { display:none; }
+.hidden { display:none !important; }
 .flex { display:flex; }
 .grid { display:grid; }
 .fixed { position:fixed; }
@@ -669,6 +669,11 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
 .bottom-6 { bottom:1.5rem; }
 .left-1\/2 { left:50%; }
 .-translate-x-1\/2 { transform:translateX(-50%); }
+.space-y-2 > :not(:first-child) { margin-top:8px; }
+.space-y-3 > :not(:first-child) { margin-top:12px; }
+.space-y-4 > :not(:first-child) { margin-top:16px; }
+.space-y-5 > :not(:first-child) { margin-top:20px; }
+.space-y-6 > :not(:first-child) { margin-top:24px; }
 .grid-cols-1 { grid-template-columns:repeat(1,minmax(0,1fr)); }
 .grid-cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .grid-cols-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
@@ -1253,7 +1258,7 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
 
   <footer class="maras-footer" aria-label="Información del sitio">
     <span>© 2026 MarasMTB<br>Hecho para acompañar cada salida.</span>
-    <span class="maras-version">v0.1.40</span>
+    <span class="maras-version">v0.1.43</span>
   </footer>
 
   <!-- Toast de notificación (reemplaza alert()) -->
@@ -1806,7 +1811,8 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
         // Deformación inferior (contact patch) inversamente proporcional a la presión dentro de su rango
         const ratioInRange = 1 - Math.min(1, Math.max(0, (psi - state.results.minSafe) / (state.results.maxSafe - state.results.minSafe)));
         const deflection = 3.5 + ratioInRange * 5.5; // entre 3.5px y 9px de aplastamiento visual
-        const centerY = groundY - tireRadius + deflection;
+        // Rueda circular y tangente al suelo; la deformación solo afecta la marca de contacto.
+        const centerY = groundY - tireRadius;
 
         // Sombra / Zona de contacto resaltada en el suelo
         const patchHalfWidth = Math.sqrt(Math.max(10, tireRadius * tireRadius - Math.pow(tireRadius - deflection, 2))) + 4;
@@ -1822,12 +1828,7 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
         ctx.lineTo(centerX + patchHalfWidth, groundY);
         ctx.stroke();
 
-        // Neumático exterior (recortado levemente en el suelo para simular pisada plana)
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(0, 0, width, groundY);
-        ctx.clip();
-
+        // Neumático completo: conservar el contorno circular debajo de la línea de suelo.
         // Cuerpo de goma del neumático
         ctx.beginPath();
         ctx.arc(centerX, centerY, tireRadius, 0, Math.PI * 2);
@@ -1876,8 +1877,6 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
         ctx.arc(centerX, centerY, 4.5, 0, Math.PI * 2);
         ctx.fillStyle = accentColor;
         ctx.fill();
-
-        ctx.restore();
 
         // Etiqueta superior de la rueda con la misma carga que las tarjetas
         const cfg = BIKE_CONFIGS[state.bikeType];
