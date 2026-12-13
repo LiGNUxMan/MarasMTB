@@ -927,6 +927,33 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
 .shadow-amber-500\/20 { --tw-shadow-color:rgba(245,158,11,.2);box-shadow:0 4px 6px -1px rgba(245,158,11,.2),0 2px 4px -2px rgba(245,158,11,.2); }
 .hover\:border-slate-700:hover { border-color:#334155; }
 .hover\:border-slate-500:hover { border-color:#64748b; }</style>
+<style>
+/* En móvil, las tres herramientas apilan primero el regreso y luego la marca. */
+@media (max-width: 760px) {
+  .header-topline,
+  .hero-top-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    width: 100%;
+  }
+  .maras-brand-lockup {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100%;
+    min-width: 0;
+  }
+  .maras-brand-lockup img { flex: 0 0 auto !important; }
+  .maras-brand-lockup .badge,
+  .maras-brand-lockup .maras-brand-pill,
+  .maras-brand-lockup .hero-pill { margin: 0 !important; }
+  .hero-top-row .btn-live-weather { align-self: flex-start; }
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200">
 
@@ -937,8 +964,10 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
         <div>
           <div class="header-topline">
             <a class="portal-back" data-portal-back href="index.html" hidden>← Volver al inicio</a>
-            <img data-maras-logo alt="Logo de MarasMTB" class="w-11 h-11 object-contain shrink-0" style="width:44px;height:44px;">
-            <div class="maras-brand-pill">MARASMTB XCM 🚴‍♂️🚴‍♀️ · NEUQUÉN CAPITAL</div>
+            <div class="maras-brand-lockup" style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <img data-maras-logo alt="Logo de MarasMTB" class="w-11 h-11 object-contain shrink-0" style="width:44px;height:44px;">
+              <div class="maras-brand-pill">MARASMTB XCM 🚴‍♂️🚴‍♀️ · NEUQUÉN CAPITAL</div>
+            </div>
           </div>
           <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
             Calculadora de Presión de Neumáticos
@@ -1258,7 +1287,7 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
 
   <footer class="maras-footer" aria-label="Información del sitio">
     <span>© 2026 MarasMTB<br>Hecho para acompañar cada salida.</span>
-    <span class="maras-version">v0.1.43</span>
+    <span class="maras-version">v0.1.44</span>
   </footer>
 
   <!-- Toast de notificación (reemplaza alert()) -->

@@ -1390,6 +1390,33 @@ body > main {
 body > main { padding-left: 0 !important; padding-right: 0 !important; }
 
 </style>
+<style>
+/* En móvil, las tres herramientas apilan primero el regreso y luego la marca. */
+@media (max-width: 760px) {
+  .header-topline,
+  .hero-top-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    width: 100%;
+  }
+  .maras-brand-lockup {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100%;
+    min-width: 0;
+  }
+  .maras-brand-lockup img { flex: 0 0 auto !important; }
+  .maras-brand-lockup .badge,
+  .maras-brand-lockup .maras-brand-pill,
+  .maras-brand-lockup .hero-pill { margin: 0 !important; }
+  .hero-top-row .btn-live-weather { align-self: flex-start; }
+}
+</style>
 </head>
 <body>
   <div class="container">
@@ -1398,8 +1425,10 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
       <div class="hero-left">
         <div class="hero-top-row">
           <a class="portal-back" data-portal-back href="index.html" hidden>← Volver al inicio</a>
-          <img data-maras-logo alt="Logo de MarasMTB" style="width:44px;height:44px;object-fit:contain;flex:0 0 auto;">
-          <div class="hero-pill" id="sourcePill">MARASMTB XCM 🚴‍♂️🚴‍♀️ · NEUQUÉN CAPITAL</div>
+          <div class="maras-brand-lockup" style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <img data-maras-logo alt="Logo de MarasMTB" style="width:44px;height:44px;object-fit:contain;flex:0 0 auto;">
+            <div class="hero-pill" id="sourcePill">MARASMTB XCM 🚴‍♂️🚴‍♀️ · NEUQUÉN CAPITAL</div>
+          </div>
           <button type="button" class="btn-live-weather" id="liveWeatherBtn" title="Actualizar clima en vivo (presión, temperatura, densidad y viento)">
             <span id="weatherIcon">🌐</span>
             <span id="weatherBtnText">Clima en vivo</span>
@@ -1658,7 +1687,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
     </section>
   <footer class="maras-footer" aria-label="Información del sitio">
     <span>© 2026 MarasMTB<br>Hecho para acompañar cada salida.</span>
-    <span class="maras-version">v0.1.23</span>
+    <span class="maras-version">v0.1.24</span>
   </footer>
   </div>
 
