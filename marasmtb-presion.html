@@ -1184,21 +1184,21 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
 
             <!-- Valor principal PSI · BAR (Naranja #f59e0b · Violeta #a78bfa) -->
             <div class="my-3 flex items-baseline flex-wrap gap-x-2.5 gap-y-1">
-              <div class="flex items-baseline gap-1">
+              <div class="flex items-baseline gap-0.5">
                 <span id="rear-psi" class="text-4xl sm:text-5xl font-black tracking-tight" style="color: #f59e0b;">23.5</span>
-                <span class="text-sm font-extrabold uppercase" style="color: #f59e0b;">PSI</span>
+                <span class="text-lg font-extrabold uppercase" style="color: #f59e0b;">PSI</span>
               </div>
               <span class="text-2xl font-bold text-slate-600 select-none">·</span>
-              <div class="flex items-baseline gap-1">
-                <span id="rear-bar" class="text-2xl sm:text-3xl font-extrabold tracking-tight" style="color: #a78bfa;">1.62</span>
-                <span class="text-xs font-extrabold uppercase" style="color: #a78bfa;">BAR</span>
+              <div class="flex items-baseline gap-0.5">
+                <span id="rear-bar" class="text-4xl sm:text-5xl font-black tracking-tight" style="color: #a78bfa;">1.62</span>
+                <span class="text-lg font-extrabold uppercase" style="color: #a78bfa;">BAR</span>
               </div>
             </div>
 
             <!-- Rango estimado -->
             <div class="pt-2.5 border-t border-slate-800/90 flex items-center justify-between text-xs">
               <span class="text-slate-400">Rango:</span>
-              <span id="rear-range" class="font-bold text-slate-200">22.0 – 25.0 PSI | 1.52 – 1.72 BAR</span>
+              <span id="rear-range" class="font-bold text-slate-200">22 – 25 PSI | 1.5 – 1.7 BAR</span>
             </div>
           </div>
 
@@ -1216,21 +1216,21 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
 
             <!-- Valor principal PSI · BAR (Naranja #f59e0b · Violeta #a78bfa) -->
             <div class="my-3 flex items-baseline flex-wrap gap-x-2.5 gap-y-1">
-              <div class="flex items-baseline gap-1">
+              <div class="flex items-baseline gap-0.5">
                 <span id="front-psi" class="text-4xl sm:text-5xl font-black tracking-tight" style="color: #f59e0b;">19.5</span>
-                <span class="text-sm font-extrabold uppercase" style="color: #f59e0b;">PSI</span>
+                <span class="text-lg font-extrabold uppercase" style="color: #f59e0b;">PSI</span>
               </div>
               <span class="text-2xl font-bold text-slate-600 select-none">·</span>
-              <div class="flex items-baseline gap-1">
-                <span id="front-bar" class="text-2xl sm:text-3xl font-extrabold tracking-tight" style="color: #a78bfa;">1.34</span>
-                <span class="text-xs font-extrabold uppercase" style="color: #a78bfa;">BAR</span>
+              <div class="flex items-baseline gap-0.5">
+                <span id="front-bar" class="text-4xl sm:text-5xl font-black tracking-tight" style="color: #a78bfa;">1.34</span>
+                <span class="text-lg font-extrabold uppercase" style="color: #a78bfa;">BAR</span>
               </div>
             </div>
 
             <!-- Rango estimado -->
             <div class="pt-2.5 border-t border-slate-800/90 flex items-center justify-between text-xs">
               <span class="text-slate-400">Rango:</span>
-              <span id="front-range" class="font-bold text-slate-200">18.0 – 21.0 PSI | 1.24 – 1.45 BAR</span>
+              <span id="front-range" class="font-bold text-slate-200">18 – 21 PSI | 1.2 – 1.4 BAR</span>
             </div>
           </div>
 
@@ -1287,7 +1287,7 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
 
   <footer class="maras-footer" aria-label="Información del sitio">
     <span>© 2026 MarasMTB<br>Hecho para acompañar cada salida.</span>
-    <span class="maras-version">v0.1.44</span>
+    <span class="maras-version">v0.1.52</span>
   </footer>
 
   <!-- Toast de notificación (reemplaza alert()) -->
@@ -1519,18 +1519,53 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
       toastText: document.getElementById('toast-text')
     };
 
-    const PRESSURE_STORAGE_KEY = 'marasmtb_presion_prefs_v1';
+    const PRESSURE_STORAGE_KEY = 'marasmtb_presion_prefs_v2';
+    const LEGACY_PRESSURE_STORAGE_KEY = 'marasmtb_presion_prefs_v1';
+
+    function getBikePreferences() {
+      return {
+        frontRatio: state.frontRatio,
+        bikeWeight: state.bikeWeight,
+        tireLabel: state.tireLabel,
+        system: state.system,
+        terrainId: state.terrainId
+      };
+    }
+
+    function applyBikePreferences(bikeType, prefs = {}) {
+      const cfg = BIKE_CONFIGS[bikeType];
+      state.frontRatio = typeof prefs.frontRatio === 'number' && Number.isFinite(prefs.frontRatio) && prefs.frontRatio >= 0.4 && prefs.frontRatio <= 0.6
+        ? prefs.frontRatio
+        : cfg.frontRatio;
+      state.bikeWeight = typeof prefs.bikeWeight === 'number' && Number.isFinite(prefs.bikeWeight) && prefs.bikeWeight >= 6.5 && prefs.bikeWeight <= 22
+        ? prefs.bikeWeight
+        : cfg.defaultBikeWeight;
+
+      const defaultWidth = cfg.widths.find(width => width.label === cfg.defaultWidth) || cfg.widths[0];
+      const selectedWidth = cfg.widths.find(width => width.label === prefs.tireLabel) || defaultWidth;
+      state.tireLabel = selectedWidth.label;
+      state.tireMm = selectedWidth.mm;
+      state.system = prefs.system === 'tube' || prefs.system === 'tubeless' ? prefs.system : 'tubeless';
+      state.terrainId = cfg.terrains.some(terrain => terrain.id === prefs.terrainId) ? prefs.terrainId : cfg.terrains[1].id;
+
+      dom.rearLoadSlider.value = String(100 - Math.round(state.frontRatio * 100));
+      dom.bikeInput.value = String(state.bikeWeight);
+      dom.bikeSlider.value = String(state.bikeWeight);
+    }
 
     function savePressurePreferences() {
       try {
+        let stored = {};
+        const raw = localStorage.getItem(PRESSURE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && parsed.bikes && typeof parsed.bikes === 'object') stored = parsed.bikes;
+        }
+        stored[state.bikeType] = getBikePreferences();
         const prefs = {
           bikeType: state.bikeType,
-          frontRatio: state.frontRatio,
           riderWeight: state.riderWeight,
-          bikeWeight: state.bikeWeight,
-          tireLabel: state.tireLabel,
-          system: state.system,
-          terrainId: state.terrainId
+          bikes: stored
         };
         localStorage.setItem(PRESSURE_STORAGE_KEY, JSON.stringify(prefs));
       } catch {
@@ -1540,8 +1575,11 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
 
     function loadPressurePreferences() {
       try {
-        const raw = localStorage.getItem(PRESSURE_STORAGE_KEY);
-        if (!raw) return;
+        const raw = localStorage.getItem(PRESSURE_STORAGE_KEY) || localStorage.getItem(LEGACY_PRESSURE_STORAGE_KEY);
+        if (!raw) {
+          applyBikePreferences(state.bikeType);
+          return;
+        }
         const prefs = JSON.parse(raw);
         if (!prefs || typeof prefs !== 'object') return;
 
@@ -1551,29 +1589,13 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
         if (typeof prefs.riderWeight === 'number' && Number.isFinite(prefs.riderWeight) && prefs.riderWeight >= 45 && prefs.riderWeight <= 140) {
           state.riderWeight = prefs.riderWeight;
         }
-        if (typeof prefs.bikeWeight === 'number' && Number.isFinite(prefs.bikeWeight) && prefs.bikeWeight >= 6.5 && prefs.bikeWeight <= 22) {
-          state.bikeWeight = prefs.bikeWeight;
-        }
-
-        const cfg = BIKE_CONFIGS[state.bikeType];
-        if (typeof prefs.frontRatio === 'number' && Number.isFinite(prefs.frontRatio) && prefs.frontRatio >= 0.4 && prefs.frontRatio <= 0.6) {
-          state.frontRatio = prefs.frontRatio;
-        } else {
-          state.frontRatio = cfg.frontRatio;
-        }
-        dom.rearLoadSlider.value = String(100 - Math.round(state.frontRatio * 100));
-        const defaultWidth = cfg.widths.find(width => width.label === cfg.defaultWidth) || cfg.widths[0];
-        const selectedWidth = cfg.widths.find(width => width.label === prefs.tireLabel) || defaultWidth;
-        state.tireLabel = selectedWidth.label;
-        state.tireMm = selectedWidth.mm;
-
-        if (prefs.system === 'tubeless' || prefs.system === 'tube') state.system = prefs.system;
-        if (cfg.terrains.some(terrain => terrain.id === prefs.terrainId)) state.terrainId = prefs.terrainId;
-
         dom.riderInput.value = String(state.riderWeight);
         dom.riderSlider.value = String(state.riderWeight);
-        dom.bikeInput.value = String(state.bikeWeight);
-        dom.bikeSlider.value = String(state.bikeWeight);
+        // Migración automática: las preferencias antiguas se asignan a la modalidad activa.
+        const bikePrefs = prefs.bikes && typeof prefs.bikes === 'object'
+          ? prefs.bikes[state.bikeType]
+          : prefs;
+        applyBikePreferences(state.bikeType, bikePrefs || {});
       } catch {
         // Ignorar preferencias dañadas o si el navegador bloquea el almacenamiento local.
       }
@@ -1614,9 +1636,8 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
 
       const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
 
-      // Redondeo a 0.5 PSI para MTB/Gravel y 1.0 PSI para Ruta (más práctico para manómetros reales)
-      const step = state.bikeType === 'road' ? 1.0 : 0.5;
-      const roundStep = (val) => Math.round(val / step) * step;
+      // Redondeo a PSI enteros para que el resultado coincida con bombas de uso común.
+      const roundStep = (val) => Math.round(val);
 
       const frontPsi = roundStep(clamp(rawFrontPsi, dynamicMin, dynamicMax));
       const rearPsi = roundStep(clamp(rawRearPsi, dynamicMin * 1.05, dynamicMax));
@@ -1625,12 +1646,12 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
       const frontBar = +(frontPsi * 0.0689476).toFixed(2);
       const rearBar = +(rearPsi * 0.0689476).toFixed(2);
 
-      // Rango de ajuste fino (±6% aprox)
+      // Rango orientativo redondeado hacia afuera a PSI enteros.
       const margin = state.bikeType === 'road' ? 3.0 : 1.5;
-      const frontMin = +(Math.max(dynamicMin - 1, frontPsi - margin)).toFixed(state.bikeType === 'road' ? 0 : 1);
-      const frontMax = +(frontPsi + margin).toFixed(state.bikeType === 'road' ? 0 : 1);
-      const rearMin = +(Math.max(dynamicMin, rearPsi - margin)).toFixed(state.bikeType === 'road' ? 0 : 1);
-      const rearMax = +(rearPsi + margin).toFixed(state.bikeType === 'road' ? 0 : 1);
+      const frontMin = Math.floor(Math.max(dynamicMin - 1, frontPsi - margin));
+      const frontMax = Math.ceil(frontPsi + margin);
+      const rearMin = Math.ceil(Math.max(dynamicMin, rearPsi - margin));
+      const rearMax = Math.ceil(rearPsi + margin);
 
       state.results = {
         frontPsi,
@@ -1749,18 +1770,18 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
       const totalW = (state.riderWeight + state.bikeWeight).toFixed(1);
       dom.totalWeightDisplay.textContent = `${totalW} kg`;
 
-      const decimals = state.bikeType === 'road' ? 0 : 1;
+      const decimals = 0;
 
       dom.frontLoadBadge.textContent = `${Math.round(state.frontRatio * 100)}% · ${state.results.frontLoadKg} kg`;
       dom.rearLoadBadge.textContent = `${100 - Math.round(state.frontRatio * 100)}% · ${state.results.rearLoadKg} kg`;
 
       dom.frontPsi.textContent = state.results.frontPsi.toFixed(decimals);
-      dom.frontBar.textContent = state.results.frontBar.toFixed(2);
-      dom.frontRange.textContent = `${state.results.frontMin} – ${state.results.frontMax} PSI | ${(state.results.frontMin * 0.0689476).toFixed(2)} – ${(state.results.frontMax * 0.0689476).toFixed(2)} BAR`;
+      dom.frontBar.textContent = state.results.frontBar.toFixed(1);
+      dom.frontRange.textContent = `${state.results.frontMin} – ${state.results.frontMax} PSI | ${(state.results.frontMin * 0.0689476).toFixed(1)} – ${(state.results.frontMax * 0.0689476).toFixed(1)} BAR`;
 
       dom.rearPsi.textContent = state.results.rearPsi.toFixed(decimals);
-      dom.rearBar.textContent = state.results.rearBar.toFixed(2);
-      dom.rearRange.textContent = `${state.results.rearMin} – ${state.results.rearMax} PSI | ${(state.results.rearMin * 0.0689476).toFixed(2)} – ${(state.results.rearMax * 0.0689476).toFixed(2)} BAR`;
+      dom.rearBar.textContent = state.results.rearBar.toFixed(1);
+      dom.rearRange.textContent = `${state.results.rearMin} – ${state.results.rearMax} PSI | ${(state.results.rearMin * 0.0689476).toFixed(1)} – ${(state.results.rearMax * 0.0689476).toFixed(1)} BAR`;
 
       // Estado de seguridad en la píldora superior del Canvas
       if (state.results.frontPsi <= state.results.minSafe + 0.5) {
@@ -1917,9 +1938,9 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
         ctx.fillText(wheelTitle, centerX, 22, width * 0.44);
 
         // Etiqueta de PSI · BAR debajo del suelo
-        const decimals = state.bikeType === 'road' ? 0 : 1;
+        const decimals = 0;
         const psiText = `${psi.toFixed(decimals)} PSI`;
-        const barText = `${bar.toFixed(2)} BAR`;
+        const barText = `${bar.toFixed(1)} BAR`;
 
         ctx.font = '800 13px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
         ctx.fillStyle = '#f59e0b';
@@ -1934,14 +1955,14 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
         const isRear = label === 'TRASERA';
         const minPsi = isRear ? state.results.rearMin : state.results.frontMin;
         const maxPsi = isRear ? state.results.rearMax : state.results.frontMax;
-        const minBar = (minPsi * 0.0689476).toFixed(2);
-        const maxBar = (maxPsi * 0.0689476).toFixed(2);
+        const minBar = (minPsi * 0.0689476).toFixed(1);
+        const maxBar = (maxPsi * 0.0689476).toFixed(1);
         const rangeText = `Rango: ${minPsi} – ${maxPsi} PSI | ${minBar} – ${maxBar} BAR`;
         const firstRangeLine = `Rango: ${minPsi} – ${maxPsi} PSI`;
 
         ctx.fillStyle = '#94a3b8';
         ctx.textAlign = 'center';
-        ctx.font = '600 9px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+        ctx.font = '600 11px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
         if (ctx.measureText(rangeText).width <= width * 0.43) {
           ctx.fillText(rangeText, centerX, groundY + 42);
         } else {
@@ -2051,7 +2072,7 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
     function copySummaryForWhatsApp() {
       const cfg = BIKE_CONFIGS[state.bikeType];
       const terrainObj = cfg.terrains.find(t => t.id === state.terrainId) || cfg.terrains[1];
-      const decimals = state.bikeType === 'road' ? 0 : 1;
+      const decimals = 0;
       const sysLabel = state.system === 'tubeless' ? 'Tubeless' : 'Con Cámara';
       const totalW = (state.riderWeight + state.bikeWeight).toFixed(1);
 
@@ -2061,8 +2082,8 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
         `• *Terreno:* ${terrainObj.name}`,
         `• *Peso total:* ${totalW} kg (${state.riderWeight} kg + ${state.bikeWeight} kg)`,
         ``,
-        `🔹 *Trasera:* *${state.results.rearPsi.toFixed(decimals)} PSI* (${state.results.rearBar.toFixed(2)} BAR) _(Rango ${state.results.rearMin}-${state.results.rearMax} PSI | ${(state.results.rearMin * 0.0689476).toFixed(2)}-${(state.results.rearMax * 0.0689476).toFixed(2)} BAR)_`,
-        `🔸 *Delantera:* *${state.results.frontPsi.toFixed(decimals)} PSI* (${state.results.frontBar.toFixed(2)} BAR) _(Rango ${state.results.frontMin}-${state.results.frontMax} PSI | ${(state.results.frontMin * 0.0689476).toFixed(2)}-${(state.results.frontMax * 0.0689476).toFixed(2)} BAR)_`
+        `🔹 *Trasera:* *${state.results.rearPsi.toFixed(decimals)} PSI* (${state.results.rearBar.toFixed(1)} BAR) _(Rango ${state.results.rearMin}-${state.results.rearMax} PSI | ${(state.results.rearMin * 0.0689476).toFixed(1)}-${(state.results.rearMax * 0.0689476).toFixed(1)} BAR)_`,
+        `🔸 *Delantera:* *${state.results.frontPsi.toFixed(decimals)} PSI* (${state.results.frontBar.toFixed(1)} BAR) _(Rango ${state.results.frontMin}-${state.results.frontMax} PSI | ${(state.results.frontMin * 0.0689476).toFixed(1)}-${(state.results.frontMax * 0.0689476).toFixed(1)} BAR)_`
       ].join('\n');
 
       // Uso compatible con iFrames mediante textarea temporal y execCommand('copy')
@@ -2087,7 +2108,7 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
     function downloadSummaryCardPNG() {
       const cfg = BIKE_CONFIGS[state.bikeType];
       const terrainObj = cfg.terrains.find(t => t.id === state.terrainId) || cfg.terrains[1];
-      const decimals = state.bikeType === 'road' ? 0 : 1;
+      const decimals = 0;
       const sysLabel = state.system === 'tubeless' ? 'Tubeless' : 'Con Cámara';
       const totalW = (state.riderWeight + state.bikeWeight).toFixed(1);
 
@@ -2134,11 +2155,11 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
 
       ctx.fillStyle = '#a78bfa';
       ctx.font = '800 32px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-      ctx.fillText(`${state.results.rearBar.toFixed(2)} BAR`, 68, 350);
+      ctx.fillText(`${state.results.rearBar.toFixed(1)} BAR`, 68, 350);
 
       ctx.fillStyle = '#94a3b8';
       ctx.font = '600 15px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-      ctx.fillText(`Rango: ${state.results.rearMin} – ${state.results.rearMax} PSI | ${(state.results.rearMin * 0.0689476).toFixed(2)} – ${(state.results.rearMax * 0.0689476).toFixed(2)} BAR`, 68, 390);
+      ctx.fillText(`Rango: ${state.results.rearMin} – ${state.results.rearMax} PSI | ${(state.results.rearMin * 0.0689476).toFixed(1)} – ${(state.results.rearMax * 0.0689476).toFixed(1)} BAR`, 68, 390);
 
       // Tarjeta Derecha: Rueda Delantera
       ctx.fillStyle = '#0f172a';
@@ -2159,11 +2180,11 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
 
       ctx.fillStyle = '#a78bfa';
       ctx.font = '800 32px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-      ctx.fillText(`${state.results.frontBar.toFixed(2)} BAR`, 493, 350);
+      ctx.fillText(`${state.results.frontBar.toFixed(1)} BAR`, 493, 350);
 
       ctx.fillStyle = '#94a3b8';
       ctx.font = '600 15px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-      ctx.fillText(`Rango: ${state.results.frontMin} – ${state.results.frontMax} PSI | ${(state.results.frontMin * 0.0689476).toFixed(2)} – ${(state.results.frontMax * 0.0689476).toFixed(2)} BAR`, 493, 390);
+      ctx.fillText(`Rango: ${state.results.frontMin} – ${state.results.frontMax} PSI | ${(state.results.frontMin * 0.0689476).toFixed(1)} – ${(state.results.frontMax * 0.0689476).toFixed(1)} BAR`, 493, 390);
 
       // Pie compartido: misma franja, tipografía y alineación que Horario
       ctx.fillStyle = '#162231';
@@ -2213,17 +2234,13 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
           if (newType === state.bikeType) return;
 
           state.bikeType = newType;
-          const cfg = BIKE_CONFIGS[newType];
-          state.frontRatio = cfg.frontRatio;
-
-          // Actualizar valores por defecto coherentes con la modalidad
-          state.bikeWeight = cfg.defaultBikeWeight;
-          dom.bikeSlider.value = cfg.defaultBikeWeight;
-          dom.bikeInput.value = cfg.defaultBikeWeight;
-
-          const defTire = cfg.widths.find(w => w.label === cfg.defaultWidth) || cfg.widths[0];
-          state.tireLabel = defTire.label;
-          state.tireMm = defTire.mm;
+          let stored = {};
+          try {
+            stored = JSON.parse(localStorage.getItem(PRESSURE_STORAGE_KEY) || '{}');
+          } catch {
+            // Si el almacenamiento está dañado o bloqueado, se usan los valores iniciales.
+          }
+          applyBikePreferences(newType, stored.bikes && stored.bikes[newType]);
 
           updateAll();
         });

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b576f">
+  <title>Nutrición e hidratación para tus salidas — MarasMTB XCM</title>
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M25 14h11l-2 8h-5l1.5-5H25z' fill='%23f4a261'/%3E%3Cpath d='M18 22h28l-3 30H21z' fill='none' stroke='%23edf4f6' stroke-width='4' stroke-linejoin='round'/%3E%3Crect x='26' y='27' width='12' height='3' rx='1.5' fill='%23edf4f6'/%3E%3Cpath d='M21.5 36c4-1.5 7 1.5 10.5 0s6.5-1.5 10.5 0L41 50H23z' fill='%23f4a261'/%3E%3C/svg%3E">
+  <style>
+    :root{color-scheme:dark;--brand:#1b576f;--accent:#65b7d1;--bg:#0b151c;--panel:#14252e;--panel2:#10202a;--line:#294654;--text:#edf4f6;--muted:#a9bbc2;--dim:#829aa4;--amber:#f4a261;--purple:#a78bfa;--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.5 var(--font)}
+    button,input,select{font:inherit}
+    button,select{cursor:pointer}
+    a{color:var(--accent)}
+    .page{width:min(1180px,calc(100% - 32px));margin:16px auto 0;display:flex;flex-direction:column;gap:18px}
+    .hero{min-height:148px;padding:18px 24px;display:flex;align-items:center;border:1px solid rgba(101,183,209,.42);border-radius:18px;background:var(--brand);box-shadow:0 12px 30px #0004}
+    .hero-copy{width:100%}
+    .topline{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:7px}
+    .brand-lockup{display:flex;align-items:center;gap:10px;min-width:0}
+    .brand-lockup img{width:44px;height:44px;object-fit:contain;flex:none}
+    .brand-pill{padding:5px 11px;border:1px solid #ffffff45;border-radius:999px;background:#07192355;color:#edf8fb;font-size:12px;font-weight:750;line-height:1.2;white-space:nowrap}
+    .portal-back{display:none;align-items:center;justify-content:center;min-height:32px;padding:7px 11px;border:1px solid #ffffff66;border-radius:999px;background:#f4a261;color:#17212a;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+    .portal-back.visible{display:inline-flex}
+    .hero h1{margin:0;color:white;font-size:clamp(1.25rem,2.4vw,1.55rem);font-weight:800;letter-spacing:-.025em;line-height:1.25;display:flex;align-items:center;gap:10px}
+    .hero h1 svg{width:30px;height:30px;flex:none}
+    .hero p{margin:4px 0 0;color:#d7edf4;font-size:13px;font-weight:500;line-height:1.45}
+    main{display:flex;flex-direction:column;gap:16px}
+    .panel{padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 8px 24px #0003}
+    .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+    .panel h2{margin:0;font-size:17px;line-height:1.3}
+    .kicker{margin:3px 0 0;color:var(--muted);font-size:13px}
+    .use-btn{min-height:40px;padding:8px 14px;border:0;border-radius:10px;background:var(--amber);color:#17212a;font-weight:800}
+    .main-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+    .form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+    .field label{font-size:13px;font-weight:700;color:#dce8eb}
+    .field small{font-size:11px;color:var(--dim);line-height:1.35}
+    .field input,.field select{width:100%;min-height:44px;padding:9px 12px;border:1px solid #385563;border-radius:10px;background:#0d1c24;color:var(--text);outline:none}
+    .field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #65b7d133}
+    .duration-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .unit-wrap{position:relative}
+    .unit-wrap input{padding-right:42px}
+    .unit{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12px;pointer-events:none}
+    .optional{margin-top:16px;border-top:1px solid #ffffff16;padding-top:12px}
+    .optional summary{color:var(--accent);font-size:13px;font-weight:700;cursor:pointer}
+    .optional .form-grid{padding-top:14px}
+    .method-note,.caution{margin:16px 0 0;padding:12px 14px;border:1px solid #65b7d133;border-radius:12px;background:#65b7d10c;color:var(--muted);font-size:12px;line-height:1.55}
+    .method-note strong,.caution strong{color:var(--text)}
+    .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .result{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel2)}
+    .result h2{display:flex;align-items:center;gap:9px}
+    .result h2 .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+    .result.nutrition h2 .dot{background:var(--amber)}
+    .big{margin:16px 0 2px;color:var(--accent);font-size:clamp(30px,4vw,42px);font-weight:850;letter-spacing:-.04em;line-height:1.05}
+    .nutrition .big{color:#fbbf24}
+    .big small{font-size:15px;letter-spacing:0;font-weight:750}
+    .total{margin:6px 0 14px;color:var(--muted);font-size:14px}
+    .result p{margin:8px 0;color:var(--muted);font-size:13px}
+    .result strong{color:var(--text)}
+    .result .subhead{margin:16px 0 4px;color:var(--text);font-size:13px;font-weight:800}
+    .recommendation{padding:11px 12px;border-radius:10px;background:#ffffff08}
+    .result-note{padding-top:12px;border-top:1px solid #ffffff14}
+    .badge{display:inline-flex;padding:4px 9px;border-radius:999px;background:#65b7d119;color:var(--accent);font-size:11px;font-weight:750}
+    .sources{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+    .sources h2{margin:0 0 8px;font-size:16px}
+    .sources p{margin:6px 0;color:var(--muted);font-size:12px}
+    .sources ul{margin:10px 0 0;padding-left:20px;display:grid;gap:7px}
+    .sources li{color:var(--muted);font-size:12px}
+    .sources a{font-weight:650;text-decoration-thickness:1px;text-underline-offset:2px}
+    .maras-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;width:100%;margin:0 auto;padding:16px 0 20px;border-top:1px solid #ffffff1f;color:var(--muted);font-size:12px;line-height:1.55}
+    .maras-version{color:var(--accent);font-weight:700;letter-spacing:.04em;white-space:nowrap}
+    @media(min-width:761px){.topline{flex-direction:row;align-items:center;gap:10px}.brand-pill{font-size:12px}}
+    @media(max-width:760px){.page{width:calc(100% - 24px);margin-top:12px;gap:14px}.hero{min-height:0;padding:17px}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:16px}.results{grid-template-columns:1fr}.maras-footer{align-items:flex-start}.main-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+    @media(max-width:440px){.main-grid{grid-template-columns:1fr!important}.form-grid{grid-template-columns:1fr}.brand-pill{font-size:10px;padding:5px 8px}.brand-lockup{gap:7px}.brand-lockup img{width:40px;height:40px}.panel-head{flex-direction:column;gap:8px}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="topline">
+          <a class="portal-back" id="portalBack" href="index.html">← Volver al inicio</a>
+          <div class="brand-lockup">
+            <img id="brandLogo" src="marasmtb-logo.jpg" alt="Logo de MarasMTB">
+            <span class="brand-pill">MARASMTB XCM 🚴‍♂️🚴‍♀️ · NEUQUÉN CAPITAL</span>
+          </div>
+        </div>
+        <h1>
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M25 14h11l-2 8h-5l1.5-5H25z" fill="#f4a261"/>
+            <path d="M18 22h28l-3 30H21z" fill="none" stroke="#edf4f6" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="26" y="27" width="12" height="3" rx="1.5" fill="#edf4f6"/>
+            <path d="M21.5 36c4-1.5 7 1.5 10.5 0s6.5-1.5 10.5 0L41 50H23z" fill="#f4a261"/>
+          </svg>
+          Nutrición e hidratación
+        </h1>
+        <p>Planificá una referencia sencilla para tus salidas y competencias.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="inputs-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="inputs-title">Datos de la salida</h2>
+            <p class="kicker">Cuatro datos y listo.</p>
+          </div>
+          <span class="badge" id="planBadge">Estimación orientativa</span>
+        </div>
+
+        <div class="form-grid main-grid">
+          <div class="field">
+            <label for="durHours">Duración estimada</label>
+            <div class="duration-pair">
+              <div class="unit-wrap">
+                <input id="durHours" type="number" min="0" max="24" step="1" value="3" inputmode="numeric" aria-label="Horas">
+                <span class="unit">h</span>
+              </div>
+              <div class="unit-wrap">
+                <input id="durMinutes" type="number" min="0" max="55" step="5" value="0" inputmode="numeric" aria-label="Minutos">
+                <span class="unit">min</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="effort">Esfuerzo que esperás</label>
+            <select id="effort">
+              <option value="easy">Tranquilo · puedo conversar</option>
+              <option value="steady" selected>Sostenido · esfuerzo moderado</option>
+              <option value="hard">Intenso · exigente</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="temperature">Temperatura prevista</label>
+            <div class="unit-wrap">
+              <input id="temperature" type="number" min="-10" max="50" step="1" value="20" inputmode="decimal">
+              <span class="unit">°C</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="tolerance">Tolerancia comiendo sobre la bici</label>
+            <select id="tolerance">
+              <option value="beginner" selected>Estoy empezando / no sé</option>
+              <option value="regular">Ya como durante las salidas</option>
+              <option value="trained">Practiqué ingestas altas</option>
+            </select>
+          </div>
+        </div>
+
+        <details class="optional">
+          <summary>Ajustá el agua a tu cuerpo (opcional)</summary>
+          <div class="form-grid">
+            <div class="field">
+              <label for="bottleMl">Capacidad de tu caramañola</label>
+              <div class="unit-wrap">
+                <input id="bottleMl" type="number" min="250" max="1200" step="50" value="600" inputmode="decimal">
+                <span class="unit">ml</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="sweatRate">Tu tasa de sudoración</label>
+              <div class="unit-wrap">
+                <input id="sweatRate" type="number" min="0.1" max="4" step="0.1" placeholder="No la sé" inputmode="decimal">
+                <span class="unit">L/h</span>
+              </div>
+              <small>Si no la sabés, dejala vacía o medila acá abajo.</small>
+            </div>
+          </div>
+
+          <details class="optional">
+            <summary>Medir mi sudoración</summary>
+            <p class="kicker">Pesate antes y después de una salida, con poca ropa y seco. Sirve si no orinaste en el medio.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="wBefore">Peso antes</label>
+                <div class="unit-wrap">
+                  <input id="wBefore" type="number" min="30" max="200" step="0.1" inputmode="decimal">
+                  <span class="unit">kg</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="wAfter">Peso después</label>
+                <div class="unit-wrap">
+                  <input id="wAfter" type="number" min="30" max="200" step="0.1" inputmode="decimal">
+                  <span class="unit">kg</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="drunk">Cuánto tomaste</label>
+                <div class="unit-wrap">
+                  <input id="drunk" type="number" min="0" max="20" step="0.1" inputmode="decimal">
+                  <span class="unit">L</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="testHours">Cuánto duró</label>
+                <div class="unit-wrap">
+                  <input id="testHours" type="number" min="0.5" max="24" step="0.25" inputmode="decimal">
+                  <span class="unit">horas</span>
+                </div>
+              </div>
+            </div>
+            <p id="testResult" class="recommendation" aria-live="polite">Completá los cuatro datos.</p>
+            <button type="button" class="use-btn" id="useTest" hidden>Usar este resultado</button>
+          </details>
+        </details>
+
+        <p class="method-note"><strong>Cómo se calcula:</strong> la comida depende de la duración, el esfuerzo y tu experiencia, no de tu peso. El agua depende de la temperatura o, si la mediste, de tu tasa de sudoración (apuntando a reponer entre el 60 % y el 80 % de lo que transpirás, con un tope orientativo de 1 L/h). Son referencias para orientarte, no una receta.</p>
+      </section>
+
+      <section class="results" aria-label="Plan estimado" aria-live="polite">
+        <article class="result hydration">
+          <h2><span class="dot" aria-hidden="true"></span>Hidratación</h2>
+          <div class="big" id="fluidRate">500–700 <small>ml/h</small></div>
+          <p class="total" id="fluidTotal">Total estimado para la salida: 1,5–2,1 L</p>
+          <p id="fluidSchedule" class="recommendation"></p>
+          <p id="fluidGuidance" class="recommendation"></p>
+          <p id="sweatGuidance" class="result-note"></p>
+          <p class="subhead">Sodio y electrolitos</p>
+          <p id="electrolyteGuidance"></p>
+        </article>
+
+        <article class="result nutrition">
+          <h2><span class="dot" aria-hidden="true"></span>Nutrición</h2>
+          <div class="big" id="carbRate">45–75 <small>g de carbohidratos/h</small></div>
+          <p class="total" id="carbTotal">Total estimado para la salida: 135–225 g</p>
+          <p class="recommendation" id="carbStart"></p>
+          <p id="carbSchedule" class="recommendation"></p>
+          <p class="subhead">Qué llevar</p>
+          <p id="foodGuidance"></p>
+          <p id="carbProducts" class="result-note"></p>
+          <p class="result-note">Contá los carbohidratos de todo lo que consumas, incluidas bebidas, geles, frutas y comida. Si estás empezando, aumentá de a poco y probá durante entrenamientos.</p>
+        </article>
+      </section>
+
+      <aside class="caution"><strong>Usalo como punto de partida, no como una indicación médica.</strong> Las necesidades cambian entre personas y salidas. No te fuerces a beber por encima de tu sed o de tus pérdidas, y respetá tu tolerancia digestiva. Si tenés una condición de salud, tomás medicación o necesitás un plan preciso, consultá con un profesional de nutrición deportiva o medicina.</aside>
+
+      <section class="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Fuentes y para seguir aprendiendo</h2>
+        <p>Consultadas para orientar los rangos y criterios de esta herramienta.</p>
+        <ul>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4008807" target="_blank" rel="noopener noreferrer">Jeukendrup (2014): carbohidratos durante el ejercicio según la duración</a></li>
+          <li><a href="https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-bar2/how-and-when-do-i-use-this" target="_blank" rel="noopener noreferrer">Australian Institute of Sport (AIS): carbohidratos durante el ejercicio</a></li>
+          <li><a href="https://www.ausport.gov.au/ais/nutrition/education-modules/modules/hydration" target="_blank" rel="noopener noreferrer">AIS: módulo educativo sobre hidratación</a></li>
+          <li><a href="https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-drink" target="_blank" rel="noopener noreferrer">AIS: bebidas deportivas, carbohidratos y fluidos</a></li>
+          <li><a href="https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-gels" target="_blank" rel="noopener noreferrer">AIS: geles deportivos y su aporte de carbohidratos</a></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/17277604/" target="_blank" rel="noopener noreferrer">American College of Sports Medicine: Exercise and Fluid Replacement</a></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/41911900/" target="_blank" rel="noopener noreferrer">UCI Sports Nutrition Project: Race Nutrition for Road Cycling (2026)</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="maras-footer">
+      <span>© 2026 MarasMTB<br>Hecho para acompañar cada salida.</span>
+      <span class="maras-version">v0.2.3</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      // Pegá acá el string completo 'data:image/png;base64,...' desde marasmtb-viento.html
+      const MARASMTB_LOGO_SRC = '';
+
+      const KEY = 'marasmtb_nutricion_prefs_v2';
+      const ids = ['durHours', 'durMinutes', 'effort', 'temperature', 'tolerance', 'sweatRate', 'bottleMl'];
+      const $ = id => document.getElementById(id);
+      const n = id => Number.parseFloat($(id).value);
+      const fmt = (value, digits = 0) => new Intl.NumberFormat('es-AR', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+
+      function applyBrandLogo() {
+        const img = $('brandLogo');
+        if (img && MARASMTB_LOGO_SRC) img.src = MARASMTB_LOGO_SRC;
+      }
+
+      function hours() {
+        const h = Number.isFinite(n('durHours')) ? Math.max(0, Math.min(24, Math.floor(n('durHours')))) : 3;
+        const m = Number.isFinite(n('durMinutes')) ? Math.max(0, Math.min(59, Math.floor(n('durMinutes')))) : 0;
+        const total = h + m / 60;
+        return Math.min(24, Math.max(0.25, total));
+      }
+
+      function showBackIfIndexExists() {
+        const link = $('portalBack');
+        if (new URLSearchParams(location.search).get('from') === 'index') {
+          link.classList.add('visible');
+          return;
+        }
+        if (!['http:', 'https:'].includes(location.protocol)) return;
+        fetch(new URL('index.html', location.href), { method: 'HEAD', cache: 'no-store' })
+          .then(r => { if (r.ok) link.classList.add('visible'); })
+          .catch(() => {});
+      }
+
+      function loadPrefs() {
+        try {
+          const data = JSON.parse(localStorage.getItem(KEY) || '{}');
+          ids.forEach(id => {
+            if (data[id] !== undefined && data[id] !== null && data[id] !== '') {
+              $(id).value = data[id];
+            }
+          });
+        } catch {}
+      }
+
+      function savePrefs() {
+        try {
+          const data = {};
+          ids.forEach(id => data[id] = $(id).value);
+          localStorage.setItem(KEY, JSON.stringify(data));
+        } catch {}
+      }
+
+      function carbRange(duration, effort) {
+        if (duration < 1) return [0, 0];
+        const ranges = duration <= 2.5
+          ? { easy: [30, 45], steady: [30, 60], hard: [45, 60] }
+          : { easy: [30, 60], steady: [45, 75], hard: [60, 90] };
+        return ranges[effort] || ranges.steady;
+      }
+
+      function update() {
+        const d = hours();
+        const temp = Number.isFinite(n('temperature')) ? n('temperature') : 20;
+        const effort = $('effort').value;
+        const tol = $('tolerance').value;
+
+        const low = carbRange(d, effort);
+        const start = tol === 'trained'
+          ? low[1]
+          : tol === 'regular'
+            ? Math.round(((low[0] + low[1]) / 2) / 5) * 5
+            : Math.min(low[0], 45);
+
+        const wholeH = Math.floor(d);
+        const remM = Math.round((d - wholeH) * 60);
+        const time = `${wholeH} h${remM ? ` ${remM} min` : ''}`.replace(/^0 h /, '');
+
+        const hydrationApplies = d >= 1;
+        const bottleMl = Number.isFinite(n('bottleMl')) ? Math.min(1200, Math.max(250, n('bottleMl'))) : 600;
+        const sweat = n('sweatRate');
+        const own = Number.isFinite(sweat) && sweat > 0;
+        const round50 = v => Math.round(v / 50) * 50;
+
+        const [mlLow, mlHigh] = own
+          ? [round50(Math.min(1000, sweat * 600)), round50(Math.min(1000, sweat * 800))]
+          : temp >= 28
+            ? [600, 800]
+            : temp >= 15
+              ? [500, 700]
+              : [400, 600];
+
+        const weather = temp >= 28 ? 'calor' : temp >= 15 ? 'templado' : 'fresco';
+        const lowFluid = mlLow / 1000;
+        const highFluid = mlHigh / 1000;
+        const demanding = temp >= 28 || effort === 'hard';
+
+        $('fluidRate').innerHTML = hydrationApplies
+          ? `${fmt(mlLow)}–${fmt(mlHigh)} <small>ml/h</small>`
+          : demanding
+            ? 'Tomá desde el inicio <small>según sed</small>'
+            : 'Según sed <small>salida corta</small>';
+
+        $('fluidTotal').textContent = hydrationApplies
+          ? `Total para ${time}: ${fmt(lowFluid * d, 1)}–${fmt(highFluid * d, 1)} L`
+          : demanding
+            ? 'Aunque sea corta, con calor o a fondo llevá al menos una caramañola.'
+            : 'Llevá agua disponible.';
+
+        const sipLow = Math.round(mlLow / 30) * 10;
+        const sipHigh = Math.round(mlHigh / 30) * 10;
+        const bottleLow = Math.ceil(lowFluid * d * 1000 / bottleMl);
+        const bottleHigh = Math.ceil(highFluid * d * 1000 / bottleMl);
+
+        $('fluidSchedule').textContent = hydrationApplies
+          ? `Cada 20 min: unos ${fmt(sipLow)}–${fmt(sipHigh)} ml. En total, ${bottleLow === bottleHigh ? bottleLow : `${bottleLow} a ${bottleHigh}`} caramañolas de ${fmt(bottleMl)} ml (planificá dónde recargar).`
+          : 'Tomá sorbos cuando tengas sed.';
+
+        $('fluidGuidance').textContent = own
+          ? `Rango calculado con tu sudoración (${fmt(sweat, 1)} L/h): repone entre el 60 % y el 80 % de lo que transpirás, con un tope de 1 L/h.`
+          : `Rango para clima ${weather}. Ajustá según sed y experiencia.`;
+
+        $('sweatGuidance').textContent = own
+          ? `En ${time} perderías cerca de ${fmt(sweat * d, 1)} L de sudor en total. No hace falta reponer todo ni beber por encima de tus pérdidas.`
+          : 'Para un número propio, usá "Medir mi sudoración".';
+
+        const electrolyte = (d >= 2.5 || temp >= 28 || (own && sweat >= 1.0))
+          ? 'En una salida larga, calurosa o con sudoración abundante/salada, puede ser útil considerar sodio o electrolitos. La cantidad adecuada varía mucho; esta herramienta no prescribe una dosis.'
+          : 'Para esta salida no hace falta agregar una dosis fija de sodio. En salidas más largas, con calor o mucho sudor, reevaluá según tu experiencia.';
+        $('electrolyteGuidance').textContent = electrolyte;
+
+        $('carbRate').innerHTML = low[1] === 0
+          ? 'Sin objetivo fijo <small>durante la salida</small>'
+          : `${fmt(low[0])}–${fmt(low[1])} <small>g de carbohidratos/h</small>`;
+
+        $('carbTotal').textContent = low[1] === 0
+          ? 'En una salida de menos de 1 hora, generalmente no hace falta planificar carbohidratos durante el recorrido.'
+          : `Total orientativo para ${time}: ${fmt(low[0] * d)}–${fmt(low[1] * d)} g`;
+
+        $('carbStart').innerHTML = low[1] === 0
+          ? '<strong>Referencia:</strong> priorizá llegar bien alimentado; el plan no exige comer durante una salida corta.'
+          : `<strong>Punto de partida para vos:</strong> ${fmt(start)} g/h, según tu experiencia comiendo.${start < low[0] ? ' Está por debajo del rango a propósito: subí de a poco.' : ''}${low[1] >= 90 ? '<br><strong>90 g/h</strong> es un extremo alto: consideralo solo si ya lo practicaste y lo tolerás.' : ''}`;
+
+        const bite = Math.round(start / 3);
+        $('carbSchedule').textContent = low[1] === 0
+          ? 'No necesitás programar tomas de carbohidratos durante una salida de menos de 1 hora.'
+          : `Plan simple: repartí ${fmt(start)} g por hora en 3 tomas, una cada 20 min (aprox. ${fmt(bite)} g por toma). Para ${time}, poné una alarma cada 20 min y empezá a comer temprano; ajustá las porciones a lo que tolerás.`;
+
+        let food = '';
+        if (low[1] === 0) food = 'Para una salida corta, alcanza con tu alimentación habitual. Llevá algo por si se extiende o lo necesitás.';
+        else if (d <= 2.5) food = 'Podés repartirlo entre fruta, un sándwich simple, una barrita, gel o bebida con carbohidratos. Elegí opciones que ya sepas que te caen bien.';
+        else food = 'Combiná opciones fáciles de transportar y consumir: comida sencilla, fruta, barritas, geles o bebida. Alternar sabores y texturas puede ayudar en fondos largos.';
+        $('foodGuidance').textContent = food;
+
+        $('carbProducts').textContent = low[1] === 0
+          ? 'Si la salida se alarga, llevá algo fácil de comer.'
+          : `Referencias aproximadas: 1 banana mediana, 25 g; 30 g de dulce de membrillo, 20 g; 30 g de pasas, 23 g; 1 gel, 20 a 30 g. Para ${time} necesitás unos ${fmt(start * d)} g en total, contando lo que tomes en la bebida.`;
+      }
+
+      let measured = 0;
+      function sweatTest() {
+        const a = n('wBefore'), b = n('wAfter'), l = n('drunk'), h = n('testHours');
+        const ok = [a, b, l, h].every(Number.isFinite) && l >= 0 && h >= 0.5;
+        const r = ok ? (a - b + l) / h : NaN;
+        measured = r >= 0.1 && r <= 4 ? Math.round(r * 10) / 10 : 0;
+        $('testResult').textContent = !ok
+          ? 'Completá los cuatro datos.'
+          : measured
+            ? `Tu sudoración: ${fmt(measured, 1)} L/h (con ese clima y ritmo).`
+            : 'El resultado no parece posible; revisá los datos.';
+        $('useTest').hidden = !measured;
+      }
+
+      ['wBefore', 'wAfter', 'drunk', 'testHours'].forEach(id => $(id).addEventListener('input', sweatTest));
+      $('useTest').addEventListener('click', () => {
+        $('sweatRate').value = measured;
+        savePrefs();
+        update();
+      });
+
+      applyBrandLogo();
+      loadPrefs();
+      ids.forEach(id => $(id).addEventListener('input', () => { savePrefs(); update(); }));
+      ids.forEach(id => $(id).addEventListener('change', () => { savePrefs(); update(); }));
+      showBackIfIndexExists();
+      update();
+    })();
+  </script>
+</body>
+</html>
