@@ -1687,7 +1687,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
     </section>
   <footer class="maras-footer" aria-label="Información del sitio">
     <span>© 2026 MarasMTB<br>Hecho para acompañar cada salida.</span>
-    <span class="maras-version">v0.1.24</span>
+    <span class="maras-version">v0.1.25</span>
   </footer>
   </div>
 
@@ -2090,7 +2090,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
         }
 
         ctx.save();
-        ctx.scale(dpr, dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, width, height);
 
         const isLight = htmlEl.getAttribute('data-theme') === 'light';
