@@ -9,7 +9,7 @@
   --maras-line: #294654;
   --maras-text: #edf4f6;
   --maras-muted: #a9bbc2;
-  --maras-font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --maras-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 html:not(.light):not([data-theme="light"]) body,
