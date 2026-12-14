@@ -54,7 +54,7 @@
     .result.nutrition h2 .dot{background:var(--amber)}
     .big{margin:16px 0 2px;color:var(--accent);font-size:clamp(30px,4vw,42px);font-weight:850;letter-spacing:-.04em;line-height:1.05}
     .nutrition .big{color:#fbbf24}
-    .big.second{margin-top:6px}.big.second:empty{display:none}.big small{font-size:15px;letter-spacing:0;font-weight:750}
+    .big.second{margin-top:6px}.big.second:empty{display:none}.recommendation:empty{display:none}.big small{font-size:15px;letter-spacing:0;font-weight:750}
     .total{margin:6px 0 14px;color:var(--muted);font-size:14px}
     .result p{margin:8px 0;color:var(--muted);font-size:13px}
     .result strong{color:var(--text)}
@@ -160,7 +160,7 @@
                 <input id="sweatRate" type="number" min="0.1" max="4" step="0.1" placeholder="No la sé" inputmode="decimal">
                 <span class="unit">L/h</span>
               </div>
-              <small>Si no la sabés, has clic aqui debajo en "Calculadora de sudoración".</small>
+              <small>Si no la sabés, hacé clic aquí abajo en "Calculadora de sudoración".</small>
             </div>
           </div>
 
@@ -190,10 +190,10 @@
                 </div>
               </div>
               <div class="field">
-                <label for="testHours">Duración</label>
-                <div class="unit-wrap">
-                  <input id="testHours" type="number" min="0.5" max="24" step="0.25" inputmode="decimal">
-                  <span class="unit">horas</span>
+                <label for="testH">Duración</label>
+                <div class="duration-pair">
+                  <div class="unit-wrap"><input id="testH" type="number" min="0" max="24" step="1" inputmode="numeric" aria-label="Horas"><span class="unit">h</span></div>
+                  <div class="unit-wrap"><input id="testM" type="number" min="0" max="59" step="1" inputmode="numeric" aria-label="Minutos"><span class="unit">min</span></div>
                 </div>
               </div>
             </div>
@@ -215,14 +215,16 @@
             <p id="fluidGuidance"></p>
             <p id="sweatGuidance"></p>
           </div>
+          <p class="recommendation" id="fluidAlert">Poné un aviso cada 20 min y empezá a beber temprano.</p>
           <p class="subhead">Sales</p>
           <p id="electrolyteGuidance"></p>
         </article>
 
         <article class="result nutrition">
           <h2><span class="dot" aria-hidden="true"></span>Nutrición</h2>
-          <div class="big" id="carbRate">45–75 <small>g de carbohidratos/h</small></div>
-          <p class="total" id="carbTotal">Total estimado para la salida: 135–225 g</p>
+          <div class="big" id="carbTotal">135 – 225 g <small>para 3 h</small></div>
+          <div class="big second" id="carbBite">23 – 38 g <small>cada 30 min</small></div>
+          <p class="total" id="carbRate">45–75 g de carbohidratos/h</p>
           <p class="recommendation" id="carbStart"></p>
           <p id="carbSchedule" class="recommendation"></p>
           <p class="subhead">Qué llevar</p>
@@ -252,7 +254,7 @@
 
     <footer class="maras-footer">
       <span>© 2026 MarasMTB<br>Hecho para acompañar cada salida.</span>
-      <span class="maras-version">v0.2.9</span>
+      <span class="maras-version">v0.2.12</span>
     </footer>
   </div>
 
@@ -358,29 +360,30 @@
         $('fluidGuidance').textContent = own
           ? `Calculado con tu sudoración: ${fmt(sweat, 1)} L/h.`
           : `Calculado para clima ${temp >= 28 ? 'caluroso' : weather}. Ajustalo según tu sed.`;
-        $('sweatGuidance').textContent = own ? '' : '¿Querés valores mas precisos? Usá la "Tasa de sudoración" y la "Calculadora de sudoración" si no sabes como obtener ese valor.';
+        $('sweatGuidance').textContent = own ? '' : '¿Querés valores más precisos? Usá la "Tasa de sudoración" y la "Calculadora de sudoración" si no sabés cómo obtener ese valor.';
+        $('fluidAlert').textContent = hydrationApplies ? 'Poné un aviso cada 20 min y empezá a beber temprano.' : '';
 
         const electrolyte = d > 1 && (d >= 2.5 || temp >= 28 || (own && sweat >= 1))
           ? 'Sumá 500–700 mg de sodio por litro (isotónica o sales; mirá la etiqueta).'
           : 'Para esta salida no hace falta sumar sales.';
         $('electrolyteGuidance').textContent = electrolyte;
 
-        $('carbRate').innerHTML = low[1] === 0
-          ? 'Sin objetivo fijo <small>durante la salida</small>'
-          : `${fmt(low[0])}–${fmt(low[1])} <small>g de carbohidratos/h</small>`;
+        $('carbTotal').innerHTML = low[1] === 0
+          ? 'Sin objetivo fijo <small>salida corta</small>'
+          : `${fmt(low[0] * d)} – ${fmt(low[1] * d)} g <small>para ${time}</small>`;
+        $('carbBite').innerHTML = low[1] === 0
+          ? ''
+          : `${fmt(low[0] / 2)} – ${fmt(low[1] / 2)} g <small>cada 30 min</small>`;
+        $('carbRate').textContent = low[1] === 0
+          ? 'En menos de 1 hora no suelen ser necesarios.'
+          : `${fmt(low[0])}–${fmt(low[1])} g de carbohidratos/h`;
 
-        $('carbTotal').textContent = low[1] === 0
-          ? 'En una salida de menos de 1 hora, generalmente no hace falta planificar carbohidratos durante el recorrido.'
-          : `Total orientativo para ${time}: ${fmt(low[0] * d)}–${fmt(low[1] * d)} g`;
-
-        $('carbStart').innerHTML = low[1] === 0
-          ? '<strong>Referencia:</strong> priorizá llegar bien alimentado; el plan no exige comer durante una salida corta.'
-          : `<strong>Punto de partida para vos:</strong> ${fmt(start)} g/h, según tu experiencia comiendo.${start < low[0] ? ' Está por debajo del rango a propósito: subí de a poco.' : ''}${low[1] >= 90 ? '<br><strong>90 g/h</strong> es un extremo alto: consideralo solo si ya lo practicaste y lo tolerás.' : ''}`;
-
-        const bite = Math.round(start / 3);
+        $('carbStart').innerHTML = low[1] >= 90
+          ? '<strong>90 g/h</strong> es un extremo alto: consideralo solo si ya lo practicaste y lo tolerás.'
+          : '';
         $('carbSchedule').textContent = low[1] === 0
-          ? 'No necesitás programar tomas de carbohidratos durante una salida de menos de 1 hora.'
-          : `Plan simple: repartí ${fmt(start)} g por hora en 3 tomas, una cada 20 min (aprox. ${fmt(bite)} g por toma). Para ${time}, poné una alarma cada 20 min y empezá a comer temprano; ajustá las porciones a lo que tolerás.`;
+          ? 'Priorizá salir bien alimentado.'
+          : 'Poné un aviso cada 30 min y empezá a comer temprano.';
 
         let food = '';
         if (low[1] === 0) food = 'Para una salida corta, alcanza con tu alimentación habitual. Llevá algo por si se extiende o lo necesitás.';
@@ -390,12 +393,12 @@
 
         $('carbProducts').textContent = low[1] === 0
           ? 'Si la salida se alarga, llevá algo fácil de comer.'
-          : `Referencias aproximadas: 1 banana mediana, 25 g; 30 g de dulce de membrillo, 20 g; 30 g de pasas, 23 g; 1 gel, 20 a 30 g. Para ${time} necesitás unos ${fmt(start * d)} g en total, contando lo que tomes en la bebida.`;
+          : `Referencias aproximadas: 1 banana mediana, 25 g; 30 g de dulce de membrillo, 20 g; 30 g de pasas, 23 g; 1 gel, 20 a 30 g.`;
       }
 
       let measured = 0;
       function sweatTest() {
-        const a = n('wBefore'), b = n('wAfter'), l = n('drunk'), h = n('testHours');
+        const a = n('wBefore'), b = n('wAfter'), l = n('drunk'), h = (n('testH') || 0) + (n('testM') || 0) / 60;
         const ok = [a, b, l, h].every(Number.isFinite) && l >= 0 && h >= 0.5;
         const r = ok ? (a - b + l) / h : NaN;
         measured = r >= 0.1 && r <= 4 ? Math.round(r * 10) / 10 : 0;
@@ -407,7 +410,7 @@
         $('useTest').hidden = !measured;
       }
 
-      ['wBefore', 'wAfter', 'drunk', 'testHours'].forEach(id => $(id).addEventListener('input', sweatTest));
+      ['wBefore', 'wAfter', 'drunk', 'testH', 'testM'].forEach(id => $(id).addEventListener('input', sweatTest));
       $('useTest').addEventListener('click', () => {
         $('sweatRate').value = measured;
         savePrefs();
