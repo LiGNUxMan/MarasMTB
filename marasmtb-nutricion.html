@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1b576f">
-  <title>Nutrición e hidratación para tus salidas — MarasMTB XCM</title>
+  <title>Hidratación y nutrición para tus salidas — MarasMTB XCM</title>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M25 14h11l-2 8h-5l1.5-5H25z' fill='%23f4a261'/%3E%3Cpath d='M18 22h28l-3 30H21z' fill='none' stroke='%23edf4f6' stroke-width='4' stroke-linejoin='round'/%3E%3Crect x='26' y='27' width='12' height='3' rx='1.5' fill='%23edf4f6'/%3E%3Cpath d='M21.5 36c4-1.5 7 1.5 10.5 0s6.5-1.5 10.5 0L41 50H23z' fill='%23f4a261'/%3E%3C/svg%3E">
   <style>
     :root{color-scheme:dark;--brand:#1b576f;--accent:#65b7d1;--bg:#0b151c;--panel:#14252e;--panel2:#10202a;--line:#294654;--text:#edf4f6;--muted:#a9bbc2;--dim:#829aa4;--amber:#f4a261;--purple:#a78bfa;--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -93,9 +93,9 @@
             <rect x="26" y="27" width="12" height="3" rx="1.5" fill="#edf4f6"/>
             <path d="M21.5 36c4-1.5 7 1.5 10.5 0s6.5-1.5 10.5 0L41 50H23z" fill="#f4a261"/>
           </svg>
-          Nutrición e hidratación
+          Hidratación y nutrición
         </h1>
-        <p>Planificá una referencia sencilla para tus salidas y competencias.</p>
+        <p>Planificá tus salidas, entrenos y competencias de una manera sencilla.</p>
       </div>
     </header>
 
@@ -152,28 +152,21 @@
         </div>
 
         <details class="optional">
-          <summary>Ajustá el agua a tu cuerpo (opcional)</summary>
+          <summary>Tasa de sudoración (opcional)</summary>
           <div class="form-grid">
             <div class="field">
-              <label for="bottleMl">Capacidad de tu caramañola</label>
-              <div class="unit-wrap">
-                <input id="bottleMl" type="number" min="250" max="1200" step="50" value="600" inputmode="decimal">
-                <span class="unit">ml</span>
-              </div>
-            </div>
-            <div class="field">
-              <label for="sweatRate">Tu tasa de sudoración</label>
+              <label for="sweatRate">Tasa de sudoración</label>
               <div class="unit-wrap">
                 <input id="sweatRate" type="number" min="0.1" max="4" step="0.1" placeholder="No la sé" inputmode="decimal">
                 <span class="unit">L/h</span>
               </div>
-              <small>Si no la sabés, dejala vacía o medila acá abajo.</small>
+              <small>Si no la sabés, has clic aqui debajo en "Calculadora de sudoración".</small>
             </div>
           </div>
 
           <details class="optional">
-            <summary>Medir mi sudoración</summary>
-            <p class="kicker">Pesate antes y después de una salida, con poca ropa y seco. Sirve si no orinaste en el medio.</p>
+            <summary>Calculadora de sudoración</summary>
+            <p class="kicker">Pesate antes y después de una salida, con poca ropa o desnudo y seco. Sirve si no orinaste entre mediciones.</p>
             <div class="form-grid">
               <div class="field">
                 <label for="wBefore">Peso antes</label>
@@ -197,7 +190,7 @@
                 </div>
               </div>
               <div class="field">
-                <label for="testHours">Cuánto duró</label>
+                <label for="testHours">Duración</label>
                 <div class="unit-wrap">
                   <input id="testHours" type="number" min="0.5" max="24" step="0.25" inputmode="decimal">
                   <span class="unit">horas</span>
@@ -209,7 +202,7 @@
           </details>
         </details>
 
-        <p class="method-note"><strong>Cómo se calcula:</strong> la comida depende de la duración, el esfuerzo y tu experiencia, no de tu peso. El agua depende de la temperatura o, si la mediste, de tu tasa de sudoración (apuntando a reponer entre el 60 % y el 80 % de lo que transpirás, con un tope orientativo de 1 L/h). Son referencias para orientarte, no una receta.</p>
+        <p class="method-note"><strong>Cómo se calcula:</strong> el agua depende de la temperatura o, si la mediste, de tu tasa de sudoración (apuntando a reponer entre el 60 % y el 80 % de lo que transpirás, con un tope orientativo de 1 L/h). La comida depende de la duración, el esfuerzo y tu experiencia, no de tu peso. Son referencias para orientarte, no una receta.</p>
       </section>
 
       <section class="results" aria-label="Plan estimado" aria-live="polite">
@@ -219,11 +212,10 @@
           <div class="big second" id="fluidSips">170 – 230 ml <small>cada 20 min</small></div>
           <p class="total" id="fluidRate">500–700 ml/h</p>
           <div class="recommendation">
-            <p id="fluidSchedule"></p>
             <p id="fluidGuidance"></p>
             <p id="sweatGuidance"></p>
           </div>
-          <p class="subhead">Sodio y electrolitos</p>
+          <p class="subhead">Sales</p>
           <p id="electrolyteGuidance"></p>
         </article>
 
@@ -246,12 +238,13 @@
         <h2 id="sources-title">Fuentes y para seguir aprendiendo</h2>
         <p>Consultadas para orientar los rangos y criterios de esta herramienta.</p>
         <ul>
-          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4008807" target="_blank" rel="noopener noreferrer">Jeukendrup (2014): carbohidratos durante el ejercicio según la duración</a></li>
-          <li><a href="https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-bar2/how-and-when-do-i-use-this" target="_blank" rel="noopener noreferrer">Australian Institute of Sport (AIS): carbohidratos durante el ejercicio</a></li>
+          <li><a href="https://read.qxmd.com/read/9303999/american-college-of-sports-medicine-position-stand-exercise-and-fluid-replacement" target="_blank" rel="noopener noreferrer">American College of Sports Medicine (1996): sodio durante el ejercicio</a></li>
           <li><a href="https://www.ausport.gov.au/ais/nutrition/education-modules/modules/hydration" target="_blank" rel="noopener noreferrer">AIS: módulo educativo sobre hidratación</a></li>
           <li><a href="https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-drink" target="_blank" rel="noopener noreferrer">AIS: bebidas deportivas, carbohidratos y fluidos</a></li>
-          <li><a href="https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-gels" target="_blank" rel="noopener noreferrer">AIS: geles deportivos y su aporte de carbohidratos</a></li>
           <li><a href="https://pubmed.ncbi.nlm.nih.gov/17277604/" target="_blank" rel="noopener noreferrer">American College of Sports Medicine: Exercise and Fluid Replacement</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4008807" target="_blank" rel="noopener noreferrer">Jeukendrup (2014): carbohidratos durante el ejercicio según la duración</a></li>
+          <li><a href="https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-bar2/how-and-when-do-i-use-this" target="_blank" rel="noopener noreferrer">Australian Institute of Sport (AIS): carbohidratos durante el ejercicio</a></li>
+          <li><a href="https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-gels" target="_blank" rel="noopener noreferrer">AIS: geles deportivos y su aporte de carbohidratos</a></li>
           <li><a href="https://pubmed.ncbi.nlm.nih.gov/41911900/" target="_blank" rel="noopener noreferrer">UCI Sports Nutrition Project: Race Nutrition for Road Cycling (2026)</a></li>
         </ul>
       </section>
@@ -259,14 +252,14 @@
 
     <footer class="maras-footer">
       <span>© 2026 MarasMTB<br>Hecho para acompañar cada salida.</span>
-      <span class="maras-version">v0.2.6</span>
+      <span class="maras-version">v0.2.9</span>
     </footer>
   </div>
 
   <script>
     (() => {
       const KEY = 'marasmtb_nutricion_prefs_v2';
-      const ids = ['durHours', 'durMinutes', 'effort', 'temperature', 'tolerance', 'sweatRate', 'bottleMl'];
+      const ids = ['durHours', 'durMinutes', 'effort', 'temperature', 'tolerance', 'sweatRate'];
       const $ = id => document.getElementById(id);
       const n = id => Number.parseFloat($(id).value);
       const fmt = (value, digits = 0) => new Intl.NumberFormat('es-AR', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
@@ -335,7 +328,6 @@
         const time = `${wholeH} h${remM ? ` ${remM} min` : ''}`.replace(/^0 h /, '');
 
         const hydrationApplies = d >= 1;
-        const bottleMl = Number.isFinite(n('bottleMl')) ? Math.min(1200, Math.max(250, n('bottleMl'))) : 600;
         const sweat = n('sweatRate');
         const own = Number.isFinite(sweat) && sweat > 0;
         const round50 = v => Math.round(v / 50) * 50;
@@ -363,24 +355,14 @@
           ? `${fmt(Math.round(mlLow / 30) * 10)} – ${fmt(Math.round(mlHigh / 30) * 10)} ml <small>cada 20 min</small>`
           : '';
 
-        const bottleLow = Math.ceil(lowFluid * d * 1000 / bottleMl);
-        const bottleHigh = Math.ceil(highFluid * d * 1000 / bottleMl);
-        const bottles = bottleLow === bottleHigh ? `${bottleLow}` : `${bottleLow} a ${bottleHigh}`;
-        $('fluidSchedule').textContent = hydrationApplies
-          ? `En total, ${bottles} ${bottles === '1' ? 'caramañola' : 'caramañolas'} de ${fmt(bottleMl)} ml (planificá dónde recargar).`
-          : 'Tomá sorbos cuando tengas sed.';
-
         $('fluidGuidance').textContent = own
-          ? `Rango calculado con tu sudoración (${fmt(sweat, 1)} L/h): repone entre el 60 % y el 80 % de lo que transpirás, con un tope de 1 L/h.`
-          : `Rango para clima ${weather}. Ajustá según sed y experiencia.`;
+          ? `Calculado con tu sudoración: ${fmt(sweat, 1)} L/h.`
+          : `Calculado para clima ${temp >= 28 ? 'caluroso' : weather}. Ajustalo según tu sed.`;
+        $('sweatGuidance').textContent = own ? '' : '¿Querés un número más tuyo? Usá "Medir mi sudoración".';
 
-        $('sweatGuidance').textContent = own
-          ? `En ${time} perderías cerca de ${fmt(sweat * d, 1)} L de sudor en total. No hace falta reponer todo ni beber por encima de tus pérdidas.`
-          : 'Para un número propio, usá "Medir mi sudoración".';
-
-        const electrolyte = (d >= 2.5 || temp >= 28 || (own && sweat >= 1.0))
-          ? 'En una salida larga, calurosa o con sudoración abundante/salada, puede ser útil considerar sodio o electrolitos. La cantidad adecuada varía mucho; esta herramienta no prescribe una dosis.'
-          : 'Para esta salida no hace falta agregar una dosis fija de sodio. En salidas más largas, con calor o mucho sudor, reevaluá según tu experiencia.';
+        const electrolyte = d > 1 && (d >= 2.5 || temp >= 28 || (own && sweat >= 1))
+          ? 'Sumá 500–700 mg de sodio por litro (isotónica o sales; mirá la etiqueta).'
+          : 'Para esta salida no hace falta sumar sales.';
         $('electrolyteGuidance').textContent = electrolyte;
 
         $('carbRate').innerHTML = low[1] === 0

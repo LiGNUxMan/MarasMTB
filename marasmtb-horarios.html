@@ -1217,8 +1217,8 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
           <span class="stat-label">Salida MarasMTB</span>
           <span class="stat-pill">7 escalones</span>
         </div>
-        <div id="roStart" class="stat-value dual" style="color: var(--brand-accent);">18:30hs</div>
-        <div class="stat-sub">🕔 Cambio cada día 6 · ±15min</div>
+        <div id="roStart" class="stat-value dual" style="color: var(--brand-accent);">18:30 hs</div>
+        <div class="stat-sub">🕔 Cambio cada día 6 · ±15 min</div>
       </div>
 
       <!-- Tarjeta 3: Atardecer y Anochecer -->
@@ -1228,9 +1228,9 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
           <span class="stat-pill amber">Neuquén Cap.</span>
         </div>
         <div id="roSunDusk" class="stat-value dual">
-          <span style="color: var(--amber-accent);">20:47hs</span>
+          <span style="color: var(--amber-accent);">20:47 hs</span>
           <span style="color: var(--text-dim); font-weight: 500;"> · </span>
-          <span style="color: var(--indigo-accent); font-size: 18px;">21:19hs</span>
+          <span style="color: var(--indigo-accent); font-size: 18px;">21:19 hs</span>
         </div>
         <div class="stat-sub">🌇 Puesta de sol y 🌆 crepúsculo civil</div>
       </div>
@@ -1242,9 +1242,9 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
           <span id="roMarginBadge" class="stat-pill indigo">Luz útil</span>
         </div>
         <div id="roSunMarginBig" class="stat-value dual">
-          <span style="color: var(--amber-accent);">2h 17m</span>
+          <span style="color: var(--amber-accent);">2 h 17 m</span>
           <span style="color: var(--text-dim); font-weight: 500;"> · </span>
-          <span style="color: var(--indigo-accent); font-size: 18px;">2h 49m</span>
+          <span style="color: var(--indigo-accent); font-size: 18px;">2 h 49 m</span>
         </div>
         <div id="roDuskMarginSub" class="stat-sub">🌇 Luz solar y 🌆 luz total</div>
       </div>
@@ -1296,7 +1296,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
 
       <div class="chart-footer">
         <span><strong>Interactivo:</strong> Elegí una fecha arriba o deslizá el cursor/dedo sobre el gráfico para inspeccionar el globo flotante.</span>
-        <span><strong>Eje Y:</strong> 17:00hs a 21:30hs (marcas cada 15min) · <strong>Referencia:</strong> Neuquén Capital</span>
+        <span><strong>Eje Y:</strong> 17:00 hs a 21:30 hs (marcas cada 15 min) · <strong>Referencia:</strong> Neuquén Capital</span>
       </div>
     </section>
 
@@ -1408,7 +1408,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
         const r = Math.max(0, Math.round(diffMins));
         const h = Math.floor(r / 60);
         const m = r % 60;
-        return h + "h " + String(m).padStart(2, "0") + "m";
+        return h + " hs " + String(m).padStart(2, "0") + " min";
       }
 
       function formatDurationFull(diffMins) {
@@ -1563,18 +1563,18 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
       // 3. POBLAR GRILLA INFERIOR DE LOS 12 TRAMOS (CLICKEABLES)
       // =========================================================================
       const TRAMOS_SUMMARY = [
-        { label: "6 Ene – 5 Feb", time: "18:15hs", sun: "21:01", dusk: "21:32", targetDoy: toDoy(0, 6) },
-        { label: "6 Feb – 5 Mar", time: "18:00hs", sun: "20:43", dusk: "21:12", targetDoy: toDoy(1, 6) },
-        { label: "6 Mar – 5 Abr", time: "17:45hs", sun: "20:05", dusk: "20:32", targetDoy: toDoy(2, 6) },
-        { label: "6 Abr – 5 May", time: "17:30hs", sun: "19:17", dusk: "19:43", targetDoy: toDoy(3, 6) },
-        { label: "6 May – 5 Jun", time: "17:15hs", sun: "18:37", dusk: "19:05", targetDoy: toDoy(4, 6) },
-        { label: "6 Jun – 5 Jul", time: "17:00hs", sun: "18:17", dusk: "18:47", targetDoy: toDoy(5, 6), solstice: true },
-        { label: "6 Jul – 5 Ago", time: "17:15hs", sun: "18:23", dusk: "18:53", targetDoy: toDoy(6, 6) },
-        { label: "6 Ago – 5 Sep", time: "17:30hs", sun: "18:47", dusk: "19:15", targetDoy: toDoy(7, 6) },
-        { label: "6 Sep – 5 Oct", time: "17:45hs", sun: "19:15", dusk: "19:41", targetDoy: toDoy(8, 6) },
-        { label: "6 Oct – 5 Nov", time: "18:00hs", sun: "19:42", dusk: "20:09", targetDoy: toDoy(9, 6) },
-        { label: "6 Nov – 5 Dic", time: "18:15hs", sun: "20:15", dusk: "20:44", targetDoy: toDoy(10, 6) },
-        { label: "6 Dic – 5 Ene", time: "18:30hs", sun: "20:47", dusk: "21:19", targetDoy: toDoy(11, 6), solstice: true }
+        { label: "6 Ene – 5 Feb", time: "18:15 hs", sun: "21:01", dusk: "21:32", targetDoy: toDoy(0, 6) },
+        { label: "6 Feb – 5 Mar", time: "18:00 hs", sun: "20:43", dusk: "21:12", targetDoy: toDoy(1, 6) },
+        { label: "6 Mar – 5 Abr", time: "17:45 hs", sun: "20:05", dusk: "20:32", targetDoy: toDoy(2, 6) },
+        { label: "6 Abr – 5 May", time: "17:30 hs", sun: "19:17", dusk: "19:43", targetDoy: toDoy(3, 6) },
+        { label: "6 May – 5 Jun", time: "17:15 hs", sun: "18:37", dusk: "19:05", targetDoy: toDoy(4, 6) },
+        { label: "6 Jun – 5 Jul", time: "17:00 hs", sun: "18:17", dusk: "18:47", targetDoy: toDoy(5, 6), solstice: true },
+        { label: "6 Jul – 5 Ago", time: "17:15 hs", sun: "18:23", dusk: "18:53", targetDoy: toDoy(6, 6) },
+        { label: "6 Ago – 5 Sep", time: "17:30 hs", sun: "18:47", dusk: "19:15", targetDoy: toDoy(7, 6) },
+        { label: "6 Sep – 5 Oct", time: "17:45 hs", sun: "19:15", dusk: "19:41", targetDoy: toDoy(8, 6) },
+        { label: "6 Oct – 5 Nov", time: "18:00 hs", sun: "19:42", dusk: "20:09", targetDoy: toDoy(9, 6) },
+        { label: "6 Nov – 5 Dic", time: "18:15 hs", sun: "20:15", dusk: "20:44", targetDoy: toDoy(10, 6) },
+        { label: "6 Dic – 5 Ene", time: "18:30 hs", sun: "20:47", dusk: "21:19", targetDoy: toDoy(11, 6), solstice: true }
       ];
 
       const periodsGrid = document.getElementById("periodsGrid");
@@ -1640,8 +1640,8 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
         showSolstices: true
       };
 
-      const Y_MIN = 1020; // 17:00hs
-      const Y_MAX = 1296; // 21:36hs
+      const Y_MIN = 1020; // 17:00 hs
+      const Y_MAX = 1296; // 21:36 hs
 
       function getCanvasPalette() {
         if (state.darkMode) {
@@ -1754,17 +1754,17 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
             isHeader: true
           },
           {
-            text: "🚴 Salida MarasMTB: " + minsToHhmm(sel.stepMins) + "hs",
+            text: "🚴 Salida MarasMTB: " + minsToHhmm(sel.stepMins) + " hs",
             color: pal.tooltipStep,
             font: scaledFont(700, 12)
           },
           {
-            text: "🌇 Atardecer: " + minsToHhmm(sel.sunsetMins) + "hs  (Luz solar: " + formatDurationCompact(sel.sunMargin) + ")",
+            text: "🌇 Atardecer: " + minsToHhmm(sel.sunsetMins) + " hs  (Luz solar: " + formatDurationCompact(sel.sunMargin) + ")",
             color: pal.tooltipSun,
             font: scaledFont(700, 12)
           },
           {
-            text: "🌆 Anochecer: " + minsToHhmm(sel.duskMins) + "hs  (Luz total: " + formatDurationCompact(sel.duskMargin) + ")",
+            text: "🌆 Anochecer: " + minsToHhmm(sel.duskMins) + " hs  (Luz total: " + formatDurationCompact(sel.duskMargin) + ")",
             color: pal.tooltipDusk,
             font: scaledFont(700, 12)
           }
@@ -1935,7 +1935,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
           });
         }
 
-        // --- EJE Y CADA 15 MINUTOS (17:00hs A 21:30hs) ---
+        // --- EJE Y CADA 15 MINUTOS (17:00 hs A 21:30 hs) ---
         targetCtx.textAlign = "right";
         targetCtx.textBaseline = "middle";
 
@@ -2071,14 +2071,14 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
             {
               doy: toDoy(5, 21),
               title: "Solsticio Invierno (21/06)",
-              sub: "Sol 18:17 · Noche 18:47",
+              sub: "Sol 18:17 hs · Noche 18:47 hs",
               align: "left",
               dx: 8
             },
             {
               doy: toDoy(11, 21),
               title: "Solsticio Verano (21/12)",
-              sub: "Sol 20:58 · Noche 21:30",
+              sub: "Sol 20:58 hs · Noche 21:30 hs",
               align: "right",
               dx: -8
             }
@@ -2268,7 +2268,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
           targetCtx.textAlign = "left";
           targetCtx.textBaseline = "middle";
           targetCtx.fillText(
-            "Regla MarasMTB: Todos los días 6 de cada mes se ajusta el horario 15 min (entre 17:00hs y 18:30hs). · Neuquén Capital · Margen mín: 1h 17m sol (1h 47m hasta noche)",
+            "Regla MarasMTB: Todos los días 6 de cada mes se ajusta el horario 15 min (entre 17:00 hs y 18:30 hs). · Neuquén Capital · Margen mín: 1h 17m sol (1h 47m hasta noche)",
             48,
             height - 24,
             width * 0.48
@@ -2310,12 +2310,12 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
           badge.textContent = "Día " + (d.doy + 1) + " / 365";
         }
 
-        document.getElementById("roStart").textContent = minsToHhmm(d.stepMins) + "hs";
+        document.getElementById("roStart").textContent = minsToHhmm(d.stepMins) + " hs";
 
         document.getElementById("roSunDusk").innerHTML =
-          '<span style="color: var(--amber-accent);">' + minsToHhmm(d.sunsetMins) + "hs</span>" +
+          '<span style="color: var(--amber-accent);">' + minsToHhmm(d.sunsetMins) + " hs</span>" +
           '<span style="color: var(--text-dim); font-weight: 500;"> · </span>' +
-          '<span style="color: var(--indigo-accent); font-size: 18px;">' + minsToHhmm(d.duskMins) + "hs</span>";
+          '<span style="color: var(--indigo-accent); font-size: 18px;">' + minsToHhmm(d.duskMins) + " hs</span>";
 
         document.getElementById("roSunMarginBig").innerHTML =
           '<span style="color: var(--amber-accent);">' + formatDurationCompact(d.sunMargin) + "</span>" +
