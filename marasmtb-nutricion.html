@@ -127,9 +127,9 @@
           <div class="field">
             <label for="effort">Esfuerzo que esperás</label>
             <select id="effort">
-              <option value="easy">Tranquilo · puedo conversar</option>
-              <option value="steady" selected>Sostenido · esfuerzo moderado</option>
-              <option value="hard">Intenso · exigente</option>
+              <option value="easy">Tranquilo · salida normal</option>
+              <option value="steady" selected>Sostenido · entrenamiento</option>
+              <option value="hard">Intenso · competencia</option>
             </select>
           </div>
 
@@ -358,7 +358,7 @@
         $('fluidGuidance').textContent = own
           ? `Calculado con tu sudoración: ${fmt(sweat, 1)} L/h.`
           : `Calculado para clima ${temp >= 28 ? 'caluroso' : weather}. Ajustalo según tu sed.`;
-        $('sweatGuidance').textContent = own ? '' : '¿Querés un número más tuyo? Usá "Medir mi sudoración".';
+        $('sweatGuidance').textContent = own ? '' : '¿Querés valores mas precisos? Usá la "Tasa de sudoración" y la "Calculadora de sudoración" si no sabes como obtener ese valor.';
 
         const electrolyte = d > 1 && (d >= 2.5 || temp >= 28 || (own && sweat >= 1))
           ? 'Sumá 500–700 mg de sodio por litro (isotónica o sales; mirá la etiqueta).'
