@@ -375,7 +375,7 @@ window.MarasMTBExport = (() => {
 
     <footer class="maras-footer">
       <span>© 2026 MarasMTB<br>Hecho para acompañar cada salida.</span>
-      <span class="maras-version">v0.2.16</span>
+      <span class="maras-version">v0.2.18</span>
     </footer>
   </div>
 
@@ -616,6 +616,28 @@ window.MarasMTBExport = (() => {
         toast(ok ? '✅ Resumen copiado listo para pegar en WhatsApp' : '⚠️ No se pudo copiar automáticamente');
       }
 
+      // Encabezado y cifras del PNG, con el mismo orden que en la página
+      function pngData(key) {
+        const water = key === 'hydration';
+        const effort = $('effort').selectedOptions[0].textContent.split('·')[0].trim();
+        const temp = Number.isFinite(n('temperature')) ? n('temperature') : 20;
+        const big = (water ? ['fluidTotal', 'fluidSips'] : ['carbTotal', 'carbBite']).map(id => {
+          const suffix = $(id).querySelector('small')?.textContent.trim() || '';
+          const value = txt(id).replace(suffix, '').trim();
+          return { value, suffix };
+        }).filter(b => b.value);
+        const extra = water
+          ? [['Base', n('sweatRate') > 0 ? txt('fluidGuidance') : ''], ['Sales', txt('electrolyteGuidance')]]
+          : [['Ojo', txt('carbStart')], ['Qué llevar', txt('foodGuidance')],
+             ['Ejemplos', txt('carbProducts').replace(/^Referencias aproximadas: /, '')]];
+        return {
+          head: `${effort} · ${temp} °C`,
+          big,
+          rate: txt(water ? 'fluidRate' : 'carbRate'),
+          extra: extra.filter(e => e[1])
+        };
+      }
+
       function downloadPng(key) {
         const r = report(key);
         const W = 900, FOOT = 48, PAD = 40, INNER = 28;
@@ -642,19 +664,19 @@ window.MarasMTBExport = (() => {
           y += Math.round(size * 1.35);
         };
 
-        add(`Salida: ${outing()}`, 18, 600, '#cbd5e1');
+        const data = pngData(key);
+        add(data.head, 18, 600, '#cbd5e1');
         const boxTop = y - 4;
-        y += 40;
-        r.rows.forEach(([label, value], i) => {
-          if (i === 0) {
-            add(label, 16, 800, '#94a3b8');
-            add(value, 48, 900, r.color, 30);
-          } else if (i < 3) {
-            add(value, 24, 800, '#edf4f6', 6);
-          } else {
-            add(label, 15, 800, r.color, 16);
-            add(value, 17, 500, '#cbd5e1');
-          }
+        y = boxTop + 60;
+        data.big.forEach(b => {
+          lines.push({ text: b.value, suffix: b.suffix, size: 44, weight: 900, color: r.color, y });
+          y += 52;
+        });
+        y -= 16;
+        add(data.rate, 20, 600, '#edf4f6');
+        data.extra.forEach(([label, value]) => {
+          add(label, 15, 800, r.color, 16);
+          add(value, 17, 500, '#cbd5e1');
         });
         const boxBottom = y + 4;
         add(DISCLAIMER, 14, 600, '#94a3b8', 26);
@@ -679,7 +701,13 @@ window.MarasMTBExport = (() => {
           ctx.font = font(l.size, l.weight);
           ctx.fillStyle = l.color;
           const inBox = l.y > boxTop && l.y < boxBottom;
-          ctx.fillText(l.text, inBox ? PAD + INNER : PAD, l.y);
+          const x = inBox ? PAD + INNER : PAD;
+          ctx.fillText(l.text, x, l.y);
+          if (l.suffix) {
+            const width = ctx.measureText(l.text).width;
+            ctx.font = font(18, 700);
+            ctx.fillText(l.suffix, x + width + 10, l.y);
+          }
         });
 
         ctx.fillStyle = '#162231';
