@@ -1445,7 +1445,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
       <!-- Casilla 1: Viento de frente -->
       <div class="param-card">
         <div class="param-head">
-          <span class="param-label">Viento de Frente</span>
+          <span class="param-label" id="windDirectionLabel">Viento de Frente</span>
           <span class="param-unit">km/h</span>
         </div>
         <div class="stepper">
@@ -1687,7 +1687,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
     </section>
   <footer class="maras-footer" aria-label="Información del sitio">
     <span>© 2026 MarasMTB<br>Hecho para acompañar cada salida.</span>
-    <span class="maras-version">v0.1.25</span>
+    <span class="maras-version">v0.1.28</span>
   </footer>
   </div>
 
@@ -1797,6 +1797,11 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
         return pressurePa / (287.05 * tempK);
       }
 
+      function showFrontWindLabel() {
+        const windDirectionLabel = document.getElementById('windDirectionLabel');
+        if (windDirectionLabel) windDirectionLabel.textContent = 'Viento de Frente';
+      }
+
       let toastTimer = null;
       function showToast(text) {
         toastMsg.textContent = text;
@@ -1808,7 +1813,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
       }
 
       async function applyWeatherFromCoords(lat, lon, fallbackLabel, notifyUser, resolvePlaceName) {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,surface_pressure,wind_speed_10m`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,surface_pressure,wind_speed_10m,wind_direction_10m`;
         const res = await fetch(url);
         if (!res.ok) throw new Error('Error de red al consultar clima');
         const data = await res.json();
@@ -1817,6 +1822,19 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
         const tempC = Number(data.current.temperature_2m);
         const pHpa = Number(data.current.surface_pressure);
         const windKmh = Number(data.current.wind_speed_10m);
+        const windDirection = Number(data.current.wind_direction_10m);
+
+        // Mostrar la procedencia del viento solo si Open-Meteo entrega una dirección válida.
+        const windDirectionLabel = document.getElementById('windDirectionLabel');
+        if (windDirectionLabel) {
+          if (Number.isFinite(windDirection) && windDirection >= 0 && windDirection <= 360) {
+            const directions = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+            const cardinal = directions[Math.round(windDirection / 45) % 8];
+            windDirectionLabel.innerHTML = `Viento del<br>${cardinal} · ${Math.round(windDirection)}°`;
+          } else {
+            windDirectionLabel.textContent = 'Viento de Frente';
+          }
+        }
 
         let placeLabel = fallbackLabel;
         if (resolvePlaceName) {
@@ -2573,6 +2591,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
           if (!isNaN(min)) nextVal = Math.max(min, nextVal);
           if (!isNaN(max)) nextVal = Math.min(max, nextVal);
           targetEl.value = nextVal.toFixed(decimals);
+          if (targetEl === windInput) showFrontWindLabel();
           if (targetEl !== windInput && targetEl !== gradeInput) saveUserPreferences();
           updateAll();
         });
@@ -2580,6 +2599,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
 
       [windInput, gradeInput, speedInput, riderInput, bikeInput, cdaInput, rhoInput, gravityInput].forEach(el => {
         el.addEventListener('input', () => {
+          if (el === windInput) showFrontWindLabel();
           if (el !== windInput && el !== gradeInput) saveUserPreferences();
           updateAll();
         });
@@ -2599,6 +2619,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
       document.querySelectorAll('[data-set-wind]').forEach(btn => {
         btn.addEventListener('click', () => {
           windInput.value = btn.dataset.setWind;
+          showFrontWindLabel();
           updateAll();
         });
       });
@@ -2645,6 +2666,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
       document.querySelectorAll('.fantasy-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           windInput.value = btn.dataset.fWind;
+          showFrontWindLabel();
           speedInput.value = btn.dataset.fSpeed;
           if (btn.dataset.fGrade !== undefined) {
             gradeInput.value = btn.dataset.fGrade;
