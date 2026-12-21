@@ -35,6 +35,8 @@ Estas son las próximas mejoras que tenemos en mente. Todavía no están disponi
 
 - **Horarios para cualquier año y ubicación:** adaptar el calendario para que funcione en cualquier año y permitir seleccionar distintas localidades, en lugar de limitarse a Neuquén Capital.
 - **Próxima salida:** desarrollar una herramienta que reúna información útil para preparar una salida. Su alcance y funcionamiento todavía están en etapa de exploración.
+- **Calculadora de presión — Peso del sistema:** ajustar el cuadro de entrada y quitar la «L» blanca que aparece actualmente.
+- **Google Analytics 4 — Seguimiento de todas las páginas:** revisar y completar la implementación de Analytics en cada página del portal para registrar las visitas de cada herramienta y poder comparar cuáles son las más utilizadas. Más adelante también se podrán evaluar eventos de interacción con las calculadoras.
 
 La hoja de ruta puede cambiar a medida que el proyecto avance y aparezcan nuevas ideas.
 
