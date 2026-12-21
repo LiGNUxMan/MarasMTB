@@ -1687,7 +1687,7 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
     </section>
   <footer class="maras-footer" aria-label="Información del sitio">
     <span>© 2026 MarasMTB<br>Hecho para acompañar cada salida.</span>
-    <span class="maras-version">v0.1.28</span>
+    <span class="maras-version">v0.1.29</span>
   </footer>
   </div>
 
@@ -1958,6 +1958,16 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
         return val >= 0 ? `+${fixed}` : fixed;
       }
 
+      function formatSlopeDegrees(slopePct) {
+        const degrees = Math.atan(slopePct / 100) * 180 / Math.PI;
+        const fixed = Math.abs(degrees).toFixed(2).replace('.', ',');
+        return `${degrees >= 0 ? '+' : '−'}${fixed}°`;
+      }
+
+      function formatSlopeWithDegrees(slopePct) {
+        return `${formatSigned(slopePct, 2)}% (${formatSlopeDegrees(slopePct)})`;
+      }
+
       function computeEquivalence(windKmh, speedKmh, p) {
         const vMs = speedKmh / 3.6;
         const wMs = windKmh / 3.6;
@@ -2044,13 +2054,13 @@ body > main { padding-left: 0 !important; padding-right: 0 !important; }
         slopeTag.textContent = classifySlope(res.slopePct, p.realGradePct);
 
         if (!hasRealGrade) {
-          slopeSummary.innerHTML = `A <strong>${p.speedKmh} km/h</strong> contra <strong>${p.windKmh} km/h</strong> de frente hacés el mismo esfuerzo que subir una rampa continua del <strong>+${res.slopePct.toFixed(2)}%</strong>.`;
+          slopeSummary.innerHTML = `A <strong>${p.speedKmh} km/h</strong> contra <strong>${p.windKmh} km/h</strong> de frente hacés el mismo esfuerzo que subir una rampa continua del <strong>${formatSlopeWithDegrees(res.slopePct)}</strong>.`;
         } else if (p.realGradePct > 0) {
-          slopeSummary.innerHTML = `Subiendo una pendiente real del <strong>+${p.realGradePct.toFixed(1)}%</strong> a <strong>${p.speedKmh} km/h</strong> con <strong>${p.windKmh} km/h</strong> de frente (aporte viento <strong>+${res.windSlopePct.toFixed(2)}%</strong>), tus piernas sienten una subida total del <strong>${formatSigned(res.slopePct, 2)}%</strong>.`;
+          slopeSummary.innerHTML = `Subiendo una pendiente real del <strong>+${p.realGradePct.toFixed(1)}%</strong> a <strong>${p.speedKmh} km/h</strong> con <strong>${p.windKmh} km/h</strong> de frente (aporte viento <strong>+${res.windSlopePct.toFixed(2)}%</strong>), tus piernas sienten una subida total del <strong>${formatSlopeWithDegrees(res.slopePct)}</strong>.`;
         } else {
           const feelText = res.slopePct >= 0
-            ? `¡el viento te frena tanto que equivale a subir una rampa del <strong>${formatSigned(res.slopePct, 2)}%</strong>!`
-            : `el viento te frena (aporta <strong>+${res.windSlopePct.toFixed(2)}%</strong>) y la bajada efectiva se reduce a <strong>${formatSigned(res.slopePct, 2)}%</strong>.`;
+            ? `¡el viento te frena tanto que equivale a subir una rampa del <strong>${formatSlopeWithDegrees(res.slopePct)}</strong>!`
+            : `el viento te frena (aporta <strong>+${res.windSlopePct.toFixed(2)}%</strong>) y la bajada efectiva se reduce a <strong>${formatSlopeWithDegrees(res.slopePct)}</strong>.`;
           slopeSummary.innerHTML = `Bajando una pendiente real del <strong>${p.realGradePct.toFixed(1)}%</strong> a <strong>${p.speedKmh} km/h</strong> contra <strong>${p.windKmh} km/h</strong> de frente, ${feelText}`;
         }
 
