@@ -1,0 +1,26 @@
+
+/* En móvil, las tres herramientas apilan primero el regreso y luego la marca. */
+@media (max-width: 760px) {
+  .header-topline,
+  .hero-top-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    width: 100%;
+  }
+  .maras-brand-lockup {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100%;
+    min-width: 0;
+  }
+  .maras-brand-lockup img { flex: 0 0 auto !important; }
+  .maras-brand-lockup .badge,
+  .maras-brand-lockup .maras-brand-pill,
+  .maras-brand-lockup .hero-pill { margin: 0 !important; }
+  .hero-top-row .btn-live-weather { align-self: flex-start; }
+}

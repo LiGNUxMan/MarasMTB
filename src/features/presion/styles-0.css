@@ -1,0 +1,141 @@
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Personalización de sliders táctiles */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -7px;
+      background-color: var(--slider-thumb-color, #f59e0b);
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 10px var(--slider-thumb-glow, rgba(245, 158, 11, 0.45));
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background-color: var(--slider-thumb-hover, #fbbf24);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      background-color: var(--slider-thumb-color, #f59e0b);
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 10px var(--slider-thumb-glow, rgba(245, 158, 11, 0.45));
+    }
+
+    /* Ocultar flechas nativas de input number */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .card-panel {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.78) 0%, rgba(15, 23, 42, 0.92) 100%);
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    .toast-enter {
+      animation: slideUpFade 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    /* Controles de peso: mismo criterio visual que la herramienta Viento. */
+    .weight-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 3px 6px;
+      border: 1px solid #294654;
+      border-radius: 10px;
+      background: #0d1c24;
+    }
+    .weight-stepper .step-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid #3b6475;
+      border-radius: 8px;
+      background: #142d39;
+      color: #d7edf4;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .weight-stepper .step-btn:hover {
+      background: #1b576f;
+      border-color: #65b7d1;
+    }
+    .weight-stepper .step-btn:focus-visible {
+      outline: 2px solid #65b7d1;
+      outline-offset: 2px;
+    }
+    .weight-stepper input[type="number"] {
+      width: 58px;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #fff;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .weight-stepper .weight-unit {
+      padding: 0 4px 0 1px;
+      color: #a9bbc2;
+      font-size: 12px;
+      font-weight: 700;
+    }

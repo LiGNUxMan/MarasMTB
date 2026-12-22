@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() { return request.auth != null && request.auth.token.admin == true; }
+    function validRide(d) {
+      return d.keys().hasAll(['name','date','time','distanceKm','elevationGainM','description','published'])
+        && d.keys().hasOnly(['name','date','time','distanceKm','elevationGainM','description','published'])
+        && d.name is string && d.name.size()>0 && d.name.size()<=100
+        && d.date is string && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.time is string && d.time.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')
+        && d.distanceKm is number && d.distanceKm>=0 && d.distanceKm<=1000
+        && d.elevationGainM is number && d.elevationGainM>=0 && d.elevationGainM<=20000
+        && d.description is string && d.description.size()<=2000 && d.published is bool;
+    }
+    match /rides/{rideId} {
+      allow read: if admin() || resource.data.published == true;
+      allow create, update: if admin() && validRide(request.resource.data);
+      allow delete: if admin();
+    }
+  }
+}

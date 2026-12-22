@@ -1,7 +1,7 @@
 /* Encabezado visual compartido para las imágenes exportadas de MarasMTB. */
-window.MarasMTBExport = (() => {
+export function createExportImage() {
   const brandLine = 'MARASMTB XCM 🚴‍♀️🚴‍♂️ · NEUQUÉN CAPITAL';
-  const logoSource = 'marasmtb-logo.png';
+  const logoSource = '/marasmtb-logo.png';
   let logoPromise;
   let loadedLogo = null;
 
@@ -43,11 +43,7 @@ window.MarasMTBExport = (() => {
     return 12;
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', attachHeaderLogos, { once: true });
-  } else {
-    attachHeaderLogos();
-  }
+
 
   function drawHeader(ctx, { x = 0, y = 0, width, height, title, subtitle = '', logo, brandSize: requestedBrandSize }) {
     ctx.save();
@@ -92,4 +88,4 @@ window.MarasMTBExport = (() => {
   }
 
   return { loadLogo, getLogo, drawHeader, logoSource, getAttributionText, footerFontSize };
-})();
+}
