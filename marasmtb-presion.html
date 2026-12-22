@@ -91,6 +91,61 @@
         transform: translate(-50%, 0);
       }
     }
+
+    /* Controles de peso: mismo criterio visual que la herramienta Viento. */
+    .weight-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 3px 6px;
+      border: 1px solid #294654;
+      border-radius: 10px;
+      background: #0d1c24;
+    }
+    .weight-stepper .step-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid #3b6475;
+      border-radius: 8px;
+      background: #142d39;
+      color: #d7edf4;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .weight-stepper .step-btn:hover {
+      background: #1b576f;
+      border-color: #65b7d1;
+    }
+    .weight-stepper .step-btn:focus-visible {
+      outline: 2px solid #65b7d1;
+      outline-offset: 2px;
+    }
+    .weight-stepper input[type="number"] {
+      width: 58px;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #fff;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .weight-stepper .weight-unit {
+      padding: 0 4px 0 1px;
+      color: #a9bbc2;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
   </style>
   <script>
 /* Encabezado visual compartido para las imágenes exportadas de MarasMTB. */
@@ -1078,9 +1133,11 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
               <label for="rider-weight-slider" class="text-sm font-medium text-slate-200">
                 Peso del ciclista <span class="text-xs text-slate-400">(con equipo/hidratación)</span>
               </label>
-              <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1">
-                <input id="rider-weight-input" type="number" min="45" max="140" step="0.5" value="78" class="w-14 bg-transparent text-right font-bold text-white text-sm focus:outline-none" />
-                <span class="text-xs text-slate-400 font-semibold">kg</span>
+              <div class="weight-stepper" role="group" aria-label="Ajustar peso del ciclista">
+                <button type="button" class="step-btn" data-weight-target="rider-weight-input" data-weight-step="-1" aria-label="Restar 0,5 kg al peso del ciclista">−</button>
+                <input id="rider-weight-input" type="number" min="45" max="140" step="0.5" value="78" aria-label="Peso del ciclista en kilogramos" />
+                <button type="button" class="step-btn" data-weight-target="rider-weight-input" data-weight-step="1" aria-label="Sumar 0,5 kg al peso del ciclista">+</button>
+                <span class="weight-unit">kg</span>
               </div>
             </div>
             <input id="rider-weight-slider" type="range" min="45" max="140" step="0.5" value="78" class="w-full" />
@@ -1097,9 +1154,11 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
               <label for="bike-weight-slider" class="text-sm font-medium text-slate-200">
                 Peso de la bicicleta <span class="text-xs text-slate-400">(lista para rodar)</span>
               </label>
-              <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1">
-                <input id="bike-weight-input" type="number" min="6.5" max="22" step="0.1" value="12.5" class="w-14 bg-transparent text-right font-bold text-white text-sm focus:outline-none" />
-                <span class="text-xs text-slate-400 font-semibold">kg</span>
+              <div class="weight-stepper" role="group" aria-label="Ajustar peso de la bicicleta">
+                <button type="button" class="step-btn" data-weight-target="bike-weight-input" data-weight-step="-1" aria-label="Restar 0,1 kg al peso de la bicicleta">−</button>
+                <input id="bike-weight-input" type="number" min="6.5" max="22" step="0.1" value="12.5" aria-label="Peso de la bicicleta en kilogramos" />
+                <button type="button" class="step-btn" data-weight-target="bike-weight-input" data-weight-step="1" aria-label="Sumar 0,1 kg al peso de la bicicleta">+</button>
+                <span class="weight-unit">kg</span>
               </div>
             </div>
             <input id="bike-weight-slider" type="range" min="6.5" max="22" step="0.1" value="12.5" class="w-full" />
@@ -1287,7 +1346,7 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
 
   <footer class="maras-footer" aria-label="Información del sitio">
     <span>© 2026 MarasMTB<br>Hecho para acompañar cada salida.</span>
-    <span class="maras-version">v0.1.52</span>
+    <span class="maras-version">v0.1.53</span>
   </footer>
 
   <!-- Toast de notificación (reemplaza alert()) -->
@@ -2251,6 +2310,23 @@ body::selection { background:rgba(245,158,11,.3); color:#fde68a; }
         if (!Number.isFinite(rearPct)) return;
         state.frontRatio = 1 - rearPct / 100;
         updateAll();
+      });
+
+      // Botones +/- de los controles de peso.
+      document.querySelectorAll('[data-weight-target]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const input = document.getElementById(button.dataset.weightTarget);
+          if (!input) return;
+          const step = Number(input.step) || 1;
+          const direction = Number(button.dataset.weightStep) || 0;
+          const min = Number(input.min);
+          const max = Number(input.max);
+          const current = Number(input.value);
+          if (!Number.isFinite(current) || !direction) return;
+          const next = Math.min(max, Math.max(min, current + direction * step));
+          input.value = String(Number(next.toFixed(4)));
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        });
       });
 
       // Sincronización Peso Ciclista (Slider <-> Input)
