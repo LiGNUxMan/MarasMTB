@@ -1,14 +1,34 @@
 "use client";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
-import { firebaseConfigured, firebaseServices } from "@/lib/firebase";
-import { blankRide, type Ride, type RideRecord } from "./model";
-import { listRides, saveRide, removeRide, downloadPrivateGpx } from "./service";
-import { gpxMetrics } from "./gpx";
+import {
+  firebaseConfigured,
+  firebaseServices,
+  storageEnabled,
+} from "@/lib/firebase";
+import type { Ride, RideRecord } from "./model";
+import {
+  listAdminRides,
+  saveRide,
+  removeRide,
+  downloadPrivateGpx,
+  setRidePublished,
+} from "./service";
+import { RideEditor } from "./RideEditor";
+
+function writeError(error: unknown) {
+  const code = (error as { code?: string })?.code;
+  if (code === "permission-denied")
+    return "Firebase rechazó la operación. Revisá el permiso de administrador y las reglas de la salida.";
+  if (code === "not-found")
+    return "La salida ya no existe. Actualizá la lista.";
+  return "No se pudo guardar la salida. Revisá la conexión y volvé a intentar.";
+}
+
 export default function Admin() {
   const [auth, setAuth] = useState<
     "loading" | "anonymous" | "admin" | "denied"
@@ -16,16 +36,18 @@ export default function Admin() {
   const [email, setEmail] = useState(""),
     [password, setPassword] = useState("");
   const [rides, setRides] = useState<RideRecord[]>([]),
-    [ride, setRide] = useState<Ride>({ ...blankRide }),
-    [id, setId] = useState<string | null>(null);
-  const [gpx, setGpx] = useState<File | null>(null),
+    [record, setRecord] = useState<RideRecord | null>(null),
+    [generation, setGeneration] = useState(0),
     [status, setStatus] = useState(""),
     [busy, setBusy] = useState(false);
-  const file = useRef<HTMLInputElement>(null);
+  const [mounted, setMounted] = useState(false);
+  const editorHeading = useRef<HTMLHeadingElement>(null);
+  const feedback = useRef<HTMLDivElement>(null);
+  const [changingId, setChangingId] = useState<string | null>(null);
   const configured = firebaseConfigured();
   async function load() {
     try {
-      setRides(await listRides(true));
+      setRides(await listAdminRides());
     } catch {
       setStatus(
         "No se pudieron consultar los registros. Revisá permisos y conexión.",
@@ -33,12 +55,14 @@ export default function Admin() {
     }
   }
   useEffect(() => {
+    setMounted(true);
     if (!configured) return;
     let active = true;
     const unsub = onAuthStateChanged(firebaseServices().auth, async (user) => {
       if (!user) {
         if (active) {
           setAuth("anonymous");
+          setRecord(null);
           setRides([]);
         }
         return;
@@ -62,64 +86,85 @@ export default function Admin() {
       unsub();
     };
   }, [configured]);
-  function reset() {
-    setId(null);
-    setRide({ ...blankRide });
-    setGpx(null);
-    if (file.current) file.current.value = "";
+  function edit(next: RideRecord | null) {
+    setRecord(next);
+    setGeneration((n) => n + 1);
+    setStatus("");
+    requestAnimationFrame(() => editorHeading.current?.focus());
   }
-  function edit(r: RideRecord) {
-    const { id, ...values } = r;
-    setId(id);
-    setRide(values);
-    setGpx(null);
-    if (file.current) file.current.value = "";
-  }
-  function field<K extends keyof Ride>(key: K, value: Ride[K]) {
-    setRide((p) => ({ ...p, [key]: value }));
-  }
-  async function upload(f?: File) {
-    if (!f) return;
-    try {
-      if (f.size > 5 * 1024 * 1024 || !f.name.toLowerCase().endsWith(".gpx"))
-        throw Error("Elegí un archivo GPX de hasta 5 MB");
-      const metrics = gpxMetrics(await f.text());
-      setGpx(f);
-      setRide((p) => ({
-        ...p,
-        distanceKm: metrics.distanceKm,
-        elevationGainM: metrics.elevationGainM,
-      }));
-      setStatus(
-        "GPX listo. Las estimaciones de distancia y desnivel son editables; el archivo se guarda al confirmar.",
-      );
-    } catch (e) {
-      setGpx(null);
-      setStatus(e instanceof Error ? e.message : "Archivo inválido");
-      if (file.current) file.current.value = "";
-    }
-  }
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
+  async function togglePublication(r: RideRecord) {
     if (busy) return;
+    if (!r.bike || !r.difficulty) {
+      edit(r);
+      setStatus("Completá modalidad y dificultad para publicar esta salida.");
+      return;
+    }
+    const published = !r.published;
     setBusy(true);
+    setChangingId(r.id);
     setStatus("");
     try {
-      await saveRide(id, ride, gpx);
-      setStatus(ride.published ? "Salida publicada." : "Borrador guardado.");
-      reset();
-      await load();
-    } catch {
-      setStatus("No se pudo guardar. Revisá los datos, permisos y conexión.");
+      await setRidePublished(r.id, published);
+      setRides((current) =>
+        current.map((item) =>
+          item.id === r.id ? { ...item, published } : item,
+        ),
+      );
+      setStatus(
+        published
+          ? "Salida publicada en el calendario."
+          : "Salida retirada del calendario y guardada como borrador.",
+      );
+    } catch (error) {
+      setStatus(writeError(error));
     } finally {
       setBusy(false);
+      setChangingId(null);
+      requestAnimationFrame(() => feedback.current?.focus());
     }
   }
+  async function submit(ride: Ride, gpx: File | null, photo: File | null) {
+    if (busy) return;
+    setBusy(true);
+    setStatus(ride.published ? "Publicando cambios…" : "Guardando borrador…");
+    try {
+      await saveRide(
+        record?.id ?? null,
+        ride,
+        gpx,
+        photo,
+        record?.imageKey ?? null,
+      );
+      edit(null);
+      setStatus(
+        ride.published
+          ? "Salida publicada en el calendario."
+          : "Borrador guardado.",
+      );
+      await load();
+    } catch (error) {
+      setStatus(writeError(error));
+    } finally {
+      setBusy(false);
+      requestAnimationFrame(() => feedback.current?.focus());
+    }
+  }
+  if (!configured && process.env.NODE_ENV === "development" && mounted)
+    return (
+      <>
+        <p>
+          Vista local sin Firebase. Podés preparar y copiar la ficha. Al salir
+          se descartan los cambios.
+        </p>
+        <RideEditor key={generation} record={null} busy={false} />
+        <button onClick={() => edit(null)}>Nueva salida</button>
+      </>
+    );
   if (!configured)
     return (
       <p>
-        Administración deshabilitada: falta configurar Firebase Authentication,
-        Firestore y Storage. No existe una contraseña de acceso local.
+        Administración deshabilitada: falta configurar Firebase Authentication y
+        Firestore. No existe una contraseña de acceso local.
       </p>
     );
   if (auth === "loading") return <p>Comprobando sesión…</p>;
@@ -180,137 +225,93 @@ export default function Admin() {
   return (
     <>
       <div className="maras-actions">
-        <button onClick={() => void signOut(firebaseServices().auth)}>
+        <button
+          disabled={busy}
+          onClick={() => void signOut(firebaseServices().auth)}
+        >
           Cerrar sesión
         </button>
-        <button onClick={reset}>Nueva salida</button>
-      </div>
-      <h2>{id ? "Editar salida" : "Crear salida"}</h2>
-      <form onSubmit={submit}>
-        <label>
-          Nombre
-          <input
-            required
-            maxLength={100}
-            value={ride.name}
-            onChange={(e) => field("name", e.target.value)}
-          />
-        </label>
-        <div className="maras-fields">
-          <label>
-            Fecha
-            <input
-              type="date"
-              required
-              value={ride.date}
-              onChange={(e) => field("date", e.target.value)}
-            />
-          </label>
-          <label>
-            Hora local
-            <input
-              type="time"
-              required
-              value={ride.time}
-              onChange={(e) => field("time", e.target.value)}
-            />
-          </label>
-          <label>
-            Distancia (km)
-            <input
-              type="number"
-              min={0}
-              max={1000}
-              step=".01"
-              required
-              value={ride.distanceKm}
-              onChange={(e) => field("distanceKm", e.target.valueAsNumber)}
-            />
-          </label>
-          <label>
-            Desnivel positivo (m)
-            <input
-              type="number"
-              min={0}
-              max={20000}
-              step="1"
-              required
-              value={ride.elevationGainM}
-              onChange={(e) => field("elevationGainM", e.target.valueAsNumber)}
-            />
-          </label>
-        </div>
-        <label>
-          Descripción pública
-          <textarea
-            maxLength={2000}
-            rows={3}
-            value={ride.description}
-            onChange={(e) => field("description", e.target.value)}
-          />
-        </label>
-        <label>
-          GPX original (opcional, privado para el administrador)
-          <input
-            ref={file}
-            type="file"
-            accept=".gpx"
-            onChange={(e) => void upload(e.target.files?.[0])}
-          />
-        </label>
-        <label>
-          Publicar al guardar
-          <input
-            type="checkbox"
-            checked={ride.published}
-            onChange={(e) => field("published", e.target.checked)}
-          />
-        </label>
-        <button disabled={busy}>
-          {ride.published ? "Guardar y publicar" : "Guardar como borrador"}
+        <button disabled={busy} onClick={() => edit(null)}>
+          Nueva salida
         </button>
-      </form>
-      <p role="status">{status}</p>
+        <a href="/salidas/" target="_blank" rel="noreferrer">
+          Ver calendario público
+        </a>
+      </div>
+      <div ref={feedback} tabIndex={-1} role="status" className="ride-feedback">
+        {status}
+      </div>
       <h2>Salidas existentes</h2>
       {rides.map((r) => (
-        <article key={r.id}>
-          <strong>{r.name}</strong> · {r.date} ·{" "}
-          {r.published ? "Publicada" : "Borrador"}
+        <article key={r.id} className="ride-row">
+          <strong>{r.name}</strong> · {r.date.split("-").reverse().join("/")} ·{" "}
+          {r.time} hs ·{" "}
+          <span className={r.published ? "ride-live" : "ride-draft"}>
+            {r.published ? "Publicada" : "Borrador"}
+          </span>
           <div className="maras-actions">
-            <button disabled={busy} onClick={() => edit(r)}>
-              Editar / publicar
-            </button>
+            {record?.id !== r.id ? (
+              <>
+                <button
+                  className={r.published ? undefined : "ride-publish"}
+                  disabled={busy}
+                  onClick={() => void togglePublication(r)}
+                >
+                  {changingId === r.id
+                    ? "Actualizando…"
+                    : r.published
+                      ? "Volver a borrador"
+                      : "Publicar"}
+                </button>
+                <button disabled={busy} onClick={() => edit(r)}>
+                  Editar
+                </button>
+              </>
+            ) : (
+              <button disabled={busy} onClick={() => edit(null)}>
+                Cancelar edición
+              </button>
+            )}
+            {storageEnabled && (
+              <button
+                disabled={busy}
+                onClick={async () => {
+                  setBusy(true);
+                  try {
+                    const blob = await downloadPrivateGpx(r.id);
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement("a");
+                    link.href = url;
+                    link.download = r.id + ".gpx";
+                    link.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                  } catch {
+                    setStatus(
+                      "No hay GPX disponible o no pudo descargarse. Revisá permisos y configuración de Storage.",
+                    );
+                  } finally {
+                    setBusy(false);
+                  }
+                }}
+              >
+                Descargar GPX privado
+              </button>
+            )}
             <button
               disabled={busy}
               onClick={async () => {
+                if (
+                  !confirm(
+                    storageEnabled
+                      ? "¿Eliminar esta salida, su imagen y su GPX privado?"
+                      : "¿Eliminar esta salida?",
+                  )
+                )
+                  return;
                 setBusy(true);
                 try {
-                  const blob = await downloadPrivateGpx(r.id);
-                  const url = URL.createObjectURL(blob);
-                  const link = document.createElement("a");
-                  link.href = url;
-                  link.download = r.id + ".gpx";
-                  link.click();
-                  setTimeout(() => URL.revokeObjectURL(url), 1000);
-                } catch {
-                  setStatus(
-                    "No hay GPX disponible o no pudo descargarse. Revisá permisos y configuración de Storage.",
-                  );
-                } finally {
-                  setBusy(false);
-                }
-              }}
-            >
-              Descargar GPX privado
-            </button>
-            <button
-              disabled={busy}
-              onClick={async () => {
-                if (!confirm("¿Eliminar esta salida y su GPX privado?")) return;
-                setBusy(true);
-                try {
-                  await removeRide(r.id);
-                  if (id === r.id) reset();
+                  await removeRide(r);
+                  if (record?.id === r.id) edit(null);
                   await load();
                   setStatus("Salida eliminada.");
                 } catch {
@@ -325,6 +326,15 @@ export default function Admin() {
           </div>
         </article>
       ))}
+      <h2 tabIndex={-1} ref={editorHeading}>
+        {record ? "Editar salida" : "Crear salida"}
+      </h2>
+      <RideEditor
+        key={generation}
+        record={record}
+        busy={busy}
+        onSave={submit}
+      />
     </>
   );
 }

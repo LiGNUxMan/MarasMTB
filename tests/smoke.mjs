@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
+import nextEnv from "@next/env";
+nextEnv.loadEnvConfig(process.cwd(), false);
+const { firebaseConfigured } = await import("../src/lib/firebase.ts");
 const pages = ["horarios", "presion", "viento", "hidratacion"];
 const saved = new Map();
 const localStorage = {
@@ -112,6 +115,17 @@ globalThis.fetch = originalFetch;
 for (const page of ["", "salidas/", "admin/"]) {
   const html = readFileSync("out/" + page + "index.html", "utf8");
   assert.match(html, /<h1/);
-  if (page === "admin/") assert.match(html, /Administración deshabilitada/);
+  if (page === "admin/") {
+    assert.match(
+      html,
+      firebaseConfigured()
+        ? /Comprobando sesión/
+        : /Administración deshabilitada/,
+    );
+    assert.doesNotMatch(html, /Vista local sin Firebase/);
+  }
 }
-console.log("OK home, salidas, admin (sin configuración)");
+console.log(
+  "OK home, salidas, admin",
+  firebaseConfigured() ? "con Firebase" : "sin configuración",
+);

@@ -4,7 +4,17 @@
 
 La página recuerda los datos ingresados en este navegador, como el peso y las bicicletas nombradas. Elegir una bicicleta actualiza la información que usan presión y viento. No hay que crear una cuenta. Cada navegador tiene su propio perfil y los datos no se guardan en el servidor. Si se cambia de equipo, navegador o se borran los datos, usar Exportar perfil / Importar perfil permite recuperar la configuración. Varias personas que compartan el mismo navegador no están aisladas: deben usar distintos perfiles de navegador.
 
-La página de salidas funciona de otra manera: un administrador crea una salida con sus datos. Se guarda como borrador hasta publicar; los visitantes pueden ver fecha, hora, descripción, kilómetros y desnivel. Los GPX originales se mantienen privados; los metadatos publicados son públicos. No cargar datos personales en la descripción pública. Las métricas del GPX son aproximadas (elevación sin suavizado).
+## Fichas de salidas
+
+En `/admin/` cada salida nueva comienza mañana a las 18:00 de Neuquén. El lugar indica el destino. Para salir desde otro punto, activá **Punto de encuentro especial** y completá la dirección. La tolerancia de 10 minutos y la lista de elementos para llevar son comunes a todas las fichas.
+
+Elegí GVL o MTB y una dificultad de una a cinco bicis o Extrema. Las fichas anteriores siguen visibles y requieren seleccionar ambos datos al editarlas. Un GPX opcional permite estimar kilómetros y desnivel positivo sin suavizado. Podés corregir ambos valores. En Spark se procesa el archivo en el navegador y solo se guardan los dos valores calculados.
+
+**Consultar pronóstico** usa [Open-Meteo](https://open-meteo.com/en/docs) para Neuquén Capital, incluso si cambia el destino. Se consulta la hora local en punto anterior o igual a la salida. Por ejemplo, para las 18:30 se usa el dato de las 18:00. Se guarda la estimación disponible al preparar la ficha. Para actualizarla, volvé a consultar antes de publicar. Se puede cargar el clima manualmente u omitirlo.
+
+En Spark la ficha guarda el enlace HTTPS directo a una imagen pública. Evitá enlaces privados, con credenciales o con vencimiento. Cada navegador carga la foto desde su sitio de origen. **Copiar texto** excluye la foto y el GPX.
+
+Con `npm run dev` y sin Firebase, `/salidas/` enlaza a una vista local de preparación en `/admin/`. Los cambios se pierden al salir. En la exportación de producción sin Firebase, la administración queda deshabilitada.
 
 ## Decisiones técnicas
 
@@ -19,13 +29,16 @@ La página de salidas funciona de otra manera: un administrador crea una salida 
 
 ## Activación del administrador (requiere titular del proyecto)
 
-1. Crear proyecto Firebase y su app Web. Activar Firebase Authentication (Email/Password), Firestore y Storage. Revisar límites y facturación de Storage antes de activarlo. Crear un usuario administrador en consola y asignar contraseña aleatoria larga con gestor de contraseñas.
+1. Crear el proyecto Firebase y su app web. Activar Firebase Authentication (correo y contraseña) y Firestore. Crear un usuario administrador en consola y asignar contraseña aleatoria larga con gestor de contraseñas.
 2. Desde entorno privilegiado y privado con Firebase Admin SDK y credenciales de cuenta de servicio, asignar custom claim admin: true al UID (conservar otros claims). Ejemplo conceptual: await getAuth().setCustomUserClaims(uid, { ...existingClaims, admin: true });. No ejecutar desde navegador. Cerrar y abrir sesión para renovar token.
-3. Seleccionar proyecto explícitamente al desplegar firebase deploy --only firestore:rules,storage --project <project-id> con Firebase CLI. Probar primero en emulador: anónimo solo lee publicados, rol no admin no escribe/lee borradores, admin sí, GPX privado incluso si salida publicada. No usar reglas de prueba abiertas.
-4. Copiar .env.example a .env.local y completar configuración web pública (API key, authDomain, projectId, storageBucket y appId). Configurar dominios autorizados de Auth. Nunca poner contraseña ni cuenta de servicio en NEXT_PUBLIC, repo o build. Las Security Rules son el control real, no la API key.
-5. Compilar con variables públicas del proyecto. El workflow beta verifica y guarda un artefacto sin publicar. Para activar Pages, decidir con el titular la rama o entorno de preview y el mecanismo de despliegue; no reemplazar main accidentalmente.
-6. Visitar /admin/ e iniciar sesión. Crear, editar, guardar borrador, publicar/despublicar y eliminar. Visitantes usan /salidas/; GPX privado en Storage. No hay link al original. Diseñar acceso a GPX explícitamente si se solicita.
-7. Configuración real, integración y pruebas de reglas pendientes hasta contar con proyecto Firebase; sin configuración el admin queda deshabilitado.
+3. Probar las reglas con el emulador. Solo un administrador puede leer borradores y escribir. Los demás usuarios solo pueden consultar salidas publicadas. Publicar `firestore.rules` en la consola o con `firebase deploy --only firestore:rules --project <project-id>`.
+4. Copiar `.env.example` a `.env.local` y completar la configuración web pública de API key, authDomain, projectId y appId. Dejar `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` vacío en Spark. Configurar dominios autorizados de Auth. Nunca poner contraseña ni cuenta de servicio en NEXT_PUBLIC, repo o build.
+5. Compilar con variables públicas del proyecto. El workflow de Pages genera el sitio estático, verifica sus rutas y publica únicamente desde `main` tras superar las pruebas. En `beta` solo guarda un artefacto de verificación.
+6. Visitar `/admin/` e iniciar sesión. Verificar la creación, edición, publicación y eliminación. Los visitantes usan `/salidas/`.
+
+### Storage opcional
+
+Solo configurar el bucket si se decide activar [Blaze y Cloud Storage](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024?hl=es-419). Con el bucket configurado se habilitan la carga de fotos hasta 5 MB y el guardado del GPX privado. Antes de activarlo, probar y desplegar `storage.rules`, habilitar las [consultas de Storage a Firestore](https://firebase.google.com/docs/storage/security/rules-conditions) y configurar CORS para los orígenes del sitio que usan `getBlob`. Comprobar que los visitantes solo accedan a la foto vigente de una salida publicada y que el GPX permanezca privado.
 
 Referencias:
 - https://nextjs.org/docs/app/guides/static-exports

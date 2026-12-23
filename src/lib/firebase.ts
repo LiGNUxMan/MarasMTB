@@ -10,14 +10,17 @@ const config = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 export function firebaseConfigured() {
-  return Object.values(config).every(Boolean);
+  return Boolean(
+    config.apiKey && config.authDomain && config.projectId && config.appId,
+  );
 }
+export const storageEnabled = Boolean(config.storageBucket);
 export function firebaseServices() {
   if (!firebaseConfigured()) throw Error("Firebase aún no está configurado.");
   const app = getApps().length ? getApp() : initializeApp(config);
   return {
     auth: getAuth(app),
     db: getFirestore(app),
-    storage: getStorage(app),
+    storage: storageEnabled ? getStorage(app) : null,
   };
 }

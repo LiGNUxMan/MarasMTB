@@ -34,7 +34,7 @@ Consulta las condiciones actuales del viento según la ubicación y compara el e
 Estas son las próximas mejoras que tenemos en mente. Todavía no están disponibles:
 
 - **Horarios para distintas ubicaciones:** en beta se corrigió el calendario para cualquier año entre 1900 y 2100. La ubicación continúa siendo Neuquén Capital.
-- **Próxima salida:** beta incluye catálogo y administrador; falta configurar Firebase y probar su integración real.
+- **Próxima salida:** destacar en la portada la próxima actividad publicada en el calendario.
 - **Google Analytics 4:** beta centraliza la integración en el layout; activar de forma opcional según configuración y política de privacidad.
 
 La hoja de ruta puede cambiar a medida que el proyecto avance y aparezcan nuevas ideas.
@@ -49,7 +49,15 @@ El navegador recuerda tu peso y tus bicicletas; elegí la bicicleta activa desde
 
 ### Salidas del grupo
 
-Administración crea borradores y publica salidas cuando estén listas. Firebase es opcional: requiere configuración del titular. Los datos publicados se consultan sin login y sin nuevos commits; los GPX originales quedan en almacenamiento privado para el administrador. No hay contraseña incluida en el frontend ni secretos en Git.
+Administración crea borradores y publica salidas con Firebase Authentication y Firestore. Los visitantes consultan las salidas publicadas sin iniciar sesión. En Spark, dejá `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` vacío. Las fotos se muestran por enlace HTTPS y el navegador procesa el GPX para calcular distancia y desnivel sin subir el archivo.
+
+En `/admin/`, elegí **Publicar** junto a un borrador o **Volver a borrador** para retirarlo. **Editar** abre la ficha y permite guardar los cambios. El calendario público de `/salidas/` se actualiza al recibir los cambios de Firestore.
+
+### Publicación en GitHub Pages
+
+El workflow [pages.yml](.github/workflows/pages.yml) prueba y compila ambas ramas. Solo un push o una ejecución manual en `main` publica `out/`. El entorno de GitHub Pages debe admitir únicamente `main` y usar GitHub Actions como fuente. La integración de `beta` a `main` es manual.
+
+En **Settings → Secrets and variables → Actions → Variables** se configuran las cuatro variables públicas `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID` y `NEXT_PUBLIC_FIREBASE_APP_ID`. Los cambios requieren una nueva compilación. Reservá `.env.local` para el equipo local. Nunca incluyas contraseñas ni credenciales de administración en la aplicación.
 
 ### Ejecutar y verificar
 
