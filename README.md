@@ -51,7 +51,7 @@ El navegador recuerda tu peso y tus bicicletas; elegí la bicicleta activa desde
 
 Administración crea borradores y publica salidas con Firebase Authentication y Firestore. Los visitantes consultan las salidas publicadas sin iniciar sesión. En Spark, dejá `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` vacío. Las fotos se muestran por enlace HTTPS y el navegador procesa el GPX para calcular distancia y desnivel sin subir el archivo.
 
-En `/admin/`, elegí **Publicar** junto a un borrador o **Volver a borrador** para retirarlo. **Editar** abre la ficha y permite guardar los cambios. El calendario público de `/salidas/` se actualiza al recibir los cambios de Firestore.
+En `/admin/`, elegí **Editar**, indicá la fecha y hora de publicación en Neuquén y tocá **Programar**. La salida aparecerá en `/salidas/` a esa hora, aunque cierres el panel. **Publicar ahora** reemplaza la programación por la hora del servidor. **Cancelar programación** y **Volver a borrador** dejan la ficha privada. Antes de usar esta versión, publicá las [reglas de Firestore](firestore.rules).
 
 ### Publicación en GitHub Pages
 

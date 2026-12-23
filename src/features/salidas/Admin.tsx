@@ -10,7 +10,12 @@ import {
   firebaseServices,
   storageEnabled,
 } from "@/lib/firebase";
-import type { Ride, RideRecord } from "./model";
+import {
+  publicationState,
+  publicationLabel,
+  type Ride,
+  type RideRecord,
+} from "./model";
 import {
   listAdminRides,
   saveRide,
@@ -45,9 +50,24 @@ export default function Admin() {
   const feedback = useRef<HTMLDivElement>(null);
   const [changingId, setChangingId] = useState<string | null>(null);
   const configured = firebaseConfigured();
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const next = Math.min(
+      ...rides
+        .map((r) => r.publishAt)
+        .filter((at): at is number => at !== null && at > now),
+    );
+    if (!Number.isFinite(next)) return;
+    const timer = setTimeout(
+      () => setNow(Date.now()),
+      Math.min(2_000_000_000, Math.max(0, next - Date.now())),
+    );
+    return () => clearTimeout(timer);
+  }, [rides, now]);
   async function load() {
     try {
       setRides(await listAdminRides());
+      setNow(Date.now());
     } catch {
       setStatus(
         "No se pudieron consultar los registros. Revisá permisos y conexión.",
@@ -92,24 +112,19 @@ export default function Admin() {
     setStatus("");
     requestAnimationFrame(() => editorHeading.current?.focus());
   }
-  async function togglePublication(r: RideRecord) {
+  async function togglePublication(r: RideRecord, published: boolean) {
     if (busy) return;
     if (!r.bike || !r.difficulty) {
       edit(r);
       setStatus("Completá modalidad y dificultad para publicar esta salida.");
       return;
     }
-    const published = !r.published;
     setBusy(true);
     setChangingId(r.id);
     setStatus("");
     try {
       await setRidePublished(r.id, published);
-      setRides((current) =>
-        current.map((item) =>
-          item.id === r.id ? { ...item, published } : item,
-        ),
-      );
+      await load();
       setStatus(
         published
           ? "Salida publicada en el calendario."
@@ -126,7 +141,7 @@ export default function Admin() {
   async function submit(ride: Ride, gpx: File | null, photo: File | null) {
     if (busy) return;
     setBusy(true);
-    setStatus(ride.published ? "Publicando cambios…" : "Guardando borrador…");
+    setStatus("Guardando salida…");
     try {
       await saveRide(
         record?.id ?? null,
@@ -137,9 +152,13 @@ export default function Admin() {
       );
       edit(null);
       setStatus(
-        ride.published
+        publicationState(ride) === "live"
           ? "Salida publicada en el calendario."
-          : "Borrador guardado.",
+          : ride.publishAt !== null
+            ? "Salida programada para el " +
+              publicationLabel(ride.publishAt) +
+              "."
+            : "Borrador guardado.",
       );
       await load();
     } catch (error) {
@@ -242,90 +261,107 @@ export default function Admin() {
         {status}
       </div>
       <h2>Salidas existentes</h2>
-      {rides.map((r) => (
-        <article key={r.id} className="ride-row">
-          <strong>{r.name}</strong> · {r.date.split("-").reverse().join("/")} ·{" "}
-          {r.time} hs ·{" "}
-          <span className={r.published ? "ride-live" : "ride-draft"}>
-            {r.published ? "Publicada" : "Borrador"}
-          </span>
-          <div className="maras-actions">
-            {record?.id !== r.id ? (
-              <>
+      {rides.map((r) => {
+        const state = publicationState(r, now);
+        const live = state === "live";
+        return (
+          <article key={r.id} className="ride-row">
+            <strong>{r.name}</strong> · {r.date.split("-").reverse().join("/")}{" "}
+            · {r.time} hs ·{" "}
+            <span className={live ? "ride-live" : "ride-draft"}>
+              {live
+                ? "Publicada"
+                : state === "scheduled"
+                  ? "Programada"
+                  : "Borrador"}
+              {r.publishAt !== null && " · " + publicationLabel(r.publishAt)}
+            </span>
+            <div className="maras-actions">
+              {record?.id !== r.id ? (
+                <>
+                  <button
+                    className={live ? undefined : "ride-publish"}
+                    disabled={busy}
+                    onClick={() => void togglePublication(r, !live)}
+                  >
+                    {changingId === r.id
+                      ? "Actualizando…"
+                      : live
+                        ? "Volver a borrador"
+                        : "Publicar ahora"}
+                  </button>
+                  {state === "scheduled" && (
+                    <button
+                      disabled={busy}
+                      onClick={() => void togglePublication(r, false)}
+                    >
+                      Cancelar programación
+                    </button>
+                  )}
+                  <button disabled={busy} onClick={() => edit(r)}>
+                    Editar
+                  </button>
+                </>
+              ) : (
+                <button disabled={busy} onClick={() => edit(null)}>
+                  Cancelar edición
+                </button>
+              )}
+              {storageEnabled && (
                 <button
-                  className={r.published ? undefined : "ride-publish"}
                   disabled={busy}
-                  onClick={() => void togglePublication(r)}
+                  onClick={async () => {
+                    setBusy(true);
+                    try {
+                      const blob = await downloadPrivateGpx(r.id);
+                      const url = URL.createObjectURL(blob);
+                      const link = document.createElement("a");
+                      link.href = url;
+                      link.download = r.id + ".gpx";
+                      link.click();
+                      setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    } catch {
+                      setStatus(
+                        "No hay GPX disponible o no pudo descargarse. Revisá permisos y configuración de Storage.",
+                      );
+                    } finally {
+                      setBusy(false);
+                    }
+                  }}
                 >
-                  {changingId === r.id
-                    ? "Actualizando…"
-                    : r.published
-                      ? "Volver a borrador"
-                      : "Publicar"}
+                  Descargar GPX privado
                 </button>
-                <button disabled={busy} onClick={() => edit(r)}>
-                  Editar
-                </button>
-              </>
-            ) : (
-              <button disabled={busy} onClick={() => edit(null)}>
-                Cancelar edición
-              </button>
-            )}
-            {storageEnabled && (
+              )}
               <button
                 disabled={busy}
                 onClick={async () => {
+                  if (
+                    !confirm(
+                      storageEnabled
+                        ? "¿Eliminar esta salida, su imagen y su GPX privado?"
+                        : "¿Eliminar esta salida?",
+                    )
+                  )
+                    return;
                   setBusy(true);
                   try {
-                    const blob = await downloadPrivateGpx(r.id);
-                    const url = URL.createObjectURL(blob);
-                    const link = document.createElement("a");
-                    link.href = url;
-                    link.download = r.id + ".gpx";
-                    link.click();
-                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    await removeRide(r);
+                    if (record?.id === r.id) edit(null);
+                    await load();
+                    setStatus("Salida eliminada.");
                   } catch {
-                    setStatus(
-                      "No hay GPX disponible o no pudo descargarse. Revisá permisos y configuración de Storage.",
-                    );
+                    setStatus("No se pudo eliminar.");
                   } finally {
                     setBusy(false);
                   }
                 }}
               >
-                Descargar GPX privado
+                Eliminar
               </button>
-            )}
-            <button
-              disabled={busy}
-              onClick={async () => {
-                if (
-                  !confirm(
-                    storageEnabled
-                      ? "¿Eliminar esta salida, su imagen y su GPX privado?"
-                      : "¿Eliminar esta salida?",
-                  )
-                )
-                  return;
-                setBusy(true);
-                try {
-                  await removeRide(r);
-                  if (record?.id === r.id) edit(null);
-                  await load();
-                  setStatus("Salida eliminada.");
-                } catch {
-                  setStatus("No se pudo eliminar.");
-                } finally {
-                  setBusy(false);
-                }
-              }}
-            >
-              Eliminar
-            </button>
-          </div>
-        </article>
-      ))}
+            </div>
+          </article>
+        );
+      })}
       <h2 tabIndex={-1} ref={editorHeading}>
         {record ? "Editar salida" : "Crear salida"}
       </h2>

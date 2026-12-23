@@ -9,8 +9,26 @@ import {
   meetingPoint,
   tolerance,
   bring,
+  publicationInput,
+  publicationTime,
+  publicationState,
 } from "../src/features/salidas/model.ts";
 import { fetchRideForecast } from "../src/lib/weather.mjs";
+
+test("Programación de Neuquén, cambio de año, fecha inválida y límite exacto", () => {
+  const at = Date.parse("2027-01-01T02:59:00Z");
+  assert.equal(publicationInput(at), "2026-12-31T23:59");
+  assert.equal(publicationTime("2026-12-31T23:59"), at);
+  assert.equal(publicationTime("2027-02-29T12:00"), null);
+  assert.equal(
+    publicationTime("2028-02-29T12:00"),
+    Date.parse("2028-02-29T15:00Z"),
+  );
+  const ride = { ...blankRide(), publishAt: at };
+  assert.equal(publicationState(ride, at - 1), "scheduled");
+  assert.equal(publicationState(ride, at), "live");
+  assert.equal(publicationState({ ...ride, publishAt: null }, at), "draft");
+});
 
 test("La fecha inicial es mañana a las 18 en Neuquén incluso en cambios de año y febrero", () => {
   for (const [instant, date] of [

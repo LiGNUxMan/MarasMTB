@@ -5,7 +5,9 @@ service cloud.firestore {
     function validRide(d) {
       return d.keys().hasAll(['name','date','time','distanceKm','elevationGainM','description','published'])
         && d.keys().hasOnly(['name','date','time','distanceKm','elevationGainM','description','published',
-          'bike','difficulty','meetingOverride','imageUrl','imageKey','tempC','windKmh','windDirection','forecast'])
+          'bike','difficulty','meetingOverride','imageUrl','imageKey','tempC','windKmh','windDirection','forecast','publishAt'])
+        && (d.get('publishAt', null) == null || (d.publishAt is timestamp
+          && (!d.published || d.publishAt <= request.time)))
         && d.bike in ['GVL','MTB']
         && d.difficulty in [1,2,3,4,5,'extreme']
         && d.meetingOverride is string && d.meetingOverride.size() <= 180
@@ -25,7 +27,17 @@ service cloud.firestore {
     }
     match /rides/{rideId} {
       allow read: if admin() || resource.data.published == true;
+      allow get: if resource.data.get('publishAt', null) is timestamp
+        && resource.data.publishAt <= request.time;
       allow create, update: if admin() && validRide(request.resource.data);
+      allow delete: if admin();
+    }
+    // Only the wake-up time and the random document ID are public in advance.
+    match /rideReleases/{rideId} {
+      allow read: if true;
+      allow create, update: if admin() && request.resource.data.keys().hasOnly(['publishAt'])
+        && request.resource.data.publishAt is timestamp
+        && getAfter(/databases/$(database)/documents/rides/$(rideId)).data.publishAt == request.resource.data.publishAt;
       allow delete: if admin();
     }
   }

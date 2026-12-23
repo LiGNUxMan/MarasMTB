@@ -52,6 +52,7 @@ export const rideSchema = z.object({
   windDirection: z.number().min(0).max(360).nullable().default(null),
   forecast: z.boolean().default(false),
   published: z.boolean(),
+  publishAt: z.number().int().nonnegative().nullable().default(null),
 });
 export type Ride = z.infer<typeof rideSchema>;
 export type RideRecord = Ride & { id: string };
@@ -74,7 +75,41 @@ export function blankRide(now = new Date()): Ride {
     imageKey: null,
     ...clearWeather,
     published: false,
+    publishAt: null,
   };
+}
+
+export function publicationState(ride: Ride, now = Date.now()) {
+  if (ride.published) return "live";
+  if (ride.publishAt === null) return "draft";
+  return ride.publishAt <= now ? "live" : "scheduled";
+}
+
+// datetime-local carries no offset. Use Neuquén time even on devices abroad.
+export function publicationInput(ms: number) {
+  const { year, month, day, minutes } = localParts(new Date(ms));
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return (
+    year +
+    "-" +
+    pad(month) +
+    "-" +
+    pad(day) +
+    "T" +
+    pad(Math.floor(minutes / 60)) +
+    ":" +
+    pad(minutes % 60)
+  );
+}
+
+export function publicationLabel(ms: number) {
+  const [date, time] = publicationInput(ms).split("T");
+  return date.split("-").reverse().join("/") + " a las " + time + " hs";
+}
+
+export function publicationTime(value: string) {
+  const ms = Date.parse(value + ":00-03:00");
+  return Number.isFinite(ms) && publicationInput(ms) === value ? ms : null;
 }
 
 export function difficultyLabel(value: Ride["difficulty"]) {

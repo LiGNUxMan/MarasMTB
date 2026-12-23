@@ -4,7 +4,8 @@ service firebase.storage {
     function admin() { return request.auth != null && request.auth.token.admin == true; }
     function publicPhoto(id, key) {
       let ride = firestore.get(/databases/(default)/documents/rides/$(id)).data;
-      return ride.published == true && ride.imageKey == key;
+      return ride.imageKey == key && (ride.published == true
+        || (ride.get('publishAt', null) is timestamp && ride.publishAt <= request.time));
     }
     match /rides/{rideId}/photos/{key} {
       allow get: if admin() || publicPhoto(rideId, key);

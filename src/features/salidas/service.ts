@@ -3,23 +3,36 @@ import {
   doc,
   getDocs,
   onSnapshot,
-  updateDoc,
+  writeBatch,
+  Timestamp,
+  serverTimestamp,
+  type DocumentSnapshot,
   type QuerySnapshot,
   query,
   where,
-  setDoc,
-  deleteDoc,
 } from "firebase/firestore";
+import * as lite from "firebase/firestore/lite";
 import { ref, uploadBytes, deleteObject, getBlob } from "firebase/storage";
 import { firebaseServices } from "@/lib/firebase";
 import { rideSchema, type Ride, type RideRecord } from "./model";
+function parseRide(d: DocumentSnapshot | lite.DocumentSnapshot): RideRecord[] {
+  const raw = d.data();
+  if (!raw) return [];
+  const data = rideSchema.safeParse({
+    ...raw,
+    publishAt:
+      raw.publishAt instanceof Timestamp ||
+      raw.publishAt instanceof lite.Timestamp
+        ? Math.floor(raw.publishAt.toMillis())
+        : raw.publishAt,
+  });
+  return data.success ? [{ id: d.id, ...data.data }] : [];
+}
+function byDate(a: RideRecord, b: RideRecord) {
+  return (a.date + a.time).localeCompare(b.date + b.time);
+}
 function parseRides(snapshot: QuerySnapshot): RideRecord[] {
-  return snapshot.docs
-    .flatMap((d) => {
-      const data = rideSchema.safeParse(d.data());
-      return data.success ? [{ id: d.id, ...data.data }] : [];
-    })
-    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  return snapshot.docs.flatMap(parseRide).sort(byDate);
 }
 export async function listAdminRides() {
   return parseRides(await getDocs(collection(firebaseServices().db, "rides")));
@@ -29,16 +42,93 @@ export function watchPublishedRides(
   onChange: (rides: RideRecord[]) => void,
   onError: () => void,
 ) {
-  const rides = collection(firebaseServices().db, "rides");
-  return onSnapshot(
+  const { db } = firebaseServices();
+  const rides = collection(db, "rides");
+  let immediate: RideRecord[] = [];
+  const scheduled = new Map<string, RideRecord>();
+  const releases = new Map<string, () => void>();
+  function emit() {
+    const all = new Map(scheduled);
+    for (const ride of immediate) all.set(ride.id, ride);
+    onChange([...all.values()].sort(byDate));
+  }
+  const stopImmediate = onSnapshot(
     query(rides, where("published", "==", true)),
-    (snapshot) => onChange(parseRides(snapshot)),
+    (snapshot) => {
+      immediate = parseRides(snapshot);
+      emit();
+    },
     onError,
   );
+  // Public reminders contain only a random ID and a time. Firestore checks
+  // request.time again when we actually request each ride.
+  const stopReleases = onSnapshot(
+    collection(db, "rideReleases"),
+    (snapshot) => {
+      for (const { doc: entry, type } of snapshot.docChanges()) {
+        const id = entry.id;
+        releases.get(id)?.();
+        releases.delete(id);
+        scheduled.delete(id);
+        const at = entry.data().publishAt;
+        if (type === "removed" || !(at instanceof Timestamp)) continue;
+        const due = at.toMillis();
+        let timer: ReturnType<typeof setTimeout>;
+        let cancelled = false;
+        async function start() {
+          if (cancelled) return;
+          const delay = due - Date.now();
+          if (delay > 0) {
+            timer = setTimeout(start, Math.min(delay, 2_000_000_000));
+            return;
+          }
+          try {
+            // A new request gets a fresh request.time even on a long-lived page.
+            const snapshot = await lite.getDoc(
+              lite.doc(lite.getFirestore(db.app), "rides", id),
+            );
+            if (cancelled) return;
+            const [ride] = parseRide(snapshot);
+            if (ride && !ride.published && ride.publishAt === due)
+              scheduled.set(id, ride);
+            else scheduled.delete(id);
+            emit();
+          } catch (error) {
+            if (cancelled) return;
+            scheduled.delete(id);
+            emit();
+            // A fast device clock can reach the deadline before the server.
+            if ((error as { code?: string }).code !== "permission-denied")
+              onError();
+            timer = setTimeout(start, 15000);
+          }
+        }
+        releases.set(id, () => {
+          cancelled = true;
+          clearTimeout(timer);
+        });
+        void start();
+      }
+      emit();
+    },
+    onError,
+  );
+  return () => {
+    stopImmediate();
+    stopReleases();
+    for (const cancel of releases.values()) cancel();
+  };
 }
 
 export async function setRidePublished(id: string, published: boolean) {
-  await updateDoc(doc(firebaseServices().db, "rides", id), { published });
+  const { db } = firebaseServices();
+  const batch = writeBatch(db);
+  batch.update(doc(db, "rides", id), {
+    published,
+    publishAt: published ? serverTimestamp() : null,
+  });
+  batch.delete(doc(db, "rideReleases", id));
+  await batch.commit();
 }
 export async function saveRide(
   id: string | null,
@@ -74,7 +164,17 @@ export async function saveRide(
     );
   }
   try {
-    await setDoc(record, data);
+    const batch = writeBatch(db);
+    const release = doc(db, "rideReleases", record.id);
+    const at =
+      data.publishAt === null ? null : Timestamp.fromMillis(data.publishAt);
+    batch.set(record, {
+      ...data,
+      publishAt: at ?? (data.published ? serverTimestamp() : null),
+    });
+    if (!data.published && at) batch.set(release, { publishAt: at });
+    else batch.delete(release);
+    await batch.commit();
   } catch (error) {
     if (photo && data.imageKey) await discardImage(record.id, data.imageKey);
     throw error;
@@ -110,7 +210,10 @@ export async function removeRide({ id, imageKey }: RideRecord) {
         if (error.code !== "storage/object-not-found") throw error;
       },
     );
-  await deleteDoc(doc(db, "rides", id));
+  const batch = writeBatch(db);
+  batch.delete(doc(db, "rides", id));
+  batch.delete(doc(db, "rideReleases", id));
+  await batch.commit();
   if (imageKey) await discardImage(id, imageKey);
 }
 

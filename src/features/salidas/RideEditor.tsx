@@ -6,6 +6,9 @@ import {
   clearWeather,
   difficultyLabel,
   meetingPoint,
+  publicationInput,
+  publicationState,
+  publicationTime,
   rideSchema,
   type Ride,
   type RideRecord,
@@ -28,6 +31,10 @@ const weatherFields = [
 
 export function RideEditor({ record, busy, onSave }: Props) {
   const [ride, setRide] = useState<Ride>(() => record ?? blankRide());
+  const live = publicationState(ride) === "live";
+  const [release, setRelease] = useState(() =>
+    record?.publishAt ? publicationInput(record.publishAt) : "",
+  );
   const [special, setSpecial] = useState(!!record?.meetingOverride);
   const [photo, setPhoto] = useState<File | null>(null);
   const [gpx, setGpx] = useState<File | null>(null);
@@ -135,9 +142,32 @@ export function RideEditor({ record, busy, onSave }: Props) {
       return;
     }
     const submitter = (event.nativeEvent as SubmitEvent).submitter;
-    const published =
-      submitter?.getAttribute("value") === "publish" || ride.published;
-    void onSave({ ...data.data, published }, gpx, photo);
+    const action = submitter?.getAttribute("value");
+    if (action === "save") {
+      // After a scheduled release, edits join the live feed with the same timestamp.
+      void onSave({ ...data.data, published: true }, gpx, photo);
+      return;
+    }
+    const publishAt = action === "schedule" ? publicationTime(release) : null;
+    if (
+      action === "schedule" &&
+      (publishAt === null || publishAt <= Date.now())
+    ) {
+      setMessage("Elegí una fecha y hora de publicación futuras en Neuquén.");
+      return;
+    }
+    if (publishAt !== null && release > ride.date + "T" + ride.time) {
+      setMessage(
+        "La publicación debe ser anterior o igual al inicio de la salida.",
+      );
+      return;
+    }
+    if (!action) return;
+    void onSave(
+      { ...data.data, published: action === "publish", publishAt },
+      gpx,
+      photo,
+    );
   }
 
   return (
@@ -390,30 +420,50 @@ export function RideEditor({ record, busy, onSave }: Props) {
           <div role="status">{gpxMessage}</div>
           {onSave && (
             <>
+              {!live && (
+                <label>
+                  Publicación en Salidas grupos · hora de Neuquén
+                  <input
+                    type="datetime-local"
+                    value={release}
+                    onChange={(e) => {
+                      setRelease(e.target.value);
+                      setMessage("");
+                    }}
+                  />
+                </label>
+              )}
+              <p className="ride-hint">
+                {live
+                  ? "Los cambios se verán en el calendario público."
+                  : "Elegí cuándo mostrar la salida y tocá Programar. Guardar borrador la deja sin publicar y cancela cualquier programación."}
+              </p>
               <div className="maras-actions">
-                {!ride.published && (
-                  <button type="submit" value="draft" disabled={loading}>
-                    Guardar borrador
-                  </button>
+                {!live && (
+                  <>
+                    <button type="submit" value="draft" disabled={loading}>
+                      Guardar borrador
+                    </button>
+                    <button
+                      type="submit"
+                      value="schedule"
+                      disabled={loading || !release}
+                    >
+                      {ride.publishAt !== null
+                        ? "Guardar programación"
+                        : "Programar"}
+                    </button>
+                  </>
                 )}
                 <button
                   type="submit"
-                  value="publish"
+                  value={live ? "save" : "publish"}
                   className="ride-publish"
                   disabled={loading}
                 >
-                  {ride.published
-                    ? "Guardar cambios"
-                    : record
-                      ? "Guardar y publicar"
-                      : "Publicar salida"}
+                  {live ? "Guardar cambios" : "Publicar ahora"}
                 </button>
               </div>
-              <p className="ride-hint">
-                {ride.published
-                  ? "Los cambios se verán en el calendario público."
-                  : "Solo los administradores pueden ver los borradores."}
-              </p>
               <div role="alert">{message}</div>
             </>
           )}

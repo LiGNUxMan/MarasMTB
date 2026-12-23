@@ -18,7 +18,7 @@ Con `npm run dev` y sin Firebase, `/salidas/` enlaza a una vista local de prepar
 
 ## Decisiones técnicas
 
-- Next.js exportado como archivos estáticos, conservando GitHub Pages; no necesita un servidor Node en producción. Los cambios de salidas se consultan en Firebase sin volver a compilar ni commitear datos. No se cambia el despliegue existente de main.
+- Next.js se exporta como archivos estáticos en GitHub Pages. Los cambios de salidas se consultan en Firebase sin volver a compilar ni guardar fichas en el repositorio.
 - React reutiliza composición, footer, logos, navegación y perfil; CSS común y generación de imágenes están centralizados. Los controladores DOM/canvas existentes se extraen a features para conservar funcionalidad. Se deben migrar gradualmente a React declarativo; la lógica aún no es completamente React. La navegación usa enlaces HTML completos.
 - Perfiles locales con versiones de esquema, bicicletas identificadas por ID, peso y preferencias compartidas. localStorage no es una sesión de autenticación ni cifrado: otros scripts del mismo origen pueden acceder; evitar incluir tokens o secretos.
 - IndexedDB sería útil para historial GPX de cada ciclista. No es una base compartida, por lo que no sustituye Firestore para salidas publicadas por el grupo.
@@ -35,6 +35,13 @@ Con `npm run dev` y sin Firebase, `/salidas/` enlaza a una vista local de prepar
 4. Copiar `.env.example` a `.env.local` y completar la configuración web pública de API key, authDomain, projectId y appId. Dejar `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` vacío en Spark. Configurar dominios autorizados de Auth. Nunca poner contraseña ni cuenta de servicio en NEXT_PUBLIC, repo o build.
 5. Compilar con variables públicas del proyecto. El workflow de Pages genera el sitio estático, verifica sus rutas y publica únicamente desde `main` tras superar las pruebas. En `beta` solo guarda un artefacto de verificación.
 6. Visitar `/admin/` e iniciar sesión. Verificar la creación, edición, publicación y eliminación. Los visitantes usan `/salidas/`.
+
+### Publicación programada
+
+- Un borrador tiene `published: false` y carece de `publishAt` o lo tiene en null. **Publicar ahora** activa `published` y registra la hora del servidor. Las fichas anteriores siguen siendo compatibles.
+- Al programar, la ficha conserva `published: false` y recibe el instante `publishAt` en hora de Neuquén (UTC−3). Una escritura atómica guarda también en `rideReleases` solo la hora y el ID aleatorio como clave del documento. Ambos son públicos. Las reglas de Firestore comparan la hora del servidor con la de publicación para autorizar la lectura individual de la ficha.
+- El calendario escucha las publicaciones inmediatas y los horarios. Al vencer el plazo, hace una lectura nueva por ID con Firestore Lite. La hora del dispositivo determina cuándo se intenta la lectura. Un reloj atrasado o una pestaña suspendida pueden demorarla. Editar una salida ya visible la incorpora al listado inmediato y conserva su hora. Retirar o eliminar una salida borra también su aviso.
+- Para probar las reglas, iniciá un emulador desechable con el proyecto `demo-maras`, `firestore.rules` y puerto local 18086. Ejecutá `node tests/firestore-emulator.mjs`. La prueba usa datos ficticios y comprueba los tres roles, el bloqueo previo, la aparición automática y el retiro.
 
 ### Storage opcional
 
