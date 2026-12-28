@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() { return request.auth != null && request.auth.token.admin == true; }
+    function validRide(d) {
+      return d.keys().hasAll(['name','date','time','distanceKm','elevationGainM','description','published'])
+        && d.keys().hasOnly(['name','date','time','distanceKm','elevationGainM','description','published',
+          'bike','difficulty','meetingOverride','imageUrl','imageKey','tempC','windKmh','windDirection','forecast','publishAt'])
+        && (d.get('publishAt', null) == null || (d.publishAt is timestamp
+          && (!d.published || d.publishAt <= request.time)))
+        && d.bike in ['GVL','MTB']
+        && d.difficulty in [1,2,3,4,5,'extreme']
+        && d.meetingOverride is string && d.meetingOverride.size() <= 180
+        && d.imageUrl is string && d.imageUrl.size() <= 2048
+        && (d.imageUrl == '' || d.imageUrl.matches('https://.+'))
+        && (d.imageKey == null || (d.imageUrl == '' && d.imageKey is string && d.imageKey.matches('^[a-f0-9-]{36}$')))
+        && d.forecast is bool
+        && (d.tempC == null || (d.tempC is number && d.tempC >= -100 && d.tempC <= 70))
+        && (d.windKmh == null || (d.windKmh is number && d.windKmh >= 0 && d.windKmh <= 500))
+        && (d.windDirection == null || (d.windDirection is number && d.windDirection >= 0 && d.windDirection <= 360))
+        && d.name is string && d.name.size()>0 && d.name.size()<=100
+        && d.date is string && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.time is string && d.time.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')
+        && d.distanceKm is number && d.distanceKm>=0 && d.distanceKm<=1000
+        && d.elevationGainM is number && d.elevationGainM>=0 && d.elevationGainM<=20000
+        && d.description is string && d.description.size()<=2000 && d.published is bool;
+    }
+    match /rides/{rideId} {
+      allow read: if admin() || resource.data.published == true;
+      allow get: if resource.data.get('publishAt', null) is timestamp
+        && resource.data.publishAt <= request.time;
+      allow create, update: if admin() && validRide(request.resource.data);
+      allow delete: if admin();
+    }
+    // Only the wake-up time and the random document ID are public in advance.
+    match /rideReleases/{rideId} {
+      allow read: if true;
+      allow create, update: if admin() && request.resource.data.keys().hasOnly(['publishAt'])
+        && request.resource.data.publishAt is timestamp
+        && getAfter(/databases/$(database)/documents/rides/$(rideId)).data.publishAt == request.resource.data.publishAt;
+      allow delete: if admin();
+    }
+  }
+}

@@ -1,3 +1,4 @@
+
 /* Base visual compartida para las herramientas MarasMTB XCM.
    Mantiene intactos textos, controles y lógica de cada herramienta. */
 :root {
@@ -75,9 +76,9 @@ body > header h1::before {
   margin: 0 10px -7px 0;
   background: center / contain no-repeat;
 }
-.header-card .header-title::before { background-image: url("marasmtb-favicon-horarios.svg"); }
-.hero-banner .hero-title::before { background-image: url("marasmtb-favicon-viento.svg"); }
-body > header h1::before { background-image: url("marasmtb-favicon-presion.svg"); }
+.header-card .header-title::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiMxYjU3NmYiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmNGEyNjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI0Ij48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMCIvPjxwYXRoIGQ9Ik0zMiA3djdtMCAzNnY3TTcgMzJoN20zNiAwaDdNMTQuMyAxNC4zbDUgNW0yNS40IDI1LjQgNSA1bTAtMzUuNC01IDVNMTkuMyA0NC43bC01IDUiLz48L2c+PC9zdmc+Cg=="); }
+.hero-banner .hero-title::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiMxYjU3NmYiLz48cGF0aCBkPSJNMTMgNDVoMzhNMTcgNDBsMTAtOSA4IDUgMTMtMTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y0YTI2MSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjQiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjQwIiByPSIyLjUiIGZpbGw9IiNkOWY0ZmIiLz48Y2lyY2xlIGN4PSIyNyIgY3k9IjMxIiByPSIyLjUiIGZpbGw9IiNkOWY0ZmIiLz48Y2lyY2xlIGN4PSIzNSIgY3k9IjM2IiByPSIyLjUiIGZpbGw9IiNkOWY0ZmIiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjE5IiByPSIyLjUiIGZpbGw9IiNkOWY0ZmIiLz48L3N2Zz4K"); }
+body > header h1::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiMxYjU3NmYiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNkOWY0ZmIiIHN0cm9rZS13aWR0aD0iMyI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIzIi8+PHBhdGggZD0iTTMyIDEydjE3bTAgNnYxN00xMiAzMmgxN202IDBoMTdNMTcuOSAxNy45bDEyIDEybTQuMiA0LjIgMTIgMTJtMC0yOC4yLTEyIDEybS00LjIgNC4yLTEyIDEyIi8+PC9nPjwvc3ZnPgo="); }
 
 .stat-card,
 .param-card,
